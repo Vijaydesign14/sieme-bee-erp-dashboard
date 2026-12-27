@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SIEME BEE Enterprise ERP — Responsive Executive / CEO workspace for Workflow Tech Company.">
+  <meta name="theme-color" content="#F3F6F6">
+  <title>SIEME BEE ERP · Management KPI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="app-shell" id="app-shell">
+    <!-- Mobile backdrop overlay for slide-in drawer -->
+    <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+
+    <!-- Left Sidebar (240px flush desktop / 76px tablet rail / slide-in drawer mobile) -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <div class="sidebar-header">
+        <a href="#/management-kpi" class="brand" aria-label="SIEME BEE Enterprise ERP Home">
+          <span class="brand-mark" aria-hidden="true" id="brand-logo-slot"></span>
+          <span class="brand-text">
+            <span class="brand-name">SIEME BEE</span>
+            <span class="brand-sub">Enterprise ERP</span>
+          </span>
+        </a>
+        <button type="button" class="icon-btn sidebar-collapse-btn" id="sidebar-collapse-btn"
+          aria-label="Collapse sidebar" aria-expanded="true" title="Collapse sidebar">
+          <span id="sidebar-collapse-icon" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="icon-btn drawer-close-btn" id="drawer-close-btn"
+          aria-label="Close navigation menu">
+          <span id="drawer-close-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <!-- Nav Links rendered dynamically from single source of truth -->
+      <nav class="sidebar-nav" id="sidebar-nav" aria-label="ERP modules"></nav>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="app-main">
+      <!-- Top Bar (64px white, subtle drop shadow) -->
+      <header class="topbar" id="topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn"
+            aria-label="Open navigation menu" aria-controls="sidebar" aria-expanded="false">
+            <span id="mobile-menu-icon" aria-hidden="true"></span>
+          </button>
+          <div class="topbar-breadcrumb" id="topbar-breadcrumb" aria-label="Breadcrumb">
+            <span class="bc-prefix" id="bc-prefix">Executive</span>
+            <span class="bc-sep" aria-hidden="true">/</span>
+            <span class="bc-current" id="bc-current">Management KPI</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <label for="global-search" class="visually-hidden">Search order, serial number, or item code</label>
+          <div class="global-search-wrap">
+            <span class="search-icon" id="global-search-icon" aria-hidden="true"></span>
+            <input type="search" id="global-search" class="global-search-input"
+              placeholder="Search order, serial no., item code" autocomplete="off">
+          </div>
+
+          <button type="button" class="icon-btn notif-btn" id="notif-btn"
+            aria-label="Open alerts (6 open, 3 critical)" title="Open alerts">
+            <span id="notif-bell-icon" aria-hidden="true"></span>
+            <span class="notif-dot" id="notif-dot" aria-hidden="true"></span>
+          </button>
+
+          <div class="user-menu-wrap">
+            <button type="button" class="user-pill" id="user-menu-btn"
+              aria-haspopup="menu" aria-expanded="false" aria-controls="user-menu">
+              <span class="user-meta">
+                <span class="user-name">Executive Management</span>
+                <span class="user-role">CEO</span>
+              </span>
+            </button>
+            <div class="dropdown-menu" id="user-menu" role="menu" hidden>
+              <div class="dropdown-head">
+                <div class="dropdown-title">Executive Management</div>
+                <div class="dropdown-sub">CEO · Workflow Tech Company</div>
+              </div>
+              <button type="button" class="dropdown-item" role="menuitem" data-nav="#/management-kpi">Management KPI</button>
+              <button type="button" class="dropdown-item" role="menuitem" data-nav="#/approvals">CEO Approvals</button>
+              <button type="button" class="dropdown-item" role="menuitem" data-nav="#/audit">Audit &amp; Exceptions</button>
+              <div class="dropdown-sep" role="separator"></div>
+              <button type="button" class="dropdown-item" role="menuitem" id="simulate-loading-btn">Preview loading skeletons</button>
+              <button type="button" class="dropdown-item" role="menuitem" id="simulate-error-btn">Preview error state</button>
+            </div>
+          </div>
+
+          <button type="button" class="icon-btn logout-btn" id="logout-btn"
+            aria-label="Sign out" title="Sign out">
+            <span id="logout-icon" aria-hidden="true"></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Scrollable Workspace Content -->
+      <main class="content" id="main-content" tabindex="-1">
+        <div class="content-inner" id="view-root" aria-live="polite"></div>
+      </main>
+    </div>
+
+    <!-- Sticky Mobile Bottom Bar (< 768px) -->
+    <nav class="mobile-bottom-bar" id="mobile-bottom-bar" aria-label="Quick executive actions">
+      <a href="#/approvals" class="mbb-btn mbb-amber" id="mbb-approvals">
+        <span id="mbb-approvals-icon" aria-hidden="true"></span>
+        <span>Approvals (<span id="mbb-approvals-count">9</span>)</span>
+      </a>
+      <a href="#/alerts" class="mbb-btn mbb-red" id="mbb-alerts">
+        <span id="mbb-alerts-icon" aria-hidden="true"></span>
+        <span>Alerts (<span id="mbb-alerts-count">6</span>)</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Native <dialog> for Confirmations (Run MRP, Reject/Escalation notices, Logout) -->
+  <dialog class="app-dialog" id="confirm-dialog" aria-labelledby="confirm-dialog-title">
+    <form method="dialog" class="dialog-card">
+      <div class="dialog-header">
+        <div class="dialog-icon" id="confirm-dialog-icon" aria-hidden="true"></div>
+        <h2 class="dialog-title" id="confirm-dialog-title">Confirm action</h2>
+      </div>
+      <p class="dialog-body" id="confirm-dialog-body"></p>
+      <div class="dialog-actions">
+        <button type="submit" value="cancel" class="btn btn-outline">Cancel</button>
+        <button type="submit" value="confirm" class="btn btn-primary" id="confirm-dialog-ok">Confirm</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Command Palette (<dialog>, ⌘K / Ctrl+K) -->
+  <dialog class="cmd-dialog" id="cmd-palette" aria-label="Quick search command palette">
+    <div class="cmd-card">
+      <div class="cmd-head">
+        <div class="cmd-input-wrap">
+          <span id="cmd-search-icon" aria-hidden="true" style="color:var(--mute);display:grid;place-items:center"></span>
+          <input type="search" id="cmd-input" class="cmd-input" placeholder="Search orders, items, BOMs, pump serials, screens..." autocomplete="off">
+        </div>
+        <div class="cmd-scopes" role="group" aria-label="Filter search results">
+          <button type="button" class="cmd-scope-btn" data-cmd-scope="all" aria-pressed="true">All</button>
+          <button type="button" class="cmd-scope-btn" data-cmd-scope="approvals" aria-pressed="false">Approvals</button>
+          <button type="button" class="cmd-scope-btn" data-cmd-scope="pumps" aria-pressed="false">Pumps</button>
+          <button type="button" class="cmd-scope-btn" data-cmd-scope="screens" aria-pressed="false">Screens</button>
+        </div>
+      </div>
+      <div class="cmd-results" id="cmd-results" role="listbox" aria-label="Search results"></div>
+      <div class="cmd-foot">
+        <div class="cmd-hints">
+          <span><kbd>↑↓</kbd> Navigate</span>
+          <span><kbd>↵</kbd> Open</span>
+          <span><kbd>Esc</kbd> Close</span>
+        </div>
+        <span id="cmd-count">0 results</span>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Live Toast & 10-second Undo Bar -->
+  <div class="toast-region" id="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Tooltip element for collapsed tablet icon rail -->
+  <div class="rail-tooltip" id="rail-tooltip" role="tooltip" hidden></div>
+
+  <!-- Scripts (classic order for file:// + HTTP compatibility) -->
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/shell.js"></script>
+  <script src="js/screens/management-kpi.js"></script>
+  <script src="js/screens/approvals.js"></script>
+  <script src="js/screens/alerts.js"></script>
+  <script src="js/screens/audit.js"></script>
+  <script src="js/screens/operations.js"></script>
+  <script src="js/screens/supply.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
