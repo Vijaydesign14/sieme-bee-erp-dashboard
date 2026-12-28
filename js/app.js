@@ -97,7 +97,10 @@
 
   function startClock() {
     setInterval(() => {
-      window.SB.store.lastUpdated = window.SB.currentTimeHHMM();
+      const now = window.SB.currentTimeHHMM();
+      window.SB.store.lastUpdated = now;
+      const el = document.getElementById('dock-clock');
+      if (el) el.textContent = now;
     }, 30000);
   }
 

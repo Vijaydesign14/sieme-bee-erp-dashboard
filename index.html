@@ -47,6 +47,25 @@
         <!-- Floating Pill Nav Links rendered dynamically from single source of truth -->
         <nav class="sidebar-nav" id="sidebar-nav" aria-label="ERP modules"></nav>
       </div>
+
+      <!-- Bottom Plant Handover Dock -->
+      <div class="shift-dock" id="sidebar-dock" aria-live="polite">
+        <div class="shift-dock-top">
+          <span class="pill pill-lime shift-live-pill">
+            <span class="live-dot-dark" aria-hidden="true"></span>
+            <span id="dock-status-text">Plant Live · MRP</span>
+          </span>
+          <span class="mono shift-clock" id="dock-clock">09:42</span>
+        </div>
+        <div class="shift-dock-body">
+          <div class="shift-dock-title">Executive Management</div>
+          <div class="shift-dock-sub" id="dock-summary">CEO · 9 pending approvals · 6 open alerts · 88% readiness.</div>
+        </div>
+        <a href="#/approvals" class="shift-dock-cta" id="dock-cta">
+          <span id="dock-cta-label">Open CEO Approvals</span>
+          <span class="dock-cta-icon" id="dock-cta-icon" aria-hidden="true"></span>
+        </a>
+      </div>
     </aside>
 
     <!-- Main Column (Zone 2 + Zone 3 Workspace) -->

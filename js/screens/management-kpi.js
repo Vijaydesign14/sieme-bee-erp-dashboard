@@ -1,360 +1,445 @@
 /* ==========================================================================
-   SIEME BEE ERP — Screen 1: Management KPI (Executive 5-Second Scan)
-   Page order:
-     1. Title & Weekly / Monthly / Yearly filter (+ unified alerts, Export Reports)
-     2. Needs your decision (3 priority cards, opens Selected Item side drawer)
-     3. Four equal KPI cards (On-Time, Plant Readiness, Purchase Spend vs Plan, Late POs)
-     4. One main chart (Purchase Spend vs Plan, labelled axes & legend)
-     5. Compact row (Quality, Traceability, Inventory Accuracy, Critical Stock)
+   SIEME BEE ERP — Screen 1: Management KPI (Medora OS 3-Zone Spatial Layout)
+   Zone 2 (Center Workspace) + Zone 3 (Right Plant Telemetry & Focus Canvas)
    ========================================================================== */
 (function () {
   window.SB = window.SB || {};
   window.SB.screens = window.SB.screens || {};
 
   const local = {
-    selectedId: null,
-    drawerOpen: false
+    focusId: 'PO-2026-141'
   };
 
-  function bindEscapeKey() {
-    if (local.escBound) return;
-    local.escBound = true;
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && local.drawerOpen) {
-        const triggerId = local.selectedId;
-        local.drawerOpen = false;
-        updateDrawerDom();
-        const card = triggerId ? document.querySelector(`[data-decision-id="${triggerId}"]`) : null;
-        if (card) card.focus();
-      }
-    });
-  }
-
-  function updateDrawerDom() {
-    const bd = document.getElementById('kpi-drawer-backdrop');
-    const dr = document.getElementById('kpi-drawer');
-    if (bd) {
-      bd.classList.toggle('is-open', local.drawerOpen);
-      bd.setAttribute('aria-hidden', String(!local.drawerOpen));
-    }
-    if (dr) {
-      dr.classList.toggle('is-open', local.drawerOpen);
-      dr.setAttribute('aria-hidden', String(!local.drawerOpen));
-    }
-    document.querySelectorAll('[data-decision-id]').forEach((el) => {
-      const active = local.drawerOpen && el.getAttribute('data-decision-id') === local.selectedId;
-      el.classList.toggle('is-selected', active);
-      el.setAttribute('aria-expanded', String(active));
-    });
-  }
-
   window.SB.screens['management-kpi'] = function (root) {
-    const { store, icon, esc, formatCr, formatINR, charts, shell, getApprovalCounts, getAlertCounts, getPeriodData } = window.SB;
-    bindEscapeKey();
-
+    const { store, icon, esc, formatCr, charts, shell, getApprovalCounts, getAlertCounts, getPeriodData } = window.SB;
     const ac = getApprovalCounts();
     const al = getAlertCounts();
     const pd = getPeriodData();
-    const periodShort = pd.label.replace(/^Showing\s+/i, '');
-    const blockedLots = store.quality.heldOnHold + store.quality.heldRejected;
 
-    // Pull exact records from store — zero invented data
-    const poRec = store.approvals.find((r) => r.id === 'PO-2026-141') || {};
-    const motRec = store.approvals.find((r) => r.id === 'FT-1115T-MOT') || {};
-    const jwOrder = store.jobWork.orders.find((o) => o.order === 'JW-PO-2026-028') || {};
-    const jwVendor = store.jobWork.vendors.find((v) => v.late) || store.jobWork.vendors[0] || {};
-    const dcAlert = store.alerts.find((a) => a.id === 'ALT-03') || {};
-
-    const decisionItems = [
+    const queueItems = [
       {
         id: 'PO-2026-141',
-        title: 'Purchase order above limit',
-        meta: `Shakti Steel Traders · ${formatINR(244000)}`,
-        statusLabel: 'Above limit',
-        statusTone: 'is-amber',
-        scopeLabel: 'Live',
+        title: 'Purchase Order Over Limit',
+        meta: 'Shakti Steel Traders · ₹2,44,000',
+        pill: 'Above limit',
+        pillCls: 'pill-lime',
+        tone: 'amber',
+        ic: 'shoppingCart',
         href: '#/approvals?tab=pos',
-        ctaLabel: 'Open in Approvals',
-        summary: poRec.whyHere || 'Exceeds manager sign-off limit of ₹2.00 L.',
-        details: [
-          { k: 'Record', v: 'PO-2026-141' },
-          { k: 'Item', v: poRec.title || 'SS410 Shaft Bars & Bushings' },
-          { k: 'Supplier', v: 'Shakti Steel Traders' },
-          { k: 'Value', v: `${formatINR(244000)} (above ₹2.00 L limit)` },
-          { k: 'Submitted by', v: poRec.submittedFull || 'Anita M., Purchase' },
-          { k: 'Date', v: poRec.date || '24 Nov 2026' },
-          { k: 'Impact', v: poRec.usedIn || '3 open pump orders' }
-        ]
+        focusBadge: 'PO-2026-141 · Pending',
+        focusSub: 'Requires CEO sign-off (> ₹2.00 L)',
+        callouts: {
+          tl: { k: 'Value', v: '₹2.44 L' },
+          tr: { k: 'Vendor', v: 'Shakti Steel' },
+          bl: { k: 'Open POs', v: `${pd.poOpen} · ${pd.poOverdue} late` },
+          br: { k: 'Readiness', v: `${store.mrp.readyPct}% ready` }
+        },
+        barLabel: 'Today · PPV vs Plan',
+        barVal: `${pd.ppvSpent.toFixed(2)} / ${pd.ppvPlanTotal.toFixed(1)} L`,
+        barPos: Math.min(92, Math.max(18, Math.round((pd.ppvSpent / pd.ppvPlanTotal) * 100)))
       },
       {
         id: 'DC-OUT-202',
-        title: 'Challan 14 days overdue',
-        meta: 'Lakshmi CNC Works · 34 impellers out',
-        statusLabel: 'Critical',
-        statusTone: 'is-red',
-        scopeLabel: 'Live',
+        title: 'Challan 14 Days Overdue',
+        meta: 'Lakshmi CNC · 34 impellers out',
+        pill: 'Critical',
+        pillCls: 'pill-red',
+        tone: 'red',
+        ic: 'truck',
         href: '#/job-work',
-        ctaLabel: 'Open Job Work',
-        summary: dcAlert.impact || '34 impellers not returned from subcontractor.',
-        details: [
-          { k: 'Challan', v: 'DC-OUT-202' },
-          { k: 'Vendor', v: jwVendor.name || 'Lakshmi CNC Works' },
-          { k: 'Linked order', v: jwOrder.order || 'JW-PO-2026-028' },
-          { k: 'Age', v: jwVendor.oldest || 'Out 21 days, 14 days late' },
-          { k: 'Owner', v: `${dcAlert.owner || 'Suresh K'}, ${dcAlert.ownerRole || 'Job Work'}` },
-          { k: 'Next step', v: dcAlert.action || 'Escalate to vendor' },
-          { k: 'Vendor open', v: `${jwVendor.challans || 5} challans · ${jwVendor.units || 48} units` }
-        ]
+        focusBadge: 'DC-OUT-202 · 14d late',
+        focusSub: 'Lakshmi CNC Works · 34 impellers',
+        callouts: {
+          tl: { k: 'Challan', v: 'DC-OUT-202' },
+          tr: { k: 'Out Days', v: '21 days' },
+          bl: { k: 'Units Out', v: `${store.jobWork.unitsOut} pcs` },
+          br: { k: 'Return %', v: `${store.jobWork.returnPct}%` }
+        },
+        barLabel: 'Subcontract Return Rate',
+        barVal: `${store.jobWork.returnPct}% returned`,
+        barPos: Math.min(92, Math.round(store.jobWork.returnPct))
       },
       {
         id: 'FT-1115T-MOT',
-        title: 'Motor assembly item approval',
+        title: 'Motor Assembly Item',
         meta: 'Engineering · Used in 2 BOMs',
-        statusLabel: 'Pending review',
-        statusTone: 'is-neutral',
-        scopeLabel: 'Live',
+        pill: 'New item',
+        pillCls: 'pill-info',
+        tone: 'teal',
+        ic: 'checkCircle',
         href: '#/approvals?tab=items',
-        ctaLabel: 'Open in Approvals',
-        summary: motRec.whyHere || 'New item, no earlier version.',
-        details: [
-          { k: 'Item code', v: 'FT-1115T-MOT' },
-          { k: 'Item name', v: motRec.title || 'Motor Assembly' },
-          { k: 'Type', v: motRec.type || 'Component · Electrical' },
-          { k: 'Source', v: motRec.unitSource || 'Nos · Buy from supplier' },
-          { k: 'Quality rule', v: motRec.qcRule || 'Required. Quantity check only' },
-          { k: 'Submitted by', v: motRec.submittedFull || 'Rajesh Sharma, Engineering' },
-          { k: 'Date', v: motRec.date || '03 Nov 2026' }
-        ]
+        focusBadge: 'FT-1115T-MOT · Review',
+        focusSub: 'SP5-1042 trace · Laser-marked',
+        callouts: {
+          tl: { k: 'Serial', v: 'SP5-1042' },
+          tr: { k: 'Coverage', v: `${store.traceability.coveragePct}%` },
+          bl: { k: 'BOMs', v: '2 active' },
+          br: { k: 'IQC Rule', v: 'Qty check' }
+        },
+        barLabel: 'Serial Traceability Coverage',
+        barVal: `${store.traceability.coveragePct}%`,
+        barPos: Math.min(95, Math.round(store.traceability.coveragePct))
       }
     ];
 
-    const activeItem = decisionItems.find((d) => d.id === local.selectedId) || decisionItems[0];
+    const activeFocus = queueItems.find((q) => q.id === local.focusId) || queueItems[0];
+    const approvalProgressPct = Math.min(100, Math.max(12, Math.round((ac.pendingTotal / 12) * 100)));
+    const blockedLots = store.quality.heldOnHold + store.quality.heldRejected;
 
     root.innerHTML = `
-      <div class="kpi-page">
-        <!-- 1. Title & Period Filter (+ unified alerts & compact Export Reports) -->
-        <header class="kpi-header">
-          <div class="kpi-header-main">
-            <h1 class="page-title-hero">Operations Command</h1>
-            <p class="kpi-header-sub">Workflow Tech · ${esc(pd.label)} · other cards are marked Live or with their last count date</p>
-          </div>
-          <div class="kpi-header-controls">
-            ${shell.renderTimeframeTabs()}
-            <a href="#/alerts" class="kpi-alert-pill" aria-label="Open alerts: ${al.openTotal} alerts, ${al.critical} critical">
-              ${icon('alertTriangle', 15)}
-              <span class="num">${al.openTotal} alerts, ${al.critical} critical</span>
-            </a>
-            <button type="button" class="btn btn-white btn-sm" style="height:38px" id="kpi-download-btn">
-              ${icon('download', 15)} Export Reports
-            </button>
-          </div>
-        </header>
+      <div class="medora-spatial-grid">
+        <!-- ================= ZONE 2: CENTER WORKSPACE ================= -->
+        <div class="medora-zone-center">
+          <!-- Row 1: Editorial Hero, Dot-Matrix Census, Trajectory Ribbon & Top Actions -->
+          <section class="medora-hero-row" aria-label="Operations Command Center">
+            <div class="medora-hero-top">
+              <div class="medora-hero-identity">
+                <h1 class="page-title-hero">Operations Command</h1>
+                <span class="medora-role-pill">Workflow Tech · Management / CEO</span>
+              </div>
+              ${shell.renderTimeframeTabs()}
+            </div>
 
-        <!-- 2. Needs your decision (directly below header, visible above fold at 1280x720) -->
-        <section aria-labelledby="decision-heading">
-          <div class="kpi-section-head">
-            <h2 class="kpi-section-title" id="decision-heading">Needs your decision</h2>
-            <a href="#/approvals" class="arrow-link" style="font-size:14px">
-              ${ac.pendingTotal} pending approvals (${ac.pendingByTab.items} items, ${ac.pendingByTab.boms} BOMs, ${ac.pendingByTab.pos} PO) · Live ${icon('arrowRight', 14)}
-            </a>
-          </div>
-          <div class="kpi-decision-grid">
-            ${decisionItems.map((item) => {
-              const isSelected = local.drawerOpen && item.id === local.selectedId;
-              return `
-                <article class="kpi-decision-card ${isSelected ? 'is-selected' : ''}" data-decision-id="${esc(item.id)}" tabindex="0" role="button" aria-expanded="${isSelected}" aria-controls="kpi-drawer">
-                  <div class="kpi-decision-top">
-                    <span class="kpi-decision-code">${esc(item.id)}</span>
-                    <span class="kpi-problem-pill ${item.statusTone}">${esc(item.statusLabel)}</span>
+            <div class="medora-hero-split">
+              <div class="medora-hero-main">
+                <!-- Dot-Matrix Plant Census Strip -->
+                <div class="medora-census-strip" aria-label="Key plant metrics">
+                  <div class="medora-census-item" title="Finished pumps: ${pd.pumps} (${pd.pumpsTrend})">
+                    ${charts.renderDotNum(pd.pumps, { height: 32, dotSize: 4.5, gap: 1.5 })}
+                    <span class="pill pill-lime">Pumps</span>
+                  </div>
+                  <div class="medora-census-item" title="Inventory value: ${formatCr(store.stock.totalCr)}">
+                    ${charts.renderDotNum(store.stock.totalCr.toFixed(2), { height: 32, dotSize: 4.5, gap: 1.5 })}
+                    <span class="pill pill-white">Cr Stock</span>
+                  </div>
+                  <div class="medora-census-item" title="Production orders on time: ${pd.ordersOnTimePct}%">
+                    ${charts.renderDotNum(`${pd.ordersOnTimePct}%`, { height: 32, dotSize: 4.5, gap: 1.5 })}
+                    <span class="pill pill-white">On-Time</span>
+                  </div>
+                  <div class="medora-census-item" title="Overdue purchase orders: ${pd.poOverdue}">
+                    ${charts.renderDotNum(pd.poOverdue, { height: 32, dotSize: 4.5, gap: 1.5, color: '#D63649' })}
+                    <span class="pill pill-red">Late PO</span>
+                  </div>
+                </div>
+
+                <!-- Shift / PPV Trajectory Ribbon -->
+                <div class="medora-ribbon" aria-label="PPV trajectory ribbon">
+                  <div class="ribbon-now-pill">
+                    <span class="ribbon-icon-badge" aria-hidden="true">${icon('signal', 15)}</span>
+                    <span style="font-size:12px;font-weight:600">PPV Live</span>
+                  </div>
+                  <div class="ribbon-svg-wrap">
+                    ${charts.renderTrajectoryRibbonPlot(pd.ppvSeries, pd.ppvPlan)}
+                  </div>
+                  <div class="ribbon-meta">
+                    <span class="ribbon-meta-val num">₹${pd.ppvSpent.toFixed(2)} L</span>
+                    <span class="ribbon-meta-sub">${esc(pd.ppvPct)}</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Top Right Action Cards: Export Reports + Live Plant Pulse -->
+              <div class="medora-action-cards">
+                <button type="button" class="medora-dicom-card" id="kpi-download-btn" aria-label="Export management KPI report as CSV">
+                  <div class="tilted-sheets" aria-hidden="true">
+                    <div class="tilted-sheet s1">
+                      <span class="sheet-line short"></span>
+                      <span class="sheet-line"></span>
+                      <span class="sheet-line"></span>
+                    </div>
+                    <div class="tilted-sheet s2">
+                      <span class="sheet-line short"></span>
+                      <span class="sheet-line"></span>
+                      <span class="sheet-line"></span>
+                    </div>
                   </div>
                   <div>
-                    <h3 class="kpi-decision-title">${esc(item.title)}</h3>
-                    <p class="kpi-decision-meta">${esc(item.meta)}</p>
+                    <div class="medora-action-title">Export Reports</div>
+                    <div class="medora-action-sub">CSV · ${esc(pd.label)}</div>
                   </div>
-                  <div class="kpi-decision-foot">
-                    <span class="kpi-scope-tag">${esc(item.scopeLabel)}</span>
-                    <a href="${item.href}" class="kpi-card-link" data-direct-link="true">Open ${icon('arrowRight', 13)}</a>
+                </button>
+
+                <a href="#/alerts" class="medora-pulse-card" aria-label="Open live plant pulse alerts">
+                  <div style="display:flex;align-items:center;justify-content:space-between">
+                    <span class="medora-pulse-icon" aria-hidden="true">${icon('bell', 18)}</span>
+                    <span class="pill" style="background:rgba(255,255,255,0.24);color:#FFFFFF;font-size:11px">${al.critical} crit</span>
                   </div>
-                </article>
-              `;
-            }).join('')}
-          </div>
-        </section>
-
-        <!-- 3. Four Equal KPI Cards (solid tabular Urbanist numerals) -->
-        <section aria-label="Key performance indicators">
-          <div class="kpi-four-grid">
-            <article class="kpi-card">
-              <div class="kpi-card-head">
-                <span class="kpi-card-label">On-Time</span>
-                <span class="kpi-scope-tag">${esc(periodShort)}</span>
+                  <div>
+                    <div class="medora-action-title">Live Plant Pulse</div>
+                    <div class="medora-action-sub">${al.openTotal} open alerts · act now</div>
+                  </div>
+                </a>
               </div>
-              <div class="kpi-figure">${pd.ordersOnTimePct}%</div>
-              <p class="kpi-card-detail">
-                <span class="${pd.delayed > 0 ? 'kpi-problem-pill is-amber' : ''}">${pd.delayed} delayed</span>
-                · ${pd.pumps} pumps (${esc(pd.pumpsTrend)})
-              </p>
-              <div class="kpi-card-foot">
-                <a href="#/production" class="arrow-link" style="font-size:13px">Production ${icon('arrowRight', 13)}</a>
-              </div>
-            </article>
-
-            <article class="kpi-card">
-              <div class="kpi-card-head">
-                <span class="kpi-card-label">Plant Readiness</span>
-                <span class="kpi-scope-tag">Live</span>
-              </div>
-              <div class="kpi-figure">${store.mrp.readyPct}%</div>
-              <p class="kpi-card-detail">${store.mrp.shortItems} items short · ${store.mrp.proposals} MRP proposals</p>
-              <div class="kpi-card-foot">
-                <a href="#/production" class="arrow-link" style="font-size:13px">MRP &amp; Planning ${icon('arrowRight', 13)}</a>
-              </div>
-            </article>
-
-            <article class="kpi-card">
-              <div class="kpi-card-head">
-                <span class="kpi-card-label">Purchase Spend vs Plan</span>
-                <span class="kpi-scope-tag">${esc(periodShort)}</span>
-              </div>
-              <div class="kpi-figure">₹${pd.ppvSpent.toFixed(2)} L</div>
-              <p class="kpi-card-detail">vs ₹${pd.ppvPlanTotal.toFixed(2)} L plan · ${esc(pd.ppvPct)}</p>
-              <div class="kpi-card-foot">
-                <a href="#/procurement" class="arrow-link" style="font-size:13px">Procurement ${icon('arrowRight', 13)}</a>
-              </div>
-            </article>
-
-            <article class="kpi-card">
-              <div class="kpi-card-head">
-                <span class="kpi-card-label">Late POs</span>
-                <span class="kpi-scope-tag">Live</span>
-              </div>
-              <div class="kpi-figure ${pd.poOverdue > 0 ? 'is-red' : ''}">${pd.poOverdue}</div>
-              <p class="kpi-card-detail">of ${pd.poOpen} open purchase orders</p>
-              <div class="kpi-card-foot">
-                <a href="#/procurement" class="arrow-link" style="font-size:13px">Procurement ${icon('arrowRight', 13)}</a>
-              </div>
-            </article>
-          </div>
-        </section>
-
-        <!-- 4. One Main Chart: Purchase Spend vs Plan -->
-        <section class="kpi-chart-card" aria-labelledby="spend-chart-heading">
-          <div class="card-head">
-            <div>
-              <h2 class="kpi-section-title" id="spend-chart-heading">Purchase Spend vs Plan</h2>
-              <p class="kpi-card-detail" style="margin-top:2px">Daily spend compared against standard cost plan · ${esc(pd.ppvRange)}</p>
             </div>
-            <span class="kpi-scope-tag">${esc(periodShort)}</span>
-          </div>
-          ${charts.renderPPVBarChart(pd.ppvSeries, pd.ppvPlan, pd.ppvRange)}
-          <div class="kpi-chart-legend" aria-label="Chart legend">
-            <span class="legend-item"><span class="kpi-chart-swatch" style="background:#1F4E54"></span>At or below plan</span>
-            <span class="legend-item"><span class="kpi-chart-swatch" style="background:#B42334"></span>Above plan</span>
-            <span class="legend-item"><span class="legend-dashed"></span>Plan: ₹${pd.ppvPlan.toFixed(1)} L / day</span>
-          </div>
-          <div class="card-foot" style="font-size:14px;color:var(--ink-2)">
-            <span class="num">Spent ₹${pd.ppvSpent.toFixed(2)} L against a plan of ₹${pd.ppvPlanTotal.toFixed(2)} L</span>
-            <span class="num" style="font-weight:600;color:var(--green-ink)">Saved ₹${pd.ppvSaved.toFixed(2)} L</span>
-          </div>
-        </section>
+          </section>
 
-        <!-- 5. Compact Row: Quality, Traceability, Inventory Accuracy, Critical Stock -->
-        <section aria-label="Operational health summary">
-          <div class="kpi-compact-grid">
-            <article class="kpi-compact-card">
-              <div class="kpi-card-head">
-                <span class="kpi-card-label">Quality</span>
-                <span class="kpi-scope-tag">Live</span>
+          <!-- Row 2: Signature Aura Cards (Green + Solar + Pending Approvals) -->
+          <section class="medora-aura-row" aria-label="Readiness, PPV spend, and pending approvals">
+            <article class="medora-aura-green">
+              <div class="medora-aura-head">
+                <span class="medora-aura-label">Plant Readiness</span>
+                <span class="medora-aura-chip">MRP Live</span>
               </div>
-              <div class="kpi-compact-value ${blockedLots > 0 ? 'is-amber' : ''}">${blockedLots} blocked lots</div>
-              <p class="kpi-card-detail">${store.quality.heldOnHold} on hold · ${store.quality.heldRejected} rejected (${store.quality.rejectedTotalPcs} pcs)</p>
-              <div class="kpi-card-foot">
-                <a href="#/quality" class="arrow-link" style="font-size:13px">Quality ${icon('arrowRight', 13)}</a>
+              <div class="medora-aura-num-row">
+                ${charts.renderDotNum(store.mrp.readyPct, { height: 40, dotSize: 5, gap: 1.6, color: '#FFFFFF' })}
+                <span class="medora-aura-unit">% ready</span>
+              </div>
+              ${charts.renderDotHistogram([72, 78, 81, 79, 85, 83, 88, 86, 90, 89, 87, store.mrp.readyPct], `Plant readiness score ${store.mrp.readyPct}%`)}
+              <div class="medora-aura-head" style="font-size:11.5px;opacity:0.92">
+                <span>${store.mrp.shortItems} short · ${store.mrp.proposals} proposals</span>
+                <a href="#/production" style="font-weight:600;text-decoration:underline;text-underline-offset:2px">MRP →</a>
               </div>
             </article>
 
-            <article class="kpi-compact-card">
-              <div class="kpi-card-head">
-                <span class="kpi-card-label">Traceability</span>
-                <span class="kpi-scope-tag">Live</span>
+            <article class="medora-aura-solar">
+              <div class="medora-aura-head">
+                <span class="medora-aura-label">Live PPV Spend</span>
+                <span class="medora-aura-chip">${esc(pd.ppvPct)}</span>
               </div>
-              <div class="kpi-compact-value">${store.traceability.coveragePct}%</div>
-              <p class="kpi-card-detail">${store.traceability.totalSerials.toLocaleString('en-IN')} laser-marked pump serials</p>
-              <div class="kpi-card-foot">
-                <a href="#/traceability" class="arrow-link" style="font-size:13px">Traceability ${icon('arrowRight', 13)}</a>
+              <div class="medora-aura-num-row">
+                ${charts.renderDotNum(pd.ppvSpent.toFixed(2), { height: 40, dotSize: 4.8, gap: 1.5, color: '#FFFFFF' })}
+                <span class="medora-aura-unit">₹L</span>
               </div>
-            </article>
-
-            <article class="kpi-compact-card">
-              <div class="kpi-card-head">
-                <span class="kpi-card-label">Inventory Accuracy</span>
-                <span class="kpi-scope-tag">Last count ${esc(store.stock.lastCountDate)}</span>
-              </div>
-              <div class="kpi-compact-value">${store.stock.accuracyPct}%</div>
-              <p class="kpi-card-detail">${formatCr(store.stock.totalCr)} · ${store.stock.activeItems} items (+${store.stock.changePct}% vs Oct)</p>
-              <div class="kpi-card-foot">
-                <a href="#/inventory" class="arrow-link" style="font-size:13px">Inventory ${icon('arrowRight', 13)}</a>
+              ${charts.renderSolarWaveform(pd.ppvSeries, `Live PPV spend ₹${pd.ppvSpent.toFixed(2)} L vs plan ₹${pd.ppvPlanTotal.toFixed(2)} L`)}
+              <div class="medora-aura-head" style="font-size:11.5px;opacity:0.94">
+                <span>Saved ₹${pd.ppvSaved.toFixed(2)} L vs plan</span>
+                <a href="#/procurement" style="font-weight:600;text-decoration:underline;text-underline-offset:2px">POs →</a>
               </div>
             </article>
 
-            <article class="kpi-compact-card">
-              <div class="kpi-card-head">
-                <span class="kpi-card-label">Critical Stock</span>
-                <span class="kpi-scope-tag">Live</span>
+            <article class="medora-pending-card">
+              <div class="medora-aura-head">
+                <span style="font-size:13.5px;font-weight:600;color:var(--ink)">CEO Approvals</span>
+                <span class="pill ${ac.pendingTotal > 0 ? 'pill-lime' : 'pill-green'}">${ac.pendingTotal} waiting</span>
               </div>
-              <div class="kpi-compact-value is-red">${store.stock.lowStock.length} items low</div>
-              <div class="kpi-stock-rows">
-                ${store.stock.lowStock.map((s) => `
-                  <div class="kpi-stock-row" title="${esc(s.name)} — ${s.stock} of ${s.min} minimum">
-                    <span class="kpi-stock-code">${esc(s.code)}</span>
-                    <span class="num" style="font-weight:600;color:${s.tone === 'red' ? 'var(--red)' : 'var(--amber)'}">${s.stock} / ${s.min}</span>
+              <div style="display:flex;flex-direction:column;gap:6px">
+                <div class="lime-progress-track" aria-hidden="true">
+                  <div class="lime-progress-fill" style="width:${approvalProgressPct}%"></div>
+                </div>
+                <span style="font-size:11px;color:var(--mute)">Queue pressure · live now</span>
+              </div>
+              <div class="pending-quick-links">
+                <a href="#/approvals?tab=items" class="pending-link-row">
+                  <span>Items (Engineering)</span>
+                  <span class="mono" style="font-weight:600">${ac.pendingByTab.items}</span>
+                </a>
+                <a href="#/approvals?tab=boms" class="pending-link-row">
+                  <span>BOM Assemblies</span>
+                  <span class="mono" style="font-weight:600">${ac.pendingByTab.boms}</span>
+                </a>
+                <a href="#/approvals?tab=pos" class="pending-link-row">
+                  <span>PO Above Limit</span>
+                  <span class="mono" style="font-weight:600">${ac.pendingByTab.pos}</span>
+                </a>
+              </div>
+            </article>
+          </section>
+
+          <!-- Row 3: 4 Precision Vital Aura Cards -->
+          <section class="medora-vitals-row" aria-label="Quality, traceability, accuracy and critical stock">
+            <article class="medora-vital-card">
+              <div class="vital-head">
+                <div>
+                  <div class="vital-title">QC / Blocked</div>
+                  <div class="vital-sub">Incoming hold</div>
+                </div>
+                <span class="pill pill-amber">${blockedLots} lots</span>
+              </div>
+              <div class="vital-thermal-body">
+                ${charts.renderThermalPill(64, `${blockedLots} lots`)}
+                <div style="display:flex;flex-direction:column;gap:6px;flex:1">
+                  <div>
+                    <div class="vital-big num">${store.quality.heldOnHold} hold</div>
+                    <div class="vital-sub">Awaiting QA</div>
+                  </div>
+                  <div>
+                    <div class="vital-big num" style="color:var(--red)">${store.quality.heldRejected} rej</div>
+                    <div class="vital-sub">${store.quality.rejectedTotalPcs} pcs total</div>
+                  </div>
+                </div>
+              </div>
+              <a href="#/quality" class="arrow-link">Open Quality →</a>
+            </article>
+
+            <article class="medora-vital-card">
+              <div class="vital-head">
+                <div>
+                  <div class="vital-title">Traceability</div>
+                  <div class="vital-sub">Laser-marked</div>
+                </div>
+                <span class="pill pill-green">Verified</span>
+              </div>
+              <div class="vital-dial-body">
+                ${charts.renderRadialDotDial(store.traceability.coveragePct, `Traceability coverage ${store.traceability.coveragePct}%`)}
+                <div>
+                  <div class="vital-big num">${store.traceability.totalSerials.toLocaleString('en-IN')}</div>
+                  <div class="vital-sub">pump serials</div>
+                </div>
+              </div>
+              <a href="#/traceability" class="arrow-link">Trace Serial →</a>
+            </article>
+
+            <article class="medora-vital-card">
+              <div class="vital-head">
+                <div>
+                  <div class="vital-title">Inv. Accuracy</div>
+                  <div class="vital-sub">Book vs count</div>
+                </div>
+                <span class="pill pill-white">Audited</span>
+              </div>
+              <div>
+                <div class="vital-big num">${store.stock.accuracyPct}%</div>
+                <div class="vital-sub">Last count ${esc(store.stock.lastCountDate)}</div>
+              </div>
+              ${charts.renderMiniSpline([97.2, 97.6, 98.0, 97.9, 98.3, store.stock.accuracyPct], '#124E54', 'Inventory accuracy spline')}
+              <a href="#/inventory" class="arrow-link">Open Inventory →</a>
+            </article>
+
+            <article class="medora-vital-card">
+              <div class="vital-head">
+                <div>
+                  <div class="vital-title">Critical Stock</div>
+                  <div class="vital-sub">Below minimum</div>
+                </div>
+                <span class="pill pill-red">${store.stock.lowStock.length} low</span>
+              </div>
+              <div class="vital-biomarker-list">
+                ${store.stock.lowStock.map((item) => `
+                  <div class="medora-biomarker-item" title="${esc(item.name)} — ${item.stock} / min ${item.min}">
+                    <span class="biomarker-label">${esc(item.code)}</span>
+                    <span class="mono" style="font-weight:600;color:${item.tone === 'red' ? 'var(--red)' : 'var(--amber)'}">${item.stock}/${item.min}</span>
                   </div>
                 `).join('')}
               </div>
-              <div class="kpi-card-foot">
-                <a href="#/inventory" class="arrow-link" style="font-size:13px">Restock ${icon('arrowRight', 13)}</a>
-              </div>
+              <a href="#/inventory" class="arrow-link">Restock Items →</a>
             </article>
+          </section>
+
+          <!-- Row 4: Priority Executive Queue (Click card to update Zone 3 Focus) -->
+          <section aria-label="Priority executive queue">
+            <div class="medora-section-head" style="margin-bottom:10px">
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                <h2 class="medora-section-title">Priority Executive Queue</h2>
+                <span class="pill pill-white">${queueItems.length} spotlight items</span>
+              </div>
+              <span class="showing-label">Click a card to inspect in Plant Telemetry</span>
+            </div>
+            <div class="medora-queue-grid">
+              ${queueItems.map((q) => `
+                <article class="medora-queue-card ${q.id === activeFocus.id ? 'is-selected' : ''}" data-focus-id="${esc(q.id)}" tabindex="0" role="button" aria-pressed="${q.id === activeFocus.id}">
+                  <div class="queue-card-top">
+                    <span class="queue-aura-icon tone-${q.tone}" aria-hidden="true">${icon(q.ic, 19)}</span>
+                    <span class="pill ${q.pillCls}">${esc(q.pill)}</span>
+                  </div>
+                  <div>
+                    <div class="queue-code">${esc(q.id)}</div>
+                    <div class="queue-title">${esc(q.title)}</div>
+                    <div class="queue-meta">${esc(q.meta)}</div>
+                  </div>
+                  <div class="queue-card-foot">
+                    <span class="showing-label">${q.id === activeFocus.id ? 'In spotlight' : 'Preview'}</span>
+                    <a href="${q.href}" class="queue-open-btn" data-stop-focus="true">Open ${icon('arrowUpRight', 13)}</a>
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          </section>
+        </div>
+
+        <!-- ================= ZONE 3: RIGHT PLANT TELEMETRY PANEL ================= -->
+        <aside class="medora-zone-right" aria-label="Plant telemetry spotlight">
+          <div class="zone3-head">
+            <div>
+              <h2 class="zone3-title">Plant Telemetry</h2>
+              <p class="zone3-sub">${esc(activeFocus.focusSub)}</p>
+            </div>
+            <span class="pill pill-lime" style="gap:6px">
+              <span class="live-dot-dark" aria-hidden="true"></span>
+              Live
+            </span>
           </div>
-        </section>
+
+          <div class="medora-spatial-canvas">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+              <span class="mono" style="font-size:11.5px;font-weight:600;color:var(--ink)">${esc(activeFocus.focusBadge)}</span>
+              <a href="#/traceability" class="arrow-link" style="font-size:11.5px">Trace →</a>
+            </div>
+
+            <div class="spatial-stage">
+              ${charts.renderPumpFocusGraphic()}
+              <div class="spatial-callout tl">
+                <span class="callout-k">${esc(activeFocus.callouts.tl.k)}</span>
+                <span class="callout-v mono">${esc(activeFocus.callouts.tl.v)}</span>
+              </div>
+              <div class="spatial-callout tr">
+                <span class="callout-k">${esc(activeFocus.callouts.tr.k)}</span>
+                <span class="callout-v">${esc(activeFocus.callouts.tr.v)}</span>
+              </div>
+              <div class="spatial-callout bl">
+                <span class="callout-k">${esc(activeFocus.callouts.bl.k)}</span>
+                <span class="callout-v num">${esc(activeFocus.callouts.bl.v)}</span>
+              </div>
+              <div class="spatial-callout br">
+                <span class="callout-k">${esc(activeFocus.callouts.br.k)}</span>
+                <span class="callout-v num">${esc(activeFocus.callouts.br.v)}</span>
+              </div>
+            </div>
+
+            <a href="#/traceability" class="medora-telemetry-bar" title="Open Pump Traceability">
+              <div class="telemetry-bar-head">
+                <span>${esc(activeFocus.barLabel)}</span>
+                <span class="mono" style="font-weight:600;color:var(--ink-strong)">${esc(activeFocus.barVal)}</span>
+              </div>
+              <div class="telemetry-gradient-track">
+                <div class="telemetry-marker" style="left:${activeFocus.barPos}%"></div>
+              </div>
+            </a>
+          </div>
+
+          <!-- Bottom 2-Column Atmospheric Duo -->
+          <div class="medora-zone3-duo">
+            <a href="#/inventory" class="zone3-duo-main">
+              <div>
+                <div class="zone3-mini-k">Inventory Split</div>
+                <div class="zone3-mini-v num">${formatCr(store.stock.totalCr)}</div>
+              </div>
+              <div class="split-mini-bars">
+                ${store.stock.categories.map((c) => `
+                  <div class="split-mini-row">
+                    <div class="split-mini-row-head">
+                      <span>${esc(c.label.split(' ')[0])}</span>
+                      <span class="mono">${c.pct}%</span>
+                    </div>
+                    <div class="split-mini-track">
+                      <div class="split-mini-fill" style="width:${c.pct}%;background:${c.color === '#0B6B5A' ? '#124E54' : c.color === '#113DBB' ? '#1B405B' : c.color === '#F36F0B' ? '#E69A32' : '#8C939E'}"></div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </a>
+
+            <div class="zone3-duo-stack">
+              <a href="#/production" class="zone3-mini-card">
+                <span class="zone3-mini-k">MRP Engine</span>
+                <span class="zone3-mini-v num">${store.mrp.proposals} proposals</span>
+                <span class="zone3-mini-sub">${store.mrp.exceptions} exc · ${store.mrp.shortItems} short</span>
+              </a>
+              <a href="#/job-work" class="zone3-mini-card">
+                <span class="zone3-mini-k">Subcontractors</span>
+                <span class="zone3-mini-v num">${store.jobWork.openOrders} open DC</span>
+                <span class="zone3-mini-sub">${store.jobWork.unitsOut} units out · 3 vendors</span>
+              </a>
+            </div>
+          </div>
+
+          <a href="#/audit" class="btn btn-primary" style="width:100%;height:40px">
+            Open Exceptions (${store.mrp.exceptionsBtn}) ${icon('arrowUpRight', 15)}
+          </a>
+        </aside>
       </div>
-
-      <!-- Selected Item Slide-Over Side Drawer (no pump illustration) -->
-      <div class="kpi-drawer-backdrop ${local.drawerOpen ? 'is-open' : ''}" id="kpi-drawer-backdrop" aria-hidden="${!local.drawerOpen}"></div>
-      <aside class="kpi-drawer ${local.drawerOpen ? 'is-open' : ''}" id="kpi-drawer" role="dialog" aria-modal="true" aria-labelledby="kpi-drawer-title" aria-hidden="${!local.drawerOpen}">
-        <div class="kpi-drawer-head">
-          <div>
-            <p class="kpi-decision-code" style="margin:0 0 4px">Selected Item</p>
-            <h2 class="kpi-drawer-title" id="kpi-drawer-title">${esc(activeItem.id)}</h2>
-            <p class="kpi-drawer-sub">${esc(activeItem.title)}</p>
-          </div>
-          <button type="button" class="icon-btn" id="kpi-drawer-close" aria-label="Close Selected Item drawer">
-            ${icon('x', 16)}
-          </button>
-        </div>
-
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-          <span class="kpi-problem-pill ${activeItem.statusTone}">${esc(activeItem.statusLabel)}</span>
-          <span class="kpi-scope-tag">${esc(activeItem.scopeLabel)}</span>
-        </div>
-
-        <p class="kpi-drawer-note">${esc(activeItem.summary)}</p>
-
-        <dl class="kpi-drawer-kv">
-          ${activeItem.details.map((row) => `
-            <dt>${esc(row.k)}</dt>
-            <dd>${esc(row.v)}</dd>
-          `).join('')}
-        </dl>
-
-        <div class="kpi-drawer-foot">
-          <a href="${activeItem.href}" class="btn btn-primary" style="flex:1">${esc(activeItem.ctaLabel)} ${icon('arrowRight', 15)}</a>
-          <button type="button" class="btn btn-outline" id="kpi-drawer-dismiss">Close</button>
-        </div>
-      </aside>
     `;
 
-    // Export Reports CSV (fixed: Plant Readiness uses store.mrp.readyPct; On-Time uses pd.ordersOnTimePct)
+    // Bind CSV Export
     const dl = document.getElementById('kpi-download-btn');
     if (dl) {
       dl.addEventListener('click', () => {
@@ -362,52 +447,36 @@
           `sieme-bee-management-kpi-${store.period}.csv`,
           ['Metric', 'Value', 'Notes'],
           [
-            ['On-Time', `${pd.ordersOnTimePct}%`, `${pd.delayed} delayed (${pd.label})`],
-            ['Plant Readiness', `${store.mrp.readyPct}%`, `${store.mrp.shortItems} short, ${store.mrp.proposals} MRP proposals (Live)`],
-            ['Purchase Spend', `₹${pd.ppvSpent.toFixed(2)} L`, `${pd.ppvPct} vs ₹${pd.ppvPlanTotal.toFixed(2)} L plan (${pd.label})`],
-            ['Late POs', pd.poOverdue, `of ${pd.poOpen} open POs (Live)`],
-            ['Finished Pumps', pd.pumps, `${pd.pumpsTrend} (${pd.label})`],
-            ['Inventory Value', formatCr(store.stock.totalCr), `${store.stock.activeItems} active items, ${store.stock.accuracyPct}% accuracy (Last count ${store.stock.lastCountDate})`],
-            ['Pending Approvals', ac.pendingTotal, `${ac.pendingByTab.items} items, ${ac.pendingByTab.boms} BOMs, ${ac.pendingByTab.pos} PO (Live)`],
-            ['Open Alerts', `${al.openTotal} alerts, ${al.critical} critical`, 'Live']
+            ['Finished Pumps', pd.pumps, pd.pumpsTrend],
+            ['Inventory value', formatCr(store.stock.totalCr), `${store.stock.activeItems} active items`],
+            ['Production Readiness', `${pd.ordersOnTimePct}%`, `${pd.delayed} delayed`],
+            ['Open POs', pd.poOpen, `${pd.poOverdue} overdue`],
+            ['PPV Spend', `₹${pd.ppvSpent.toFixed(2)} L`, pd.ppvPct],
+            ['Pending approvals', ac.pendingTotal, `${ac.pendingByTab.items} items, ${ac.pendingByTab.boms} BOMs, ${ac.pendingByTab.pos} PO`]
           ]
         );
       });
     }
 
-    // Bind priority card clicks to open Selected Item side drawer
-    root.querySelectorAll('[data-decision-id]').forEach((card) => {
-      const openItem = () => {
-        local.selectedId = card.getAttribute('data-decision-id');
-        local.drawerOpen = true;
-        window.SB.renderCurrentRoute();
-        const closeBtn = document.getElementById('kpi-drawer-close');
-        if (closeBtn) closeBtn.focus();
+    // Bind Priority Queue spotlight switching
+    root.querySelectorAll('[data-focus-id]').forEach((card) => {
+      const activate = () => {
+        const id = card.getAttribute('data-focus-id');
+        if (id && id !== local.focusId) {
+          local.focusId = id;
+          window.SB.renderCurrentRoute();
+        }
       };
       card.addEventListener('click', (e) => {
-        if (e.target.closest('[data-direct-link]')) return;
-        openItem();
+        if (e.target.closest('[data-stop-focus]')) return;
+        activate();
       });
       card.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          openItem();
+          activate();
         }
       });
     });
-
-    const closeDrawer = () => {
-      const triggerId = local.selectedId;
-      local.drawerOpen = false;
-      updateDrawerDom();
-      const card = triggerId ? document.querySelector(`[data-decision-id="${triggerId}"]`) : null;
-      if (card) card.focus();
-    };
-    const closeBtn = document.getElementById('kpi-drawer-close');
-    const dismissBtn = document.getElementById('kpi-drawer-dismiss');
-    const backdrop = document.getElementById('kpi-drawer-backdrop');
-    if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
-    if (dismissBtn) dismissBtn.addEventListener('click', closeDrawer);
-    if (backdrop) backdrop.addEventListener('click', closeDrawer);
   };
 })();

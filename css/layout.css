@@ -28,7 +28,7 @@
   border-right: none;
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
+  justify-content: space-between;
   padding: 20px 14px 20px 20px;
   gap: 16px;
   overflow-y: auto;
@@ -169,12 +169,12 @@
 }
 
 .nav-section-label {
-  font-size: 12px;
+  font-size: 10.5px;
   font-weight: 600;
-  line-height: 16px;
-  letter-spacing: 0.4px;
+  line-height: 14px;
+  letter-spacing: 0.6px;
   text-transform: uppercase;
-  color: var(--mute);
+  color: var(--mute-soft);
   padding: 0 12px;
   margin: 0;
   white-space: nowrap;
@@ -195,9 +195,9 @@
   padding: 0 8px 0 11px;
   border-radius: 999px;
   color: var(--ink);
-  font-size: 14px;
+  font-size: 12.5px;
   font-weight: 400;
-  line-height: 20px;
+  line-height: 18px;
   border: none;
   background: var(--surface-pill-inactive);
   width: 100%;
@@ -250,9 +250,9 @@
   border-radius: 999px;
   background: var(--bg);
   color: var(--neutral-ink);
-  font-size: 12px;
+  font-size: 10.5px;
   font-weight: 500;
-  line-height: 16px;
+  line-height: 14px;
   white-space: nowrap;
   flex-shrink: 0;
 }
@@ -291,7 +291,92 @@
   transform: scale(1.04);
 }
 
-/* ---------- Detached circular cap button paired with active pill ---------- */
+/* Bottom Plant Handover Dock */
+.shift-dock {
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: 26px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  flex-shrink: 0;
+}
+
+.shift-dock-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.shift-live-pill {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  gap: 6px;
+}
+
+.live-dot-dark {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--ink-strong);
+  flex-shrink: 0;
+}
+
+.shift-clock {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--mute-soft);
+}
+
+.shift-dock-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.shift-dock-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 17px;
+}
+
+.shift-dock-sub {
+  font-size: 11.5px;
+  font-weight: 400;
+  line-height: 15px;
+  color: var(--mute);
+}
+
+.shift-dock-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 16px;
+  background: #FFFFFF;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(26, 29, 33, 0.04);
+  transition: background var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+}
+
+.shift-dock-cta:hover {
+  background: var(--obsidian);
+  color: #FFFFFF;
+}
+
+.dock-cta-icon {
+  display: grid;
+  place-items: center;
+}
 
 /* Rail Collapsed State */
 .app-shell.sidebar-collapsed .sidebar {
@@ -462,7 +547,7 @@
   background: var(--bg);
   color: var(--mute);
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 10px;
   font-weight: 500;
   pointer-events: none;
 }
@@ -533,7 +618,7 @@
   border-radius: 999px;
   background: var(--obsidian);
   color: var(--lime);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
   display: grid;
   place-items: center;
@@ -547,14 +632,14 @@
 }
 
 .user-name {
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
   color: var(--ink);
   white-space: nowrap;
 }
 
 .user-role {
-  font-size: 12px;
+  font-size: 10.5px;
   font-weight: 500;
   color: var(--mute);
   white-space: nowrap;
@@ -590,7 +675,7 @@
 }
 
 .dropdown-sub {
-  font-size: 12px;
+  font-size: 11.5px;
   color: var(--mute);
 }
 
@@ -738,8 +823,8 @@
   }
 }
 
-/* ---------- Below 1366px (768px – 1365px): Auto-collapse sidebar to icon rail ---------- */
-@media (max-width: 1365px) and (min-width: 768px) {
+/* ---------- Tablet (768px – 1279px) ---------- */
+@media (max-width: 1279px) and (min-width: 768px) {
   .app-shell {
     grid-template-columns: var(--sidebar-rail-w) minmax(0, 1fr);
   }
@@ -769,6 +854,7 @@
   .nav-item-label,
   .nav-meta-pill,
   .nav-active-cap,
+  .shift-dock,
   .sidebar .badge-count {
     display: none;
   }
@@ -801,6 +887,14 @@
     padding: 8px 20px 44px;
   }
 
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .grid-charts-main,
   .grid-donuts,
   .grid-2,
@@ -815,16 +909,6 @@
 
   .user-pill {
     padding: 3px;
-  }
-}
-
-@media (max-width: 1023px) and (min-width: 768px) {
-  .grid-4 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .grid-3 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

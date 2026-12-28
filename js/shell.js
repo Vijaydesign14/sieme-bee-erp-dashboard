@@ -44,9 +44,9 @@
       exec: {
         label: 'Executive',
         items: [
-          { route: 'management-kpi', label: 'Management KPI', ic: 'barChart', meta: `${readyPct}%`, tone: '', active: r === 'management-kpi' },
+          { route: 'management-kpi', label: 'Management KPI', ic: 'barChart', meta: `${readyPct}%`, tone: 'lime', active: r === 'management-kpi' },
           { route: 'approvals', label: 'CEO Approvals', ic: 'checkCircle', meta: `${ac.pendingTotal} wait`, tone: ac.pendingTotal > 0 ? 'amber' : '', active: isAppr },
-          { route: 'alerts', label: 'Open Alerts', ic: 'bell', meta: `${al.openTotal} open`, tone: al.openTotal > 0 ? 'is-red' : '', active: r === 'alerts', isAlert: true }
+          { route: 'alerts', label: 'Open Alerts', ic: 'bell', meta: `${al.openTotal} high`, tone: al.openTotal > 0 ? 'is-red' : '', active: r === 'alerts', isAlert: true }
         ]
       },
       ops: {
@@ -110,8 +110,8 @@
 
   function isRailMode() {
     const w = window.innerWidth;
-    if (w >= 768 && w <= 1365) return true;
-    return uiState.sidebarCollapsed && w >= 1366;
+    if (w >= 768 && w <= 1279) return true;
+    return uiState.sidebarCollapsed && w >= 1280;
   }
 
   function bindRailTooltips() {
@@ -148,7 +148,7 @@
 
     const notifBtn = document.getElementById('notif-btn');
     const notifDot = document.getElementById('notif-dot');
-    if (notifBtn) notifBtn.setAttribute('aria-label', `Open alerts (${al.openTotal} alerts, ${al.critical} critical)`);
+    if (notifBtn) notifBtn.setAttribute('aria-label', `Open alerts (${al.openTotal} open, ${al.critical} critical)`);
     if (notifDot) notifDot.style.display = al.openTotal > 0 ? 'block' : 'none';
 
     const mbbAppr = document.getElementById('mbb-approvals-count');
@@ -157,6 +157,28 @@
     if (mbbAppr) mbbAppr.textContent = ac.pendingTotal;
     if (mbbApprWrap) mbbApprWrap.classList.toggle('is-clear', ac.pendingTotal === 0);
     if (mbbAlert) mbbAlert.textContent = al.openTotal;
+
+    const dockClock = document.getElementById('dock-clock');
+    const dockSummary = document.getElementById('dock-summary');
+    const dockCta = document.getElementById('dock-cta');
+    const dockCtaLabel = document.getElementById('dock-cta-label');
+    const readyPct = store.mrp && store.mrp.readinessPct ? store.mrp.readinessPct : 88;
+    if (dockClock) dockClock.textContent = store.lastUpdated || window.SB.currentTimeHHMM();
+    if (dockSummary) {
+      dockSummary.textContent = `CEO · ${ac.pendingTotal} pending approval${ac.pendingTotal === 1 ? '' : 's'} · ${al.openTotal} open alerts · ${readyPct}% readiness.`;
+    }
+    if (dockCta && dockCtaLabel) {
+      if (uiState.currentRoute === 'approvals') {
+        dockCta.setAttribute('href', '#/alerts');
+        dockCtaLabel.textContent = `Review Open Alerts (${al.openTotal})`;
+      } else if (uiState.currentRoute === 'alerts') {
+        dockCta.setAttribute('href', '#/traceability');
+        dockCtaLabel.textContent = 'Open Pump Traceability';
+      } else {
+        dockCta.setAttribute('href', '#/approvals');
+        dockCtaLabel.textContent = `Open CEO Approvals (${ac.pendingTotal})`;
+      }
+    }
 
     renderSidebar();
   }
@@ -425,6 +447,8 @@
     if (mbbApprIcon) mbbApprIcon.innerHTML = icon('checkCircle', 18);
     const mbbAlertIcon = document.getElementById('mbb-alerts-icon');
     if (mbbAlertIcon) mbbAlertIcon.innerHTML = icon('bell', 18);
+    const dockCtaIcon = document.getElementById('dock-cta-icon');
+    if (dockCtaIcon) dockCtaIcon.innerHTML = icon('arrowUpRight', 15);
 
     document.querySelectorAll('[data-sidebar-mode]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -550,7 +574,7 @@
     let flatItems = [];
 
     const SCREENS = [
-      { title: 'Management KPI', sub: 'Operations Command · Purchase Spend, stock, health', hash: '#/management-kpi', ic: 'barChart' },
+      { title: 'Management KPI', sub: 'Operations Command Center · PPV, stock, health', hash: '#/management-kpi', ic: 'barChart' },
       { title: 'CEO Approvals', sub: 'Pending items, BOMs, and POs', hash: '#/approvals', ic: 'checkCircle' },
       { title: 'Open Alerts', sub: 'Critical & warning shop-floor alerts', hash: '#/alerts', ic: 'bell' },
       { title: 'Audit & Exceptions', sub: 'Immutable audit trail & exceptions', hash: '#/audit', ic: 'audit' },
