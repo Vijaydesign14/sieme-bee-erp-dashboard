@@ -64,7 +64,7 @@
 
     const planY = yPos(plan);
     const barSlot = plotW / Math.max(1, series.length);
-    const barW = Math.min(54, barSlot * 0.58);
+    const barW = Math.min(54, barSlot * 0.62);
 
     const barsSvg = series
       .map((d, idx) => {
@@ -74,13 +74,15 @@
         const h = Math.max(2, padT + plotH - y);
         const isOver = Boolean(d.over || d.val > plan);
         const fill = isOver ? '#DC2626' : '#1D4ED8';
-        const valColor = isOver ? '#991B1B' : '#111827';
         const label = `₹${d.val.toFixed(d.val % 1 === 0 ? 1 : 2).replace(/\.(\d)0$/, '.$1')}`;
+        const labelInside = h >= 38;
+        const labelY = labelInside ? y + 22 : y - 10;
+        const labelColor = labelInside ? '#FFFFFF' : isOver ? '#991B1B' : '#111827';
 
         return `
           <g>
             <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" rx="8" fill="${fill}"/>
-            <text x="${cx.toFixed(1)}" y="${(y - 10).toFixed(1)}" text-anchor="middle" font-size="14" font-weight="800" fill="${valColor}">${label}</text>
+            <text x="${cx.toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="middle" font-size="13.5" font-weight="800" fill="${labelColor}">${label}</text>
             <text x="${cx.toFixed(1)}" y="${(H - 16).toFixed(1)}" text-anchor="middle" font-size="13.5" font-weight="700" fill="#374151">${esc(d.label)}</text>
           </g>
         `;
@@ -89,16 +91,16 @@
 
     const budgetLineSvg = `
       <line x1="${padL}" y1="${planY.toFixed(1)}" x2="${W - padR}" y2="${planY.toFixed(1)}" stroke="#111827" stroke-width="2.5" stroke-dasharray="7 5"/>
-      <rect x="${padL + 6}" y="${(planY - 25).toFixed(1)}" width="146" height="22" rx="6" fill="#FFFFFF" stroke="#D5DCE2" stroke-width="1"/>
-      <text x="${padL + 14}" y="${(planY - 10).toFixed(1)}" font-size="13" font-weight="800" fill="#111827">Budget ₹${plan.toFixed(2)} L</text>
+      <rect x="${padL + 6}" y="${(planY - 27).toFixed(1)}" width="146" height="22" rx="6" fill="#FFFFFF" stroke="#D5DCE2" stroke-width="1"/>
+      <text x="${padL + 14}" y="${(planY - 12).toFixed(1)}" font-size="13" font-weight="800" fill="#111827">Budget ₹${plan.toFixed(2)} L</text>
     `;
 
     return `
       <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Purchase spend in lakhs compared with daily budget of ₹${plan.toFixed(2)} lakhs">
         <text x="8" y="18" font-size="13" font-weight="700" fill="#4B5563">₹ Lakhs</text>
         ${gridSvg}
-        ${barsSvg}
         ${budgetLineSvg}
+        ${barsSvg}
       </svg>
     `;
   }
