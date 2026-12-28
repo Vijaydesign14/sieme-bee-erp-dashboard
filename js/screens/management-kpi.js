@@ -7,7 +7,8 @@
   window.SB.screens = window.SB.screens || {};
 
   const local = {
-    focusId: 'PO-2026-141'
+    focusId: 'PO-2026-141',
+    telemetryOpen: true
   };
 
   window.SB.screens['management-kpi'] = function (root) {
@@ -131,18 +132,38 @@
       { label: 'Shakti', val: 2, color: '#E69A32' }
     ];
 
+    const junOtd = store.procurement.otdSeries[0].val;
+    const novOtd = store.procurement.otdSeries[store.procurement.otdSeries.length - 1].val;
+    const otdGainPts = novOtd - junOtd;
+
     root.innerHTML = `
-      <div class="medora-spatial-grid">
+      <div class="medora-spatial-grid${local.telemetryOpen ? '' : ' is-telemetry-collapsed'}">
         <!-- ================= ZONE 2: CENTER WORKSPACE ================= -->
         <div class="medora-zone-center">
-          <!-- Row 1: Editorial Hero, Dot-Matrix Census, Trajectory Ribbon & Top Actions -->
+          <!-- Row 1: Editorial Hero & Consolidated Actions (Hick's / Miller's Law) -->
           <section class="medora-hero-row" aria-label="Operations Command Center">
             <div class="medora-hero-top">
               <div class="medora-hero-identity">
                 <h1 class="page-title-hero">Operations Command</h1>
                 <span class="medora-role-pill">Workflow Tech · Management / CEO</span>
               </div>
-              ${shell.renderTimeframeTabs()}
+              <div class="medora-hero-actions">
+                ${shell.renderTimeframeTabs()}
+                <button type="button" class="medora-header-pill" id="kpi-download-btn" aria-label="Export management KPI report as CSV">
+                  ${icon('download', 14)}
+                  <span>Export CSV</span>
+                </button>
+                <a href="#/alerts" class="medora-header-pill is-alert" aria-label="Open live plant pulse alerts">
+                  ${icon('bell', 14)}
+                  <span>${al.openTotal} alerts · ${al.critical} crit</span>
+                </a>
+                ${local.telemetryOpen ? '' : `
+                  <button type="button" class="medora-header-pill is-lime" id="toggle-telemetry-open" aria-label="Show Plant Telemetry panel">
+                    ${icon('signal', 14)}
+                    <span>Show Telemetry</span>
+                  </button>
+                `}
+              </div>
             </div>
 
             <!-- Modern 4-Card KPI Summary Row -->
@@ -214,41 +235,6 @@
                   ${charts.renderMiniPillBars(latePoBars, { max: 6, unit: ' late POs', ariaLabel: `${pd.poOverdue} overdue POs across 4 suppliers` })}
                 </div>
               </a>
-            </div>
-
-            <!-- Sleek Utility Row: PPV Trajectory Ribbon + Compact Action Cards -->
-            <div class="medora-hero-utility-row">
-              <div class="medora-ribbon" aria-label="PPV trajectory ribbon">
-                <div class="ribbon-now-pill">
-                  <span class="ribbon-icon-badge" aria-hidden="true">${icon('signal', 15)}</span>
-                  <span style="font-size:12px;font-weight:600">PPV Live</span>
-                </div>
-                <div class="ribbon-svg-wrap">
-                  ${charts.renderTrajectoryRibbonPlot(pd.ppvSeries, pd.ppvPlan)}
-                </div>
-                <div class="ribbon-meta">
-                  <span class="ribbon-meta-val num">₹${pd.ppvSpent.toFixed(2)} L</span>
-                  <span class="ribbon-meta-sub">${esc(pd.ppvPct)}</span>
-                </div>
-              </div>
-
-              <div class="medora-action-cards-compact">
-                <button type="button" class="medora-compact-action medora-dicom-compact" id="kpi-download-btn" aria-label="Export management KPI report as CSV">
-                  <span class="medora-compact-icon" aria-hidden="true">${icon('download', 15)}</span>
-                  <span style="min-width:0">
-                    <span class="medora-compact-title" style="display:block">Export CSV</span>
-                    <span class="medora-compact-sub" style="display:block">${esc(pd.label.replace(/^Showing\s+/i, ''))}</span>
-                  </span>
-                </button>
-
-                <a href="#/alerts" class="medora-compact-action medora-pulse-compact" aria-label="Open live plant pulse alerts">
-                  <span class="medora-pulse-icon" aria-hidden="true">${icon('bell', 16)}</span>
-                  <span style="min-width:0">
-                    <span class="medora-compact-title" style="display:block">Plant Pulse</span>
-                    <span class="medora-compact-sub" style="display:block">${al.openTotal} open · ${al.critical} crit</span>
-                  </span>
-                </a>
-              </div>
             </div>
           </section>
 
@@ -511,13 +497,18 @@
               <h2 class="zone3-title">Plant Telemetry</h2>
               <p class="zone3-sub">${esc(activeFocus.focusSub)}</p>
             </div>
-            <span class="pill pill-lime" style="gap:6px">
-              <span class="live-dot-dark" aria-hidden="true"></span>
-              Live
-            </span>
+            <div class="zone3-head-actions">
+              <span class="pill pill-lime" style="gap:6px">
+                <span class="live-dot-dark" aria-hidden="true"></span>
+                Live
+              </span>
+              <button type="button" class="zone3-hide-btn" id="toggle-telemetry-close" aria-label="Hide Plant Telemetry panel" title="Expand main workspace">
+                Hide
+              </button>
+            </div>
           </div>
 
-          <div class="medora-spatial-canvas">
+          <div class="medora-spatial-canvas mc-telemetry-swap">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
               <span class="mono" style="font-size:11.5px;font-weight:600;color:var(--ink)">${esc(activeFocus.focusBadge)}</span>
               <a href="#/traceability" class="arrow-link" style="font-size:11.5px">Trace →</a>
@@ -554,50 +545,57 @@
             </a>
           </div>
 
-          <!-- Bottom 2-Column Atmospheric Duo -->
-          <div class="medora-zone3-duo">
-            <a href="#/inventory" class="zone3-duo-main">
-              <div>
-                <div class="zone3-mini-k">Inventory Split</div>
-                <div class="zone3-mini-v num">${formatCr(store.stock.totalCr)}</div>
+          <!-- Bottom 2-Column Non-Duplicated Operational Duo (Hick's & Miller's Law) -->
+          <div class="zone3-ux-duo">
+            <a href="#/procurement" class="zone3-ux-card">
+              <div class="zone3-ux-top">
+                <span class="zone3-mini-k">Supplier On-Time</span>
+                <span class="zone3-ux-chip is-green">+${otdGainPts} pts</span>
               </div>
-              <div class="split-mini-bars">
-                ${store.stock.categories.map((c) => `
-                  <div class="split-mini-row">
-                    <div class="split-mini-row-head">
-                      <span>${esc(c.label.split(' ')[0])}</span>
-                      <span class="mono">${c.pct}%</span>
-                    </div>
-                    <div class="split-mini-track">
-                      <div class="split-mini-fill" style="width:${c.pct}%;background:${c.color === '#0B6B5A' ? '#124E54' : c.color === '#113DBB' ? '#1B405B' : c.color === '#F36F0B' ? '#E69A32' : '#8C939E'}"></div>
-                    </div>
-                  </div>
-                `).join('')}
+              <div class="zone3-mini-v num">${store.procurement.otdPct}% OTD</div>
+              <div class="zone3-ux-track" aria-hidden="true">
+                <div class="zone3-ux-fill is-green" style="width:${store.procurement.otdPct}%"></div>
               </div>
+              <span class="zone3-mini-sub">${store.procurement.otdDelivered} of ${store.procurement.otdDue} due · since Jun</span>
             </a>
 
-            <div class="zone3-duo-stack">
-              <a href="#/production" class="zone3-mini-card">
-                <span class="zone3-mini-k">MRP Engine</span>
-                <span class="zone3-mini-v num">${store.mrp.proposals} proposals</span>
-                <span class="zone3-mini-sub">${store.mrp.exceptions} exc · ${store.mrp.shortItems} short</span>
-              </a>
-              <a href="#/job-work" class="zone3-mini-card">
+            <a href="#/job-work" class="zone3-ux-card">
+              <div class="zone3-ux-top">
                 <span class="zone3-mini-k">Subcontractors</span>
-                <span class="zone3-mini-v num">${store.jobWork.openOrders} open DC</span>
-                <span class="zone3-mini-sub">${store.jobWork.unitsOut} units out · 3 vendors</span>
-              </a>
-            </div>
+                <span class="zone3-ux-chip is-amber">${store.jobWork.returnPct}% back</span>
+              </div>
+              <div class="zone3-mini-v num">${store.jobWork.openOrders} open DC</div>
+              <div class="zone3-ux-track" aria-hidden="true">
+                <div class="zone3-ux-fill is-amber" style="width:${Math.round(store.jobWork.returnPct)}%"></div>
+              </div>
+              <span class="zone3-mini-sub">${store.jobWork.unitsOut} units out · ${store.jobWork.vendors.length} vendors</span>
+            </a>
           </div>
 
-          <a href="#/audit" class="btn btn-primary" style="width:100%;height:40px">
+          <a href="#/audit" class="btn btn-primary" style="width:100%;height:42px">
             Open Exceptions (${store.mrp.exceptionsBtn}) ${icon('arrowUpRight', 15)}
           </a>
         </aside>
       </div>
     `;
 
-    // Bind CSV Export
+    // Bind progressive disclosure toggles (Zone 3 Plant Telemetry)
+    const closeTel = document.getElementById('toggle-telemetry-close');
+    if (closeTel) {
+      closeTel.addEventListener('click', () => {
+        local.telemetryOpen = false;
+        window.SB.renderCurrentRoute();
+      });
+    }
+    const openTel = document.getElementById('toggle-telemetry-open');
+    if (openTel) {
+      openTel.addEventListener('click', () => {
+        local.telemetryOpen = true;
+        window.SB.renderCurrentRoute();
+      });
+    }
+
+    // Bind CSV Export (accurate Material Readiness vs Orders On Time)
     const dl = document.getElementById('kpi-download-btn');
     if (dl) {
       dl.addEventListener('click', () => {
@@ -607,9 +605,12 @@
           [
             ['Finished Pumps', pd.pumps, pd.pumpsTrend],
             ['Inventory value', formatCr(store.stock.totalCr), `${store.stock.activeItems} active items`],
-            ['Production Readiness', `${pd.ordersOnTimePct}%`, `${pd.delayed} delayed`],
+            ['Material Readiness', `${store.mrp.readyPct}%`, `${store.mrp.shortItems} short, ${store.mrp.proposals} proposals`],
+            ['Orders On Time', `${pd.ordersOnTimePct}%`, `${pd.delayed} delayed`],
             ['Open POs', pd.poOpen, `${pd.poOverdue} overdue`],
             ['PPV Spend', `₹${pd.ppvSpent.toFixed(2)} L`, pd.ppvPct],
+            ['Supplier On-Time Delivery', `${store.procurement.otdPct}%`, `${store.procurement.otdDelivered} of ${store.procurement.otdDue} due`],
+            ['Subcontractor Return Rate', `${store.jobWork.returnPct}%`, `${store.jobWork.unitsOut} units out`],
             ['Pending approvals', ac.pendingTotal, `${ac.pendingByTab.items} items, ${ac.pendingByTab.boms} BOMs, ${ac.pendingByTab.pos} PO`]
           ]
         );
