@@ -34,33 +34,33 @@
   --obsidian: #16181C;
   --obsidian-hover: #262A30;
 
-  /* Semantic Palette (Monochrome Teal Hierarchy) */
+  /* Semantic Palette (Fundamental Colors Only as Extra Accents) */
   --teal: #0D7A5F;
-  --green: #0D7A5F;
-  --green-dark: #085446;
-  --green-mid: #14B8A6;
-  --green-tint: #E6F4F1;
+  --green: #15803D;
+  --green-dark: #166534;
+  --green-mid: #16A34A;
+  --green-tint: #DCFCE7;
   --teal-tint: #E6F4F1;
-  --green-ink: #085446;
+  --green-ink: #166534;
   --green-line: transparent;
 
-  --amber: #0B6B5A;
-  --amber-accent: #14B8A6;
-  --amber-tint: #E6F4F1;
+  --amber: #B45309;
+  --amber-accent: #D97706;
+  --amber-tint: #FEF3C7;
   --amber-line: transparent;
 
-  --red: #085446;
-  --red-accent: #0D7A5F;
-  --red-tint: #D1EFE9;
-  --red-badge-active: #0D7A5F;
+  --red: #B91C1C;
+  --red-accent: #DC2626;
+  --red-tint: #FEE2E2;
+  --red-badge-active: #DC2626;
   --red-line: transparent;
 
-  --rose: #0D7A5F;
-  --rose-deep: #085446;
+  --rose: #DC2626;
+  --rose-deep: #991B1B;
 
-  --info: #0B6B5A;
-  --info-accent: #0D7A5F;
-  --info-tint: #E6F4F1;
+  --info: #1D4ED8;
+  --info-accent: #2563EB;
+  --info-tint: #DBEAFE;
   --info-line: transparent;
 
   --neutral-ink: #5C636E;
@@ -98,14 +98,14 @@
   --font-inter: "Urbanist", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  --text-xs: 0.75rem;       /* 12px */
-  --text-sm: 0.8125rem;     /* 13px */
-  --text-base: 0.875rem;    /* 14px */
-  --text-md: 1rem;          /* 16px */
-  --text-lg: 1.125rem;      /* 18px */
-  --text-title: 1.75rem;    /* 28px */
-  --text-hero: clamp(1.9rem, 2.8vw, 2.5rem); /* 40px editorial Urbanist hero */
-  --text-stat: 1.75rem;     /* 28px */
+  --text-xs: 0.875rem;      /* 14px (+2px) */
+  --text-sm: 0.9375rem;     /* 15px (+2px) */
+  --text-base: 1rem;        /* 16px (+2px) */
+  --text-md: 1.125rem;      /* 18px (+2px) */
+  --text-lg: 1.25rem;       /* 20px (+2px) */
+  --text-title: 1.875rem;   /* 30px (+2px) */
+  --text-hero: clamp(2.05rem, 2.9vw, 2.625rem); /* 42px editorial Urbanist hero (+2px) */
+  --text-stat: 1.875rem;    /* 30px (+2px) */
 
   /* Radii */
   --radius-panel: 32px;

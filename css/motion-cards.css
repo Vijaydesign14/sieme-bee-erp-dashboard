@@ -98,15 +98,15 @@
 }
 
 .mc-chip.is-green {
-  background: rgba(20, 184, 166, 0.20);
-  border-color: rgba(94, 234, 212, 0.36);
-  color: #CCFBF1;
+  background: rgba(22, 163, 74, 0.24);
+  border-color: rgba(134, 239, 172, 0.44);
+  color: #BBF7D0;
 }
 
 .mc-chip.is-solar {
-  background: rgba(20, 184, 166, 0.20);
-  border-color: rgba(94, 234, 212, 0.36);
-  color: #CCFBF1;
+  background: rgba(217, 119, 6, 0.26);
+  border-color: rgba(253, 230, 138, 0.44);
+  color: #FDE68A;
 }
 
 .mc-chip.is-lime {
@@ -182,18 +182,18 @@
 .mc-step-reality {
   background: linear-gradient(180deg, #102624 0%, #091312 100%);
   box-shadow:
-    0 22px 44px -22px rgba(13, 122, 95, 0.56),
-    0 8px 18px -10px rgba(8, 84, 70, 0.38),
-    inset 0 28px 30px -22px rgba(153, 246, 228, 0.22),
-    inset 0 3px 6px rgba(255, 255, 255, 0.14);
+    0 6px 14px -8px rgba(8, 24, 22, 0.28),
+    0 2px 6px -2px rgba(8, 24, 22, 0.16),
+    inset 0 22px 24px -20px rgba(153, 246, 228, 0.18),
+    inset 0 2px 5px rgba(255, 255, 255, 0.12);
 }
 
 .mc-step-reality:hover {
   box-shadow:
-    0 28px 50px -20px rgba(20, 184, 166, 0.62),
-    0 12px 24px -10px rgba(8, 84, 70, 0.44),
-    inset 0 28px 30px -20px rgba(153, 246, 228, 0.28),
-    inset 0 3px 6px rgba(255, 255, 255, 0.20);
+    0 10px 20px -10px rgba(8, 24, 22, 0.34),
+    0 4px 10px -4px rgba(13, 122, 95, 0.20),
+    inset 0 22px 24px -18px rgba(153, 246, 228, 0.24),
+    inset 0 2px 5px rgba(255, 255, 255, 0.16);
 }
 
 .mc-sr-glow-band {
@@ -313,18 +313,18 @@
     linear-gradient(0deg, rgba(16, 38, 36, 0.36), rgba(16, 38, 36, 0.36)),
     linear-gradient(180deg, #102422 0%, #07100F 100%);
   box-shadow:
-    0 22px 44px -22px rgba(13, 122, 95, 0.56),
-    0 8px 18px -10px rgba(8, 84, 70, 0.38),
-    inset 0 28px 30px -22px rgba(153, 246, 228, 0.22),
-    inset 0 3px 6px rgba(255, 255, 255, 0.14);
+    0 6px 14px -8px rgba(8, 24, 22, 0.28),
+    0 2px 6px -2px rgba(8, 24, 22, 0.16),
+    inset 0 22px 24px -20px rgba(153, 246, 228, 0.18),
+    inset 0 2px 5px rgba(255, 255, 255, 0.12);
 }
 
 .mc-nav-glow:hover {
   box-shadow:
-    0 28px 50px -20px rgba(20, 184, 166, 0.64),
-    0 12px 24px -10px rgba(8, 84, 70, 0.44),
-    inset 0 28px 30px -20px rgba(153, 246, 228, 0.28),
-    inset 0 3px 6px rgba(255, 255, 255, 0.20);
+    0 10px 20px -10px rgba(8, 24, 22, 0.34),
+    0 4px 10px -4px rgba(13, 122, 95, 0.20),
+    inset 0 22px 24px -18px rgba(153, 246, 228, 0.24),
+    inset 0 2px 5px rgba(255, 255, 255, 0.16);
 }
 
 .mc-ng-haze {
@@ -462,18 +462,18 @@
     radial-gradient(46.39% 46.39% at 50% 40.12%, rgba(20, 56, 52, 0.42) 0%, rgba(7, 16, 15, 0.72) 100%),
     linear-gradient(180deg, #132826 0%, #07100F 100%);
   box-shadow:
-    0 22px 44px -22px rgba(8, 84, 70, 0.58),
-    0 8px 18px -10px rgba(8, 84, 70, 0.36),
-    inset 0 28px 30px -22px rgba(153, 246, 228, 0.22),
-    inset 0 3px 6px rgba(255, 255, 255, 0.16);
+    0 6px 14px -8px rgba(8, 24, 22, 0.28),
+    0 2px 6px -2px rgba(8, 24, 22, 0.16),
+    inset 0 22px 24px -20px rgba(153, 246, 228, 0.18),
+    inset 0 2px 5px rgba(255, 255, 255, 0.12);
 }
 
 .mc-fast-charge:hover {
   box-shadow:
-    0 28px 50px -20px rgba(20, 184, 166, 0.52),
-    0 12px 24px -10px rgba(13, 122, 95, 0.40),
-    inset 0 28px 30px -20px rgba(153, 246, 228, 0.28),
-    inset 0 3px 6px rgba(255, 255, 255, 0.22);
+    0 10px 20px -10px rgba(8, 24, 22, 0.34),
+    0 4px 10px -4px rgba(13, 122, 95, 0.20),
+    inset 0 22px 24px -18px rgba(153, 246, 228, 0.24),
+    inset 0 2px 5px rgba(255, 255, 255, 0.16);
 }
 
 .mc-fc-top-light {
@@ -495,7 +495,7 @@
 
 .mc-odometer-window {
   display: inline-block;
-  height: 36px;
+  height: 38px;
   overflow: hidden;
   -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000000 16%, #000000 84%, transparent 100%);
   mask-image: linear-gradient(180deg, transparent 0%, #000000 16%, #000000 84%, transparent 100%);
@@ -504,16 +504,16 @@
 .mc-odometer-reel {
   display: flex;
   flex-direction: column;
-  transform: translateY(-36px);
+  transform: translateY(-38px);
   will-change: transform;
   animation: mcRollIn 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .mc-odometer-digit {
   display: block;
-  height: 36px;
-  line-height: 36px;
-  font-size: 34px;
+  height: 38px;
+  line-height: 38px;
+  font-size: 36px;
   font-weight: 700;
   letter-spacing: -0.04em;
   color: #FFFFFF;
@@ -715,7 +715,7 @@
 
 @keyframes mcRollIn {
   from { transform: translateY(0); }
-  to { transform: translateY(-36px); }
+  to { transform: translateY(-38px); }
 }
 
 @keyframes mcChargeSweep {
@@ -815,14 +815,14 @@
 }
 
 .medora-header-pill.is-alert {
-  background: #0D7A5F;
-  border-color: #085446;
+  background: #DC2626;
+  border-color: #B91C1C;
   color: #FFFFFF;
 }
 
 .medora-header-pill.is-alert:hover {
-  background: #085446;
-  border-color: #085446;
+  background: #B91C1C;
+  border-color: #991B1B;
   color: #FFFFFF;
 }
 
@@ -932,15 +932,22 @@
   white-space: nowrap;
 }
 
-.zone3-ux-chip.is-green,
-.zone3-ux-chip.is-amber {
-  background: #E6F4F1;
-  color: #085446;
+.zone3-ux-chip.is-green {
+  background: #DCFCE7;
+  color: #166534;
 }
 
-.zone3-ux-fill.is-green,
+.zone3-ux-chip.is-amber {
+  background: #FEF3C7;
+  color: #B45309;
+}
+
+.zone3-ux-fill.is-green {
+  background: #16A34A;
+}
+
 .zone3-ux-fill.is-amber {
-  background: #0D7A5F;
+  background: #D97706;
 }
 
 /* Fitts's Law hit targets & >= 12px readability floor (Management KPI) */
@@ -1042,7 +1049,7 @@
 }
 
 .notif-dot {
-  background: #0D7A5F;
+  background: #DC2626;
 }
 
 .telemetry-marker {
@@ -1051,7 +1058,7 @@
 }
 
 .pill-solid-priority {
-  background: #0D7A5F;
+  background: #DC2626;
   color: #FFFFFF;
 }
 
@@ -1062,16 +1069,36 @@
   background: radial-gradient(95% 75% at 100% 0%, rgba(13, 122, 95, 0.08) 0%, rgba(255, 255, 255, 0) 68%), #FFFFFF;
 }
 
-.kpi-card-icon.is-green,
-.kpi-card-icon.is-teal,
-.kpi-card-icon.is-amber,
-.kpi-card-icon.is-red {
+.kpi-card-icon.is-green {
+  background: #DCFCE7;
+  color: #166534;
+}
+
+.kpi-card-icon.is-teal {
   background: #E6F4F1;
   color: #085446;
 }
 
-.queue-aura-icon.tone-red,
-.queue-aura-icon.tone-amber,
+.kpi-card-icon.is-amber {
+  background: #FEF3C7;
+  color: #B45309;
+}
+
+.kpi-card-icon.is-red {
+  background: #FEE2E2;
+  color: #B91C1C;
+}
+
+.queue-aura-icon.tone-red {
+  background: #FEE2E2;
+  color: #B91C1C;
+}
+
+.queue-aura-icon.tone-amber {
+  background: #FEF3C7;
+  color: #B45309;
+}
+
 .queue-aura-icon.tone-teal {
   background: #E6F4F1;
   color: #085446;
@@ -1680,5 +1707,75 @@ dialog[open] {
   .nav-item:active,
   .shift-dock-cta:active {
     transform: none !important;
+  }
+}
+
+/* ==========================================================================
+   TYPOGRAPHY +2px SCALE (medora-v13)
+   Increases fixed-px UI typography by +2px for readability across all pages
+   ========================================================================== */
+.nav-section-label { font-size: 12.5px; }
+.nav-item { font-size: 14.5px; }
+.nav-meta-pill { font-size: 13px; }
+.page-title { font-size: 30px; line-height: 36px; }
+.page-sub { font-size: 15px; line-height: 21px; }
+.page-sub-lg { font-size: 15.5px; line-height: 21px; }
+.showing-label,
+.sla-meta-row { font-size: 14px; }
+.period-btn,
+.period-select,
+.filter-pill,
+.btn,
+.btn-pill-table { font-size: 14px; }
+.card-title { font-size: 18px; line-height: 24px; }
+.card-sub,
+.card-foot { font-size: 14px; line-height: 19px; }
+.stat-label-row,
+.stat-label,
+.stat-sub { font-size: 14px; line-height: 19px; }
+.data-table th { font-size: 13.5px; }
+.data-table td { font-size: 14.5px; }
+.pill { font-size: 13.5px; }
+.medora-header-pill { font-size: 14.5px; }
+.zone3-hide-btn { font-size: 14px; }
+.zone3-ux-chip { font-size: 13px; }
+.mc-title { font-size: 15.5px; line-height: 19px; }
+.mc-sub,
+.mc-chip,
+.mc-foot,
+.mc-foot-link,
+.mc-ng-route-head,
+.mc-fc-link,
+.mc-fc-meta-line,
+.mc-battery-ticks { font-size: 13px; }
+.mc-metric-val { font-size: 36px; }
+.mc-metric-unit { font-size: 16px; }
+.mc-odometer-accent { font-size: 15px; }
+.mc-stat-k { font-size: 12.5px; line-height: 15px; }
+.mc-stat-v { font-size: 14.5px; line-height: 18px; }
+.kpi-card-label,
+.kpi-card-unit,
+.kpi-card-pill,
+.kpi-card-micro,
+.vital-sub,
+.queue-code,
+.callout-k,
+.zone3-mini-k,
+.zone3-mini-sub,
+.stat-row,
+.stat-k,
+.stat-v { font-size: 14px; line-height: 19px; }
+.medora-vital-card .arrow-link,
+.queue-open-btn { font-size: 14px; }
+.viz-lolli-row { font-size: 12.5px; }
+.viz-waffle-legend { font-size: 11.5px; }
+.viz-hm-head span,
+.viz-hm-cell { font-size: 11px; }
+.viz-hm-lbl { font-size: 11.5px; }
+
+@media (max-width: 640px) {
+  .mc-metric-val,
+  .mc-odometer-digit {
+    font-size: 32px;
   }
 }
