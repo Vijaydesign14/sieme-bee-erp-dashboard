@@ -23,6 +23,13 @@
   let lastSliderRect = null;
   let lastSliderRoute = null;
   let sliderResizeBound = false;
+  let activeNumberRafIds = [];
+
+  function cancelNumberAnimations() {
+    if (!activeNumberRafIds.length) return;
+    activeNumberRafIds.forEach((id) => cancelAnimationFrame(id));
+    activeNumberRafIds = [];
+  }
 
   function prefersReducedMotion() {
     return Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -117,7 +124,7 @@
 
   function bindFocalSheen(root) {
     if (!root || prefersReducedMotion() || !supportsFinePointer()) return;
-    root.querySelectorAll('.medora-kpi-card, .mc-card').forEach((card) => {
+    root.querySelectorAll('.medora-kpi-card, .mc-card, .stat-card').forEach((card) => {
       if (card.dataset.sheenBound) return;
       card.dataset.sheenBound = '1';
       card.addEventListener('pointermove', (e) => {
@@ -131,9 +138,86 @@
     });
   }
 
+  function animateSvgLines(root) {
+    if (!root) return;
+    const strokes = root.querySelectorAll('.stat-viz svg path, .stat-viz svg polyline, .kpi-viz-slot svg path, .kpi-viz-slot svg polyline');
+    let lineIdx = 0;
+    strokes.forEach((el) => {
+      const stroke = (el.getAttribute('stroke') || '').trim();
+      if (!stroke || stroke === 'none') return;
+      if (el.hasAttribute('stroke-dasharray')) return;
+      const up = stroke.toUpperCase();
+      if (up === '#E6F4F1' || up === '#ECEEF0') return;
+      let len = 0;
+      try {
+        len = el.getTotalLength();
+      } catch {
+        return;
+      }
+      if (!Number.isFinite(len) || len < 20 || len > 2000) return;
+      el.style.strokeDasharray = `${len.toFixed(2)}`;
+      el.style.strokeDashoffset = `${len.toFixed(2)}`;
+      el.classList.add('pg-line-draw');
+      el.style.setProperty('--pg-delay', `${Math.min(140 + lineIdx * 60, 380)}ms`);
+      lineIdx += 1;
+    });
+  }
+
+  function animateNumbers(root) {
+    cancelNumberAnimations();
+    if (!root || prefersReducedMotion()) return;
+    const targets = root.querySelectorAll('.kpi-card-metric .kpi-num-solid, .stat-value, .mc-metric-val');
+    const DURATION = 550;
+    const startTime = performance.now();
+
+    targets.forEach((el) => {
+      if (el.children.length > 0 || el.dataset.numAnimated) return;
+      const original = el.textContent.trim();
+      const m = original.match(/^([₹+\-\s]*)([0-9][0-9,]*(?:\.[0-9]+)?)(.*)$/);
+      if (!m) return;
+      const prefix = m[1] || '';
+      const rawNum = m[2];
+      const suffix = m[3] || '';
+      const targetVal = parseFloat(rawNum.replace(/,/g, ''));
+      if (!Number.isFinite(targetVal) || targetVal === 0) return;
+      const decimals = rawNum.includes('.') ? rawNum.split('.')[1].length : 0;
+      const useCommas = rawNum.includes(',');
+
+      el.dataset.numAnimated = '1';
+
+      const formatVal = (val) => {
+        if (useCommas) {
+          return val.toLocaleString('en-IN', {
+            minimumFractionDigits: decimals,
+            maximumFractionDigits: decimals
+          });
+        }
+        return val.toFixed(decimals);
+      };
+
+      el.textContent = `${prefix}${formatVal(0)}${suffix}`;
+
+      const step = (now) => {
+        if (!el.isConnected) return;
+        const t = Math.min(1, Math.max(0, (now - startTime) / DURATION));
+        if (t >= 1) {
+          el.textContent = original;
+          return;
+        }
+        const eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = `${prefix}${formatVal(targetVal * eased)}${suffix}`;
+        const id = requestAnimationFrame(step);
+        activeNumberRafIds.push(id);
+      };
+      const id = requestAnimationFrame(step);
+      activeNumberRafIds.push(id);
+    });
+  }
+
   function animateView(root, { isRouteChange } = {}) {
     if (!root) return;
     if (prefersReducedMotion()) {
+      cancelNumberAnimations();
       syncPeriodSliders(root, { isRouteChange: true });
       return;
     }
@@ -152,7 +236,7 @@
       if (el.classList.contains('mc-reveal') || el.closest('.mc-card')) return;
       if (!isRouteChange && el.classList.contains('detail-panel')) return;
       el.classList.add('pg-reveal');
-      el.style.setProperty('--pg-delay', `${Math.min(cardIdx * 32, 224)}ms`);
+      el.style.setProperty('--pg-delay', `${Math.min(cardIdx * 55, 440)}ms`);
       cardIdx += 1;
     });
 
@@ -167,9 +251,9 @@
 
     const rows = root.querySelectorAll('.approval-row, .decision-row, .step-btn, .data-table tbody tr');
     rows.forEach((el, idx) => {
-      if (idx >= 10) return;
+      if (idx >= 12) return;
       el.classList.add('pg-row-in');
-      el.style.setProperty('--pg-delay', `${Math.min(idx * 24, 216)}ms`);
+      el.style.setProperty('--pg-delay', `${Math.min(idx * 40, 360)}ms`);
     });
 
     const bars = root.querySelectorAll(
@@ -177,7 +261,7 @@
     );
     bars.forEach((el, idx) => {
       el.classList.add('pg-bar-grow');
-      el.style.setProperty('--pg-delay', `${Math.min(60 + idx * 20, 240)}ms`);
+      el.style.setProperty('--pg-delay', `${Math.min(100 + idx * 35, 420)}ms`);
     });
 
     // beUI: vertical SVG chart bar reveals (skip treemaps & horizontal threshold/goal tracks)
@@ -191,7 +275,7 @@
       const vb = svg ? (svg.getAttribute('viewBox') || '') : '';
       if (/^0\s+0\s+180\s+36$/.test(vb.trim())) return;
       rect.classList.add('pg-bar-y');
-      rect.style.setProperty('--pg-delay', `${Math.min(40 + svgBarIdx * 20, 220)}ms`);
+      rect.style.setProperty('--pg-delay', `${Math.min(120 + svgBarIdx * 45, 440)}ms`);
       svgBarIdx += 1;
     });
 
@@ -199,16 +283,24 @@
     const mapCells = root.querySelectorAll('.viz-waffle-cell, .viz-hm-cell');
     mapCells.forEach((cell, idx) => {
       cell.classList.add('pg-cell-pop');
-      cell.style.setProperty('--pg-delay', `${Math.min(idx * 8, 220)}ms`);
+      cell.style.setProperty('--pg-delay', `${Math.min(80 + idx * 16, 360)}ms`);
     });
+
+    // SVG sparkline / curve draw-in (skips stroke-dasharray arcs like SemiGauge)
+    animateSvgLines(root);
 
     const vizEls = root.querySelectorAll(
       '.stat-viz svg, .kpi-viz-slot svg, .viz-waffle, .viz-heatmap, .viz-hub-map, .handover-card-viz svg'
     );
     vizEls.forEach((el, idx) => {
       el.classList.add('pg-viz-in');
-      el.style.setProperty('--pg-delay', `${Math.min(80 + idx * 24, 240)}ms`);
+      el.style.setProperty('--pg-delay', `${Math.min(100 + idx * 40, 360)}ms`);
     });
+
+    // Smooth KPI number count-up on route transitions
+    if (isRouteChange) {
+      animateNumbers(root);
+    }
 
     // HorizonX sliding tab indicator & OriginKit restrained pointer sheen
     syncPeriodSliders(root, { isRouteChange });
@@ -270,6 +362,8 @@
 
     const root = document.getElementById('view-root');
     if (!root) return;
+
+    cancelNumberAnimations();
 
     if (store.simulateError) {
       shell.syncChrome(meta.section, meta.label);

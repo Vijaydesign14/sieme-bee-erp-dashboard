@@ -495,7 +495,7 @@
 
 .mc-odometer-window {
   display: inline-block;
-  height: 38px;
+  height: 36px;
   overflow: hidden;
   -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000000 16%, #000000 84%, transparent 100%);
   mask-image: linear-gradient(180deg, transparent 0%, #000000 16%, #000000 84%, transparent 100%);
@@ -504,16 +504,16 @@
 .mc-odometer-reel {
   display: flex;
   flex-direction: column;
-  transform: translateY(-38px);
+  transform: translateY(-36px);
   will-change: transform;
   animation: mcRollIn 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .mc-odometer-digit {
   display: block;
-  height: 38px;
-  line-height: 38px;
-  font-size: 36px;
+  height: 36px;
+  line-height: 36px;
+  font-size: 34px;
   font-weight: 700;
   letter-spacing: -0.04em;
   color: #FFFFFF;
@@ -715,7 +715,7 @@
 
 @keyframes mcRollIn {
   from { transform: translateY(0); }
-  to { transform: translateY(-38px); }
+  to { transform: translateY(-36px); }
 }
 
 @keyframes mcChargeSweep {
@@ -1497,22 +1497,22 @@
    Single-color Teal hover accents · Full prefers-reduced-motion support
    ========================================================================== */
 .pg-enter {
-  animation: pgViewIn 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: pgViewIn 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .pg-reveal {
-  animation: pgCardIn 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: pgCardIn 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
   animation-delay: var(--pg-delay, 0ms);
 }
 
 .pg-row-in {
-  animation: pgRowIn 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: pgRowIn 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
   animation-delay: var(--pg-delay, 0ms);
 }
 
 .pg-bar-grow {
   transform-origin: left center;
-  animation: pgBarGrow 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: pgBarGrow 650ms cubic-bezier(0.16, 1, 0.3, 1) both;
   animation-delay: var(--pg-delay, 60ms);
 }
 
@@ -1601,40 +1601,40 @@ dialog[open] {
 @keyframes pgViewIn {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(18px) scale(0.992);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
   }
 }
 
 @keyframes pgCardIn {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(22px) scale(0.97);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
   }
 }
 
 @keyframes pgRowIn {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateX(-16px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateX(0);
   }
 }
 
 @keyframes pgBarGrow {
   from {
-    opacity: 0.55;
-    transform: scaleX(0.08);
+    opacity: 0.6;
+    transform: scaleX(0);
   }
   to {
     opacity: 1;
@@ -1711,80 +1711,9 @@ dialog[open] {
 }
 
 /* ==========================================================================
-   TYPOGRAPHY +2px SCALE (medora-v13)
-   Increases fixed-px UI typography by +2px for readability across all pages
-   ========================================================================== */
-.nav-section-label { font-size: 12.5px; }
-.nav-item { font-size: 14.5px; }
-.nav-meta-pill { font-size: 13px; }
-.page-title { font-size: 30px; line-height: 36px; }
-.page-sub { font-size: 15px; line-height: 21px; }
-.page-sub-lg { font-size: 15.5px; line-height: 21px; }
-.showing-label,
-.sla-meta-row { font-size: 14px; }
-.period-btn,
-.period-select,
-.filter-pill,
-.btn,
-.btn-pill-table { font-size: 14px; }
-.card-title { font-size: 18px; line-height: 24px; }
-.card-sub,
-.card-foot { font-size: 14px; line-height: 19px; }
-.stat-label-row,
-.stat-label,
-.stat-sub { font-size: 14px; line-height: 19px; }
-.data-table th { font-size: 13.5px; }
-.data-table td { font-size: 14.5px; }
-.pill { font-size: 13.5px; }
-.medora-header-pill { font-size: 14.5px; }
-.zone3-hide-btn { font-size: 14px; }
-.zone3-ux-chip { font-size: 13px; }
-.mc-title { font-size: 15.5px; line-height: 19px; }
-.mc-sub,
-.mc-chip,
-.mc-foot,
-.mc-foot-link,
-.mc-ng-route-head,
-.mc-fc-link,
-.mc-fc-meta-line,
-.mc-battery-ticks { font-size: 13px; }
-.mc-metric-val { font-size: 36px; }
-.mc-metric-unit { font-size: 16px; }
-.mc-odometer-accent { font-size: 15px; }
-.mc-stat-k { font-size: 12.5px; line-height: 15px; }
-.mc-stat-v { font-size: 14.5px; line-height: 18px; }
-.kpi-card-label,
-.kpi-card-unit,
-.kpi-card-pill,
-.kpi-card-micro,
-.vital-sub,
-.queue-code,
-.callout-k,
-.zone3-mini-k,
-.zone3-mini-sub,
-.stat-row,
-.stat-k,
-.stat-v { font-size: 14px; line-height: 19px; }
-.medora-vital-card .arrow-link,
-.queue-open-btn { font-size: 14px; }
-.viz-lolli-row { font-size: 12.5px; }
-.viz-waffle-legend { font-size: 11.5px; }
-.viz-hm-head span,
-.viz-hm-cell { font-size: 11px; }
-.viz-hm-lbl { font-size: 11.5px; }
-
-@media (max-width: 640px) {
-  .mc-metric-val,
-  .mc-odometer-digit {
-    font-size: 32px;
-  }
-}
-
-
-/* ==========================================================================
-   MOTION-ANIMATION SKILL SYSTEM (medora-v15)
+   MOTION-ANIMATION SKILL SYSTEM (medora-v16)
    Synthesized from HorizonX, OrbUI, beUI, affectUI, and OriginKit
-   GPU-only (transform + opacity) · Doherty Threshold (<= 400ms)
+   Unmistakably visible, fluid GPU-only motion (transform, opacity, stroke-dashoffset)
    Teal primary + semantic status accents · Full prefers-reduced-motion support
    ========================================================================== */
 
@@ -1793,9 +1722,9 @@ dialog[open] {
   --motion-press: 140ms;
   --motion-exit: 150ms;
   --motion-hover: 180ms;
-  --motion-enter: 240ms;
-  --motion-card: 300ms;
-  --motion-chart: 360ms;
+  --motion-enter: 320ms;
+  --motion-card: 480ms;
+  --motion-chart: 650ms;
 
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-quick: cubic-bezier(0.4, 0, 1, 1);
@@ -1804,7 +1733,7 @@ dialog[open] {
 
 /* HorizonX: Toast slide-up entrance & modal backdrop fade */
 .toast {
-  animation: pgToastIn var(--motion-enter) var(--ease-out-expo) both;
+  animation: pgToastIn var(--motion-enter) var(--ease-spring-soft) both;
 }
 
 dialog[open]::backdrop {
@@ -1851,13 +1780,24 @@ dialog[open]::backdrop {
   will-change: transform, width;
   transform: translateX(0);
   transition:
-    transform 220ms var(--ease-spring-soft),
-    width 220ms var(--ease-spring-soft);
+    transform 320ms cubic-bezier(0.34, 1.35, 0.64, 1),
+    width 320ms cubic-bezier(0.34, 1.35, 0.64, 1);
 }
 
-/* 2. OrbUI: Calm live status pulse & notification sonar ring */
+/* 2. OrbUI: Visible live beacons & sonar rings */
 .live-dot-dark {
-  animation: motionOrbBreath 3.8s ease-in-out infinite alternate;
+  position: relative;
+  animation: motionOrbBreath 2.4s ease-in-out infinite alternate;
+}
+
+.live-dot-dark::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(45, 212, 191, 0.78);
+  pointer-events: none;
+  animation: motionOrbSonar 2.4s var(--ease-out-expo) infinite;
 }
 
 .notif-dot::after {
@@ -1865,23 +1805,28 @@ dialog[open]::backdrop {
   position: absolute;
   inset: -3px;
   border-radius: 999px;
-  border: 1.5px solid rgba(220, 38, 38, 0.55);
+  border: 1.5px solid rgba(220, 38, 38, 0.76);
   pointer-events: none;
-  animation: motionNotifSonar 2.6s var(--ease-out-expo) infinite;
+  animation: motionNotifSonar 2.2s var(--ease-out-expo) infinite;
 }
 
-/* 3. beUI: Vertical bar grow, waffle/heatmap cell pop, spring hover/press */
+/* 3. beUI: Vertical bar grow, waffle/heatmap cell pop, SVG line draw, spring hover/press */
 .pg-bar-y {
   transform-box: fill-box;
   transform-origin: bottom center;
-  animation: pgBarY 340ms var(--ease-out-expo) both;
-  animation-delay: var(--pg-delay, 60ms);
+  animation: pgBarY 580ms cubic-bezier(0.22, 1.18, 0.36, 1) both;
+  animation-delay: var(--pg-delay, 120ms);
 }
 
 .pg-cell-pop {
   transform-origin: center;
-  animation: pgCellPop var(--motion-enter) var(--ease-spring-soft) both;
-  animation-delay: var(--pg-delay, 0ms);
+  animation: pgCellPop 420ms cubic-bezier(0.22, 1.25, 0.36, 1) both;
+  animation-delay: var(--pg-delay, 80ms);
+}
+
+.pg-line-draw {
+  animation: pgLineDraw 750ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--pg-delay, 140ms);
 }
 
 .stat-card,
@@ -1907,23 +1852,36 @@ dialog[open]::backdrop {
 
 /* 4. affectUI: Workflow panel swap & active Teal ring glow */
 .pg-panel-swap {
-  animation: pgPanelSwap 220ms var(--ease-out-expo) both;
+  animation: pgPanelSwap 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .approval-row.is-selected,
 .step-btn.active {
   border-color: rgba(13, 122, 95, 0.42);
-  box-shadow: 0 0 0 3px rgba(13, 122, 95, 0.14), 0 8px 20px rgba(8, 84, 70, 0.08);
+  box-shadow: 0 0 0 3px rgba(13, 122, 95, 0.16), 0 8px 20px rgba(8, 84, 70, 0.10);
 }
 
-/* 5. OriginKit: Restrained pointer-follow specular sheen (focal cards only) */
-.medora-kpi-card {
+/* 5. OriginKit: Visible pointer-follow specular sheen & crisp hover lift */
+.medora-kpi-card,
+.stat-card {
   position: relative;
   overflow: hidden;
   isolation: isolate;
 }
 
+.medora-kpi-card:hover,
+.stat-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(13, 122, 95, 0.42);
+}
+
+.mc-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(94, 234, 212, 0.45);
+}
+
 .medora-kpi-card::before,
+.stat-card::before,
 .mc-card::before {
   content: '';
   position: absolute;
@@ -1934,12 +1892,13 @@ dialog[open]::backdrop {
   transition: opacity var(--motion-hover) var(--ease-out-expo);
 }
 
-.medora-kpi-card::before {
+.medora-kpi-card::before,
+.stat-card::before {
   z-index: 2;
   background: radial-gradient(
-    220px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(13, 122, 95, 0.11) 0%,
-    rgba(20, 184, 166, 0.04) 42%,
+    240px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(20, 184, 166, 0.16) 0%,
+    rgba(13, 122, 95, 0.06) 44%,
     transparent 72%
   );
 }
@@ -1947,23 +1906,24 @@ dialog[open]::backdrop {
 .mc-card::before {
   z-index: 3;
   background: radial-gradient(
-    240px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(153, 246, 228, 0.14) 0%,
-    rgba(45, 212, 191, 0.05) 42%,
-    transparent 72%
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(94, 234, 212, 0.22) 0%,
+    rgba(45, 212, 191, 0.08) 44%,
+    transparent 74%
   );
 }
 
 .medora-kpi-card:hover::before,
+.stat-card:hover::before,
 .mc-card:hover::before {
   opacity: 1;
 }
 
-/* Keyframes (GPU-only: transform & opacity) */
+/* Keyframes (GPU-only: transform, opacity & stroke-dashoffset) */
 @keyframes pgToastIn {
   from {
     opacity: 0;
-    transform: translateY(12px) scale(0.97);
+    transform: translateY(14px) scale(0.96);
   }
   to {
     opacity: 1;
@@ -1983,33 +1943,48 @@ dialog[open]::backdrop {
 @keyframes motionOrbBreath {
   from {
     opacity: 0.72;
-    transform: scale(0.92);
+    transform: scale(0.9);
   }
   to {
     opacity: 1;
-    transform: scale(1.06);
+    transform: scale(1.1);
+  }
+}
+
+@keyframes motionOrbSonar {
+  0% {
+    opacity: 0.85;
+    transform: scale(0.75);
+  }
+  75% {
+    opacity: 0;
+    transform: scale(2.35);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.35);
   }
 }
 
 @keyframes motionNotifSonar {
   0% {
-    opacity: 0.65;
-    transform: scale(0.85);
+    opacity: 0.82;
+    transform: scale(0.8);
   }
-  70% {
+  72% {
     opacity: 0;
-    transform: scale(1.95);
+    transform: scale(2.2);
   }
   100% {
     opacity: 0;
-    transform: scale(1.95);
+    transform: scale(2.2);
   }
 }
 
 @keyframes pgBarY {
   from {
-    opacity: 0.45;
-    transform: scaleY(0.12);
+    opacity: 0.35;
+    transform: scaleY(0);
   }
   to {
     opacity: 1;
@@ -2019,8 +1994,8 @@ dialog[open]::backdrop {
 
 @keyframes pgCellPop {
   from {
-    opacity: 0.5;
-    transform: scale(0.86);
+    opacity: 0;
+    transform: scale(0.35);
   }
   to {
     opacity: 1;
@@ -2028,37 +2003,57 @@ dialog[open]::backdrop {
   }
 }
 
-@keyframes pgPanelSwap {
-  from {
-    opacity: 0.35;
-    transform: translateY(6px);
-  }
+@keyframes pgLineDraw {
   to {
-    opacity: 1;
-    transform: translateY(0);
+    stroke-dashoffset: 0;
   }
 }
 
-/* Accessibility: Disable all medora-v15 motion cleanly */
+@keyframes pgPanelSwap {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Accessibility: Disable all medora-v16 motion cleanly */
 @media (prefers-reduced-motion: reduce) {
   .toast,
   dialog[open]::backdrop,
   .live-dot-dark,
+  .live-dot-dark::after,
   .notif-dot::after,
   .pg-bar-y,
   .pg-cell-pop,
+  .pg-line-draw,
   .pg-panel-swap {
     animation: none !important;
+  }
+
+  .pg-line-draw {
+    stroke-dashoffset: 0 !important;
   }
 
   .pg-tab-slider,
   .period-group.has-slider .period-btn,
   .medora-kpi-card::before,
+  .stat-card::before,
   .mc-card::before {
     transition: none !important;
   }
 
+  .medora-kpi-card:hover,
+  .stat-card:hover,
+  .mc-card:hover {
+    transform: none !important;
+  }
+
   .medora-kpi-card:hover::before,
+  .stat-card:hover::before,
   .mc-card:hover::before {
     opacity: 0 !important;
   }
