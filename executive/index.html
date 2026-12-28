@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SIEME BEE Enterprise ERP — Clear, high-contrast executive charts and metrics dashboard designed for quick reading.">
+  <meta name="theme-color" content="#ECEEF0">
+  <title>SIEME BEE ERP · Executive Charts &amp; Metrics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=exec-v1">
+</head>
+<body>
+  <a href="#exec-main" class="skip-link">Skip to dashboard content</a>
+
+  <header class="exec-header" role="banner">
+    <div class="exec-header-inner">
+      <div class="exec-brand-group">
+        <a href="./" class="exec-brand" aria-label="SIEME BEE Executive Dashboard Home">
+          <span class="exec-brand-mark" aria-hidden="true">SB</span>
+          <span class="exec-brand-text">
+            <span class="exec-brand-name">sieme bee<span class="exec-brand-dot">.</span></span>
+            <span class="exec-brand-sub">Executive Charts &amp; Metrics &middot; Workflow Tech Company</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="exec-controls">
+        <div class="period-tabs" role="tablist" aria-label="Time period filter">
+          <button type="button" class="period-tab" role="tab" data-period="week" aria-selected="false">This Week</button>
+          <button type="button" class="period-tab is-active" role="tab" data-period="month" aria-selected="true">This Month</button>
+          <button type="button" class="period-tab" role="tab" data-period="year" aria-selected="false">This Year</button>
+        </div>
+
+        <div class="utility-actions">
+          <button type="button" class="util-btn" id="large-text-toggle" aria-pressed="false" title="Increase text size for easier reading">
+            <span class="util-icon" aria-hidden="true">A+</span>
+            <span>Large Text</span>
+          </button>
+          <button type="button" class="util-btn util-btn-primary" id="export-csv-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span>Export CSV</span>
+          </button>
+          <nav class="view-links" aria-label="Switch dashboard views">
+            <a href="../" class="view-link">Medora View</a>
+            <a href="../previous/" class="view-link">Classic View</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="context-strip">
+    <div class="exec-container context-strip-inner">
+      <div class="context-pill-wrap">
+        <span class="context-period-pill" id="context-period-label">Showing Nov 2026</span>
+        <span class="context-updated" id="context-updated-label">Last updated 10:56</span>
+      </div>
+      <p class="context-note">
+        Cards labeled <strong>Period</strong> update when you switch This Week / This Month / This Year.
+        Cards labeled <strong>Live</strong> show current plant status.
+      </p>
+    </div>
+  </div>
+
+  <main id="exec-main" class="exec-container exec-main" tabindex="-1">
+    <noscript>
+      <div class="card">
+        <h2>JavaScript Required</h2>
+        <p>Please enable JavaScript to view the interactive charts and metrics.</p>
+      </div>
+    </noscript>
+  </main>
+
+  <footer class="exec-footer">
+    <div class="exec-container exec-footer-inner">
+      <span>SIEME BEE Enterprise ERP &middot; Workflow Tech Company</span>
+      <span>Built for clear, high-contrast executive reading</span>
+    </div>
+  </footer>
+
+  <div class="exec-toast" id="exec-toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="../js/data.js?v=exec-v1"></script>
+  <script src="app.js?v=exec-v1"></script>
+</body>
+</html>
