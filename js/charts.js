@@ -136,8 +136,8 @@
       const y2 = cy + Math.sin(angle) * rOuter;
       const active = i < filledCount;
       const stroke = active
-        ? (i >= filledCount - 3 ? '#3AA832' : '#124E54')
-        : '#DDE2E6';
+        ? (i >= filledCount - 3 ? '#14B8A6' : '#0D7A5F')
+        : '#D1EFE9';
       items.push(`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${stroke}" stroke-width="3" stroke-linecap="round"/>`);
     }
 
@@ -170,7 +170,7 @@
     return `
       <svg viewBox="0 0 ${W} ${H}" class="chart-svg" role="img" aria-label="${esc(ariaLabel)}">
         <path d="${d}" fill="none" stroke="${color}" stroke-width="2.2" stroke-linecap="round"/>
-        <circle cx="${last.x.toFixed(1)}" cy="${last.y.toFixed(1)}" r="4" fill="#DCF72B" stroke="#1A1D21" stroke-width="1.3"/>
+        <circle cx="${last.x.toFixed(1)}" cy="${last.y.toFixed(1)}" r="4" fill="#14B8A6" stroke="#085446" stroke-width="1.3"/>
       </svg>
     `;
   }
@@ -701,6 +701,222 @@
     `;
   }
 
+  // 20. Proportional Teal Treemap (Inventory Stock Categories)
+  function renderTealTreemap(categories) {
+    const list = categories && categories.length ? categories : [];
+    const cRaw = list[0] || { label: 'Raw', pct: 38, cr: 4.74 };
+    const cFg = list[1] || { label: 'Finished', pct: 32, cr: 3.99 };
+    const cComp = list[2] || { label: 'Comp.', pct: 18, cr: 2.25 };
+    const cOther = list[3] || { label: 'Others', pct: 12, cr: 1.50 };
+    const W = 220, H = 74, gap = 3;
+    const leftW = Math.round(((cRaw.pct + cFg.pct) / 100) * (W - gap));
+    const rightW = W - gap - leftW;
+    const rawH = Math.round((cRaw.pct / Math.max(1, cRaw.pct + cFg.pct)) * (H - gap));
+    const fgH = H - gap - rawH;
+    const compH = Math.round((cComp.pct / Math.max(1, cComp.pct + cOther.pct)) * (H - gap));
+    const otherH = H - gap - compH;
+
+    return `
+      <svg class="viz-treemap" viewBox="0 0 ${W} ${H}" role="img" aria-label="Inventory treemap: Raw ${cRaw.pct}%, Finished ${cFg.pct}%, Components ${cComp.pct}%, Others ${cOther.pct}%">
+        <g>
+          <title>Raw material: ₹${cRaw.cr.toFixed(2)} Cr (${cRaw.pct}%)</title>
+          <rect x="0" y="0" width="${leftW}" height="${rawH}" rx="7" fill="#085446"/>
+          <text x="8" y="16" font-size="10.5" font-weight="700" fill="#FFFFFF">Raw</text>
+          <text x="8" y="30" font-size="10" font-weight="600" fill="#CCFBF1">${cRaw.pct}% · ₹${cRaw.cr.toFixed(2)}</text>
+        </g>
+        <g>
+          <title>Finished pumps: ₹${cFg.cr.toFixed(2)} Cr (${cFg.pct}%)</title>
+          <rect x="0" y="${rawH + gap}" width="${leftW}" height="${fgH}" rx="7" fill="#0D7A5F"/>
+          <text x="8" y="${rawH + gap + 15}" font-size="10.5" font-weight="700" fill="#FFFFFF">FG</text>
+          <text x="${leftW - 8}" y="${rawH + gap + 15}" text-anchor="end" font-size="10" font-weight="600" fill="#CCFBF1">${cFg.pct}%</text>
+        </g>
+        <g>
+          <title>Components: ₹${cComp.cr.toFixed(2)} Cr (${cComp.pct}%)</title>
+          <rect x="${leftW + gap}" y="0" width="${rightW}" height="${compH}" rx="7" fill="#14B8A6"/>
+          <text x="${leftW + gap + 7}" y="16" font-size="9.5" font-weight="700" fill="#FFFFFF">Comp</text>
+          <text x="${leftW + gap + 7}" y="29" font-size="9.5" font-weight="700" fill="#FFFFFF">${cComp.pct}%</text>
+        </g>
+        <g>
+          <title>Others: ₹${cOther.cr.toFixed(2)} Cr (${cOther.pct}%)</title>
+          <rect x="${leftW + gap}" y="${compH + gap}" width="${rightW}" height="${otherH}" rx="7" fill="#5EEAD4"/>
+          <text x="${leftW + gap + 7}" y="${compH + gap + 17}" font-size="9.5" font-weight="700" fill="#064E3B">${cOther.pct}% Oth</text>
+        </g>
+      </svg>
+    `;
+  }
+
+  // 21. 180-Degree Semi-Circle Arc Gauge (On-Time Orders)
+  function renderSemiGauge(pct, ariaLabel) {
+    const val = Math.max(0, Math.min(100, Number(pct) || 0));
+    const W = 148, H = 76;
+    const cx = 74, cy = 66, r = 52;
+    const arcLen = Math.PI * r;
+    const fillLen = (val / 100) * arcLen;
+    const targetX = cx + r * Math.cos(Math.PI * (1 - 0.85));
+    const targetY = cy - r * Math.sin(Math.PI * (1 - 0.85));
+    const d = `M ${cx - r},${cy} A ${r},${r} 0 0 1 ${cx + r},${cy}`;
+
+    return `
+      <svg class="viz-gauge-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(ariaLabel || `${val}% on time`)}">
+        <path d="${d}" fill="none" stroke="#E6F4F1" stroke-width="12" stroke-linecap="round"/>
+        <path d="${d}" fill="none" stroke="#0D7A5F" stroke-width="12" stroke-linecap="round" stroke-dasharray="${fillLen.toFixed(1)} ${arcLen.toFixed(1)}"/>
+        <circle cx="${targetX.toFixed(1)}" cy="${targetY.toFixed(1)}" r="3.5" fill="#FFFFFF" stroke="#085446" stroke-width="1.8">
+          <title>Target: 85%</title>
+        </circle>
+        <text x="${cx}" y="58" text-anchor="middle" font-size="22" font-weight="700" fill="#085446">${val}%</text>
+        <text x="${cx - r}" y="75" text-anchor="middle" font-size="8.5" font-weight="600" fill="#4B5563">0</text>
+        <text x="${cx + r}" y="75" text-anchor="middle" font-size="8.5" font-weight="600" fill="#4B5563">100</text>
+      </svg>
+    `;
+  }
+
+  // 22. Vendor Delay Lollipop Chart (Late Purchase Orders)
+  function renderLollipopChart(items) {
+    const list = items && items.length ? items : [];
+    const maxDays = Math.max(1, ...list.map((d) => d.days));
+    return `
+      <div class="viz-lollipop" role="img" aria-label="Late purchase orders lollipop chart by supplier delay">
+        ${list.map((d) => {
+          const posPct = Math.max(18, Math.round((d.days / maxDays) * 100));
+          const dotSize = Math.min(12, Math.max(7, 5 + d.count));
+          return `
+            <div class="viz-lolli-row" title="${esc(d.fullName || d.name)}: ${d.count} POs, ${d.days} days late">
+              <span class="viz-lolli-name">${esc(d.name)}</span>
+              <span class="viz-lolli-track">
+                <span class="viz-lolli-stem" style="width:${posPct}%"></span>
+                <span class="viz-lolli-dot" style="left:${posPct}%;width:${dotSize}px;height:${dotSize}px"></span>
+              </span>
+              <span class="viz-lolli-val num">${d.count} (${d.days}d)</span>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+  }
+
+  // 23. 36-Lot Waffle Map (QC / Blocked Lots)
+  function renderWaffleMap(lotStatus, totalLots = 36) {
+    const palette = ['#CCFBF1', '#2DD4BF', '#0D7A5F', '#085446'];
+    const labels = ['Waiting', 'Accepted', 'Rework', 'Rejected'];
+    const cells = [];
+    (lotStatus || []).forEach((st, idx) => {
+      const color = palette[idx % palette.length];
+      const lbl = labels[idx] || st.label;
+      for (let i = 0; i < st.count; i += 1) {
+        cells.push(`<span class="viz-waffle-cell" style="background:${color}" title="${esc(lbl)}: ${st.count} lots (${st.pct})"></span>`);
+      }
+    });
+    while (cells.length < totalLots) {
+      cells.push('<span class="viz-waffle-cell" style="background:#E6F4F1"></span>');
+    }
+    return `
+      <div class="viz-waffle-wrap">
+        <div class="viz-waffle" role="img" aria-label="Waffle map of ${totalLots} incoming quality lots">
+          ${cells.slice(0, totalLots).join('')}
+        </div>
+        <div class="viz-waffle-legend">
+          <span><i style="background:#CCFBF1"></i>Wait</span>
+          <span><i style="background:#2DD4BF"></i>Acc</span>
+          <span><i style="background:#0D7A5F"></i>Rew</span>
+          <span><i style="background:#085446"></i>Rej</span>
+        </div>
+      </div>
+    `;
+  }
+
+  // 24. Warehouse Aging Heatmap (3x4 Matrix in Monochromatic Teal)
+  function renderWarehouseHeatmap(warehouses) {
+    const list = warehouses && warehouses.length ? warehouses : [];
+    const shade = (pct) => {
+      if (pct >= 45) return { bg: '#085446', fg: '#FFFFFF' };
+      if (pct >= 24) return { bg: '#0D7A5F', fg: '#FFFFFF' };
+      if (pct >= 14) return { bg: '#14B8A6', fg: '#FFFFFF' };
+      if (pct >= 9) return { bg: '#5EEAD4', fg: '#064E3B' };
+      return { bg: '#CCFBF1', fg: '#064E3B' };
+    };
+    return `
+      <div class="viz-heatmap" role="img" aria-label="Warehouse stock aging heatmap across Main Z1, Plant Z2, and Regional Z3">
+        <div class="viz-hm-head">
+          <span></span>
+          <span>&lt;30d</span>
+          <span>60d</span>
+          <span>90d</span>
+          <span>&gt;90d</span>
+        </div>
+        ${list.map((wh) => {
+          const code = wh.code.split(' ')[0];
+          const vals = [wh.age30, wh.age60, wh.age90, wh.ageOver];
+          return `
+            <div class="viz-hm-row">
+              <span class="viz-hm-lbl">${esc(code)}</span>
+              ${vals.map((v) => {
+                const s = shade(v);
+                return `<span class="viz-hm-cell" style="background:${s.bg};color:${s.fg}" title="${esc(wh.name)}: ${v}%">${v}%</span>`;
+              }).join('')}
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+  }
+
+  // 25. Subcontractor Network Hub Map (Zone 3)
+  function renderVendorHubMap(vendors) {
+    const v0 = (vendors && vendors[0]) || { short: 'Lakshmi CNC', units: 48 };
+    const v1 = (vendors && vendors[1]) || { short: 'Sri Venk.', units: 42 };
+    const v2 = (vendors && vendors[2]) || { short: 'Anand Heat', units: 35 };
+    const maxU = Math.max(1, v0.units, v1.units, v2.units);
+    const rad = (u) => (6 + (u / maxU) * 5).toFixed(1);
+
+    return `
+      <svg class="viz-hub-map" viewBox="0 0 280 78" role="img" aria-label="Network map connecting plant hub to 3 subcontractors totaling ${v0.units + v1.units + v2.units} units out">
+        <line x1="68" y1="39" x2="188" y2="16" stroke="#14B8A6" stroke-width="1.6" stroke-dasharray="4 3"/>
+        <line x1="68" y1="39" x2="210" y2="41" stroke="#14B8A6" stroke-width="1.6" stroke-dasharray="4 3"/>
+        <line x1="68" y1="39" x2="182" y2="63" stroke="#14B8A6" stroke-width="1.6" stroke-dasharray="4 3"/>
+        <circle cx="68" cy="39" r="14" fill="#085446"/>
+        <circle cx="68" cy="39" r="19" fill="none" stroke="#14B8A6" stroke-width="1.5" opacity="0.45"/>
+        <text x="68" y="42.5" text-anchor="middle" font-size="8.5" font-weight="700" fill="#FFFFFF">PLANT</text>
+        <circle cx="188" cy="16" r="${rad(v0.units)}" fill="#0D7A5F"/>
+        <text x="203" y="19" font-size="9" font-weight="700" fill="#16181C">Lakshmi · ${v0.units}u</text>
+        <circle cx="210" cy="41" r="${rad(v1.units)}" fill="#14B8A6"/>
+        <text x="224" y="44" font-size="9" font-weight="700" fill="#16181C">SVF · ${v1.units}u</text>
+        <circle cx="182" cy="63" r="${rad(v2.units)}" fill="#5EEAD4" stroke="#085446" stroke-width="1"/>
+        <text x="197" y="66" font-size="9" font-weight="700" fill="#16181C">Anand · ${v2.units}u</text>
+      </svg>
+    `;
+  }
+
+  // 26. Mini Daily Threshold Bar Chart (Obsidian Teal PPV Card)
+  function renderMiniThresholdBars(series, planVal = 3.5) {
+    const data = series && series.length ? series : [];
+    const W = 210, H = 44;
+    const padT = 6, padB = 3, padX = 2;
+    const plotH = H - padT - padB;
+    const maxV = Math.max(planVal * 1.18, ...data.map((d) => d.val * 1.1));
+    const y = (v) => padT + plotH - (v / maxV) * plotH;
+    const slotW = (W - padX * 2) / Math.max(1, data.length);
+    const barW = Math.min(20, Math.max(8, slotW * 0.62));
+    const planY = y(planVal);
+
+    return `
+      <svg class="mc-mini-bars" viewBox="0 0 ${W} ${H}" role="img" aria-label="Daily purchase spend bars vs ₹${planVal.toFixed(2)} L limit">
+        <line x1="0" y1="${planY.toFixed(1)}" x2="${W}" y2="${planY.toFixed(1)}" stroke="rgba(255,255,255,0.55)" stroke-width="1.2" stroke-dasharray="3 3"/>
+        ${data.map((d, i) => {
+          const x = padX + i * slotW + (slotW - barW) / 2;
+          const by = y(d.val);
+          const bh = Math.max(3, padT + plotH - by);
+          const isOver = Boolean(d.over || d.val > planVal);
+          const fill = isOver ? '#5EEAD4' : '#14B8A6';
+          return `
+            <rect x="${x.toFixed(1)}" y="${by.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="3.5" fill="${fill}" opacity="${isOver ? '1' : '0.84'}">
+              <title>${esc(d.label)}: ₹${d.val.toFixed(2)} L</title>
+            </rect>
+          `;
+        }).join('')}
+      </svg>
+    `;
+  }
+
   window.SB.charts = {
     renderDotNum,
     renderDotHistogram,
@@ -720,6 +936,13 @@
     renderMiniPillBars,
     renderThresholdBar,
     renderSlaCompareBar,
-    renderGoalBar
+    renderGoalBar,
+    renderTealTreemap,
+    renderSemiGauge,
+    renderLollipopChart,
+    renderWaffleMap,
+    renderWarehouseHeatmap,
+    renderVendorHubMap,
+    renderMiniThresholdBars
   };
 })();

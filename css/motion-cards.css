@@ -1208,3 +1208,258 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+/* ==========================================================================
+   SPECIALIZED TEAL CHARTS & MAPS (medora-v11 · Cosmos Bento Patterns)
+   ========================================================================== */
+.medora-kpi-cards-row,
+.medora-aura-row,
+.medora-vitals-row {
+  align-items: stretch;
+}
+
+.medora-kpi-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.medora-vital-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 9px;
+}
+
+.medora-vital-card .arrow-link {
+  margin-top: auto;
+}
+
+.kpi-viz-slot {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 60px;
+  width: 100%;
+}
+
+.kpi-viz-slot.is-gauge {
+  align-items: center;
+  min-height: 92px;
+}
+
+/* Treemap */
+.viz-treemap {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+/* Semi-Circle Gauge */
+.viz-gauge-svg {
+  display: block;
+  width: 100%;
+  max-width: 146px;
+  height: auto;
+  margin: 0 auto;
+}
+
+/* Lollipop Chart */
+.viz-lollipop {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  width: 100%;
+}
+
+.viz-lolli-row {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  line-height: 1;
+}
+
+.viz-lolli-name {
+  font-weight: 600;
+  color: var(--ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.viz-lolli-track {
+  position: relative;
+  height: 10px;
+  display: flex;
+  align-items: center;
+}
+
+.viz-lolli-stem {
+  height: 3px;
+  border-radius: 999px;
+  background: #B8E6DC;
+}
+
+.viz-lolli-dot {
+  position: absolute;
+  top: 50%;
+  border-radius: 999px;
+  background: #0D7A5F;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 0 0 1px #085446;
+  transform: translate(-50%, -50%);
+}
+
+.viz-lolli-val {
+  text-align: right;
+  font-weight: 700;
+  color: #085446;
+  white-space: nowrap;
+}
+
+/* 36-Lot Waffle Map */
+.viz-waffle-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.viz-waffle {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 3px;
+}
+
+.viz-waffle-cell {
+  aspect-ratio: 1 / 1;
+  border-radius: 3px;
+  display: block;
+}
+
+.viz-waffle-legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.viz-waffle-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.viz-waffle-legend i {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+/* Radial Dial Centering */
+.vital-dial-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2px 0;
+}
+
+/* Warehouse Aging Heatmap */
+.viz-heatmap {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 100%;
+}
+
+.viz-hm-head,
+.viz-hm-row {
+  display: grid;
+  grid-template-columns: 22px repeat(4, minmax(0, 1fr));
+  gap: 3px;
+  align-items: center;
+}
+
+.viz-hm-head span {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--mute);
+  text-align: center;
+}
+
+.viz-hm-lbl {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.viz-hm-cell {
+  display: grid;
+  place-items: center;
+  height: 21px;
+  border-radius: 4px;
+  font-size: 9.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Deficit Bullet Bars */
+.viz-bullet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 4px 0;
+}
+
+.viz-bullet-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.viz-bullet-track {
+  position: relative;
+  height: 9px;
+  border-radius: 999px;
+  background: #E6F4F1;
+  overflow: visible;
+}
+
+.viz-bullet-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: #0D7A5F;
+}
+
+.viz-bullet-target {
+  position: absolute;
+  right: 0;
+  top: -2px;
+  bottom: -2px;
+  width: 2px;
+  border-radius: 1px;
+  background: #085446;
+}
+
+/* Subcontractor Hub Network Map & Mini Obsidian Bars */
+.viz-hub-map {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.mc-mini-bars {
+  display: block;
+  width: 100%;
+  height: 44px;
+}
+
+.mc-eq-bars {
+  height: 46px;
+}

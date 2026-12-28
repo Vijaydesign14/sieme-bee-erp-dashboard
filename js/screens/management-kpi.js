@@ -144,11 +144,18 @@
     const approvedItems = store.approvals.filter((r) => r.status === 'approved').length;
     const obsoleteItems = store.approvals.filter((r) => r.status === 'obsolete').length;
     const lateVendorShort = [
-      { name: 'Apex Mech', val: '5 (21d)' },
-      { name: 'Prime Imp.', val: '4 (17d)' },
-      { name: 'Ind. Elec.', val: '3 (12d)' },
-      { name: 'Shakti Steel', val: '2 (6d)' }
+      { name: 'Apex', fullName: 'Apex Mechanical Works', count: 5, days: 21 },
+      { name: 'Prime', fullName: 'Prime Impeller Industries', count: 4, days: 17 },
+      { name: 'IES', fullName: 'Industrial Electrical Supplies', count: 3, days: 12 },
+      { name: 'Shakti', fullName: 'Shakti Steel Traders', count: 2, days: 6 }
     ];
+    const catShortLabel = (lbl) => {
+      if (/raw/i.test(lbl)) return 'Raw';
+      if (/finished/i.test(lbl)) return 'FG';
+      if (/comp/i.test(lbl)) return 'Comp.';
+      return 'Others';
+    };
+    const otdSpark = proc.otdSeries.map((d) => ({ label: d.label, val: d.val }));
     const notCoveredPct = (100 - tr.coveragePct).toFixed(1);
     const waitingLot = q.lotStatus[0];
     const accLot = q.lotStatus[1];
@@ -188,7 +195,7 @@
               </div>
             </div>
 
-            <!-- Row 1: Complete Stats KPI Cards (Single-Color Teal) -->
+            <!-- Row 1: Complete Stats + 4 Distinct Teal Visuals (Area Spark, Treemap, Semi-Gauge, Lollipop) -->
             <div class="medora-kpi-cards-row" aria-label="Key plant metrics">
               <a href="#/production" class="medora-kpi-card tone-teal mc-reveal" style="--mc-delay:0ms" title="Finished pumps: ${pd.pumps} (${esc(pd.pumpsTrend)})">
                 <div class="kpi-card-top">
@@ -202,11 +209,12 @@
                   </div>
                   <div class="kpi-card-label">Finished Pumps</div>
                 </div>
+                <div class="kpi-viz-slot">
+                  ${charts.renderMiniSparkArea(pumpsSpark, { color: '#0D7A5F', gradId: 'kpi-pumps-teal', ariaLabel: `Finished pumps trend ending at ${pd.pumps}` })}
+                </div>
                 <div class="stat-rows">
-                  <div class="stat-row"><span class="stat-k">Completed</span><span class="stat-v">${prod.completed} / ${prod.total} ord</span></div>
-                  <div class="stat-row"><span class="stat-k">Running</span><span class="stat-v">${prod.running} (${prod.runningUnits} u)</span></div>
-                  <div class="stat-row"><span class="stat-k">Planned</span><span class="stat-v">${prod.planned} (${prod.plannedUnits} u)</span></div>
-                  <div class="stat-row"><span class="stat-k">Total plan</span><span class="stat-v">${prod.totalUnits} u</span></div>
+                  <div class="stat-row"><span class="stat-k">Done / Plan</span><span class="stat-v">${prod.completed}/${prod.total} · ${prod.totalUnits} u</span></div>
+                  <div class="stat-row"><span class="stat-k">Run / Plan</span><span class="stat-v">${prod.running} (${prod.runningUnits}u) · ${prod.planned} (${prod.plannedUnits}u)</span></div>
                 </div>
               </a>
 
@@ -222,13 +230,12 @@
                   </div>
                   <div class="kpi-card-label">Inventory Stock</div>
                 </div>
+                <div class="kpi-viz-slot">
+                  ${charts.renderTealTreemap(store.stock.categories)}
+                </div>
                 <div class="stat-rows">
-                  ${store.stock.categories.map((c) => `
-                    <div class="stat-row">
-                      <span class="stat-k">${esc(c.label.split(' ')[0])}</span>
-                      <span class="stat-v">₹${c.cr.toFixed(2)} Cr (${c.pct}%)</span>
-                    </div>
-                  `).join('')}
+                  <div class="stat-row"><span class="stat-k">Raw / FG</span><span class="stat-v">₹4.74 · ₹3.99 Cr</span></div>
+                  <div class="stat-row"><span class="stat-k">Comp. / Oth.</span><span class="stat-v">₹2.25 · ₹1.50 Cr</span></div>
                 </div>
               </a>
 
@@ -237,20 +244,13 @@
                   <span class="kpi-card-icon is-teal" aria-hidden="true">${icon('checkCircle', 16)}</span>
                   <span class="kpi-card-pill pill-amber num">${pd.delayed} late</span>
                 </div>
-                <div>
-                  <div class="kpi-card-metric">
-                    ${charts.renderDotNum(`${pd.ordersOnTimePct}%`, { height: 26, color: '#085446' })}
-                  </div>
-                  <div class="kpi-card-label">On-Time Orders</div>
-                </div>
-                <div class="stat-bar-track" aria-hidden="true">
-                  <div class="stat-bar-fill" style="width:${pd.ordersOnTimePct}%"></div>
+                <div class="kpi-viz-slot is-gauge">
+                  ${charts.renderSemiGauge(pd.ordersOnTimePct, `${pd.ordersOnTimePct}% production orders on time`)}
+                  <div class="kpi-card-label" style="text-align:center">On-Time Orders</div>
                 </div>
                 <div class="stat-rows">
-                  <div class="stat-row"><span class="stat-k">Delayed</span><span class="stat-v">${pd.delayed} orders</span></div>
-                  <div class="stat-row"><span class="stat-k">WIP value</span><span class="stat-v">₹${prod.wipL.toFixed(2)} L</span></div>
-                  <div class="stat-row"><span class="stat-k">WIP units</span><span class="stat-v">${prod.wipUnits} u</span></div>
-                  <div class="stat-row"><span class="stat-k">Max delay</span><span class="stat-v">${prod.lateOrders[0].days} days</span></div>
+                  <div class="stat-row"><span class="stat-k">WIP Value</span><span class="stat-v">₹${prod.wipL.toFixed(2)} L (${prod.wipUnits}u)</span></div>
+                  <div class="stat-row"><span class="stat-k">Max Delay</span><span class="stat-v">${prod.lateOrders[0].days} days</span></div>
                 </div>
               </a>
 
@@ -266,19 +266,14 @@
                   </div>
                   <div class="kpi-card-label">Late Purchase Orders</div>
                 </div>
-                <div class="stat-rows">
-                  ${lateVendorShort.map((v) => `
-                    <div class="stat-row">
-                      <span class="stat-k">${esc(v.name)}</span>
-                      <span class="stat-v">${esc(v.val)}</span>
-                    </div>
-                  `).join('')}
+                <div class="kpi-viz-slot">
+                  ${charts.renderLollipopChart(lateVendorShort)}
                 </div>
               </a>
             </div>
           </section>
 
-          <!-- Row 2: Luminous Obsidian Teal Motion Cards (Stats-First) -->
+          <!-- Row 2: Luminous Obsidian Teal Motion Cards (Equalizer, Threshold Bars, Liquid Capsule) -->
           <section class="medora-aura-row" aria-label="Readiness, PPV spend, and pending approvals">
             <!-- Motion Card 1: Step-reality (Plant Readiness) -->
             <article class="mc-card mc-step-reality mc-reveal" style="--mc-delay:100ms">
@@ -304,17 +299,15 @@
                   <span class="mc-metric-val num">${store.mrp.readyPct}%</span>
                   <span class="mc-metric-unit">ready</span>
                 </div>
-                <div class="mc-stat-bar-track" aria-hidden="true">
-                  <div class="mc-stat-bar-fill" style="width:${store.mrp.readyPct}%"></div>
+                <div class="mc-eq-bars" role="img" aria-label="Plant readiness equalizer ending at ${store.mrp.readyPct}%">
+                  ${readinessEqHtml}
                 </div>
                 <div class="mc-stat-grid">
-                  <div class="mc-stat-cell"><span class="mc-stat-k">Items short</span><span class="mc-stat-v">${store.mrp.shortItems}</span></div>
-                  <div class="mc-stat-cell"><span class="mc-stat-k">Proposals</span><span class="mc-stat-v">${store.mrp.proposals}</span></div>
-                  <div class="mc-stat-cell"><span class="mc-stat-k">Exceptions</span><span class="mc-stat-v">${store.mrp.exceptions}</span></div>
-                  <div class="mc-stat-cell"><span class="mc-stat-k">Below min</span><span class="mc-stat-v">${store.mrp.lowStockCount}</span></div>
+                  <div class="mc-stat-cell"><span class="mc-stat-k">Short / Low</span><span class="mc-stat-v">${store.mrp.shortItems} / ${store.mrp.lowStockCount}</span></div>
+                  <div class="mc-stat-cell"><span class="mc-stat-k">Prop. / Exc.</span><span class="mc-stat-v">${store.mrp.proposals} / ${store.mrp.exceptions}</span></div>
                 </div>
                 <div class="mc-foot">
-                  <span>32 buy · 3 make · 1 sub</span>
+                  <span>32B · 3M · 1S</span>
                   <a href="#/production" class="mc-foot-link">MRP →</a>
                 </div>
               </div>
@@ -342,17 +335,12 @@
                   <span class="mc-metric-val num">₹${pd.ppvSpent.toFixed(2)}</span>
                   <span class="mc-metric-unit">L</span>
                 </div>
+                ${charts.renderMiniThresholdBars(pd.ppvSeries, pd.ppvPlan)}
                 <div class="mc-stat-grid">
-                  <div class="mc-stat-cell"><span class="mc-stat-k">Total plan</span><span class="mc-stat-v">₹${pd.ppvPlanTotal.toFixed(2)} L</span></div>
                   <div class="mc-stat-cell"><span class="mc-stat-k">Saved</span><span class="mc-stat-v">₹${pd.ppvSaved.toFixed(2)} L</span></div>
-                  <div class="mc-stat-cell"><span class="mc-stat-k">Daily limit</span><span class="mc-stat-v">₹${pd.ppvPlan.toFixed(2)} L</span></div>
                   <div class="mc-stat-cell"><span class="mc-stat-k">Peak (${esc(peakPpv.label)})</span><span class="mc-stat-v">₹${peakPpv.val.toFixed(2)} L</span></div>
                 </div>
                 <div class="mc-ng-route-wrap">
-                  <div class="mc-ng-route-head">
-                    <span>Budget used</span>
-                    <span class="num">${ppvProgressPct}%</span>
-                  </div>
                   <div class="mc-ng-track" aria-hidden="true">
                     <div class="mc-ng-fill" style="width:${ppvProgressPct}%">
                       <span class="mc-ng-streak"></span>
@@ -361,7 +349,7 @@
                   </div>
                 </div>
                 <div class="mc-foot">
-                  <span>Committed ₹${proc.committedCr.toFixed(2)} Cr</span>
+                  <span>Comm. ₹${proc.committedCr.toFixed(2)} Cr</span>
                   <a href="#/procurement" class="mc-foot-link">POs →</a>
                 </div>
               </div>
@@ -416,27 +404,26 @@
                     <span>PO &gt; ₹2L</span>
                   </a>
                 </div>
-                <div class="mc-fc-meta-line num">${approvedItems} approved · ${obsoleteItems} obsolete · PO ₹2.44 L</div>
+                <div class="mc-fc-meta-line num">${approvedItems} appr. · ${obsoleteItems} obs. · ₹2.44 L</div>
               </div>
             </article>
           </section>
 
-          <!-- Row 3: Complete Stats Vital Cards (Single-Color Teal) -->
+          <!-- Row 3: 4 Distinct Maps & Charts (Waffle Map, Radial Dial, Heatmap, Deficit Bullet Bars) -->
           <section class="medora-vitals-row" aria-label="Quality, traceability, accuracy and critical stock">
             <article class="medora-vital-card mc-reveal" style="--mc-delay:140ms">
               <div class="vital-head">
                 <div>
                   <div class="vital-title">QC / Blocked</div>
-                  <div class="vital-sub">${q.totalLots} total lots</div>
+                  <div class="vital-sub">${q.totalLots} lots waffle map</div>
                 </div>
                 <span class="pill pill-solid-priority">${blockedLots} lots</span>
               </div>
               <div class="vital-big num">${q.rejectedTotalPcs} pcs</div>
+              ${charts.renderWaffleMap(q.lotStatus, q.totalLots)}
               <div class="stat-rows">
-                <div class="stat-row"><span class="stat-k">On hold</span><span class="stat-v">${q.heldOnHold} lots</span></div>
-                <div class="stat-row"><span class="stat-k">Rejected</span><span class="stat-v">${q.heldRejected} lots</span></div>
-                <div class="stat-row"><span class="stat-k">Waiting check</span><span class="stat-v">${waitingLot.count} (${waitingLot.pct})</span></div>
-                <div class="stat-row"><span class="stat-k">Acc. / Rework</span><span class="stat-v">${accLot.count} / ${reworkLot.count}</span></div>
+                <div class="stat-row"><span class="stat-k">Hold / Rej.</span><span class="stat-v">${q.heldOnHold} / ${q.heldRejected} lots</span></div>
+                <div class="stat-row"><span class="stat-k">Wait / Acc / Rew</span><span class="stat-v">${waitingLot.count} · ${accLot.count} · ${reworkLot.count}</span></div>
               </div>
               <a href="#/quality" class="arrow-link">Open Quality →</a>
             </article>
@@ -445,18 +432,16 @@
               <div class="vital-head">
                 <div>
                   <div class="vital-title">Traceability</div>
-                  <div class="vital-sub">2D Laser-marked</div>
+                  <div class="vital-sub">2D laser-marked</div>
                 </div>
                 <span class="pill pill-green">Verified</span>
               </div>
-              <div class="vital-big num">${tr.coveragePct}%</div>
-              <div class="stat-bar-track" aria-hidden="true">
-                <div class="stat-bar-fill" style="width:${tr.coveragePct}%"></div>
+              <div class="vital-dial-center">
+                ${charts.renderRadialDotDial(tr.coveragePct, `Traceability coverage ${tr.coveragePct}%`)}
               </div>
               <div class="stat-rows">
-                <div class="stat-row"><span class="stat-k">Pump serials</span><span class="stat-v">${tr.totalSerials.toLocaleString('en-IN')}</span></div>
-                <div class="stat-row"><span class="stat-k">Not covered</span><span class="stat-v">${notCoveredPct}%</span></div>
-                <div class="stat-row"><span class="stat-k">Lead time</span><span class="stat-v">${esc(tr.pumps['SP5-1042'].leadTime)}</span></div>
+                <div class="stat-row"><span class="stat-k">Serials</span><span class="stat-v">${tr.totalSerials.toLocaleString('en-IN')}</span></div>
+                <div class="stat-row"><span class="stat-k">Gap / Lead</span><span class="stat-v">${notCoveredPct}% · ${esc(tr.pumps['SP5-1042'].leadTime)}</span></div>
               </div>
               <a href="#/traceability" class="arrow-link">Trace Serial →</a>
             </article>
@@ -465,16 +450,14 @@
               <div class="vital-head">
                 <div>
                   <div class="vital-title">Inv. Accuracy</div>
-                  <div class="vital-sub">Book vs count</div>
+                  <div class="vital-sub">Aging heatmap</div>
                 </div>
-                <span class="pill pill-white">Audited</span>
+                <span class="pill pill-white">${store.stock.accuracyPct}%</span>
               </div>
-              <div class="vital-big num">${store.stock.accuracyPct}%</div>
+              ${charts.renderWarehouseHeatmap(store.stock.warehouses)}
               <div class="stat-rows">
-                <div class="stat-row"><span class="stat-k">Last count</span><span class="stat-v">${esc(store.stock.lastCountDate)}</span></div>
-                <div class="stat-row"><span class="stat-k">Variance</span><span class="stat-v">${esc(varianceStr)}</span></div>
-                <div class="stat-row"><span class="stat-k">Over 90d</span><span class="stat-v">₹${store.stock.over90DaysCr.toFixed(2)} Cr (${store.stock.over90DaysPct}%)</span></div>
-                <div class="stat-row"><span class="stat-k">Warehouses</span><span class="stat-v">${esc(whSummary)}</span></div>
+                <div class="stat-row"><span class="stat-k">Count (${esc(store.stock.lastCountDate)})</span><span class="stat-v">${esc(varianceStr)}</span></div>
+                <div class="stat-row"><span class="stat-k">&gt;90d Stock</span><span class="stat-v">₹${store.stock.over90DaysCr.toFixed(2)} Cr (${store.stock.over90DaysPct}%)</span></div>
               </div>
               <a href="#/inventory" class="arrow-link">Open Inventory →</a>
             </article>
@@ -483,18 +466,28 @@
               <div class="vital-head">
                 <div>
                   <div class="vital-title">Critical Stock</div>
-                  <div class="vital-sub">Below minimum</div>
+                  <div class="vital-sub">Deficit vs minimum</div>
                 </div>
                 <span class="pill pill-solid-priority">${store.stock.lowStock.length} low</span>
               </div>
-              <div class="vital-big num">${store.stock.lowStock.length} items</div>
+              <div class="viz-bullet-list" role="img" aria-label="Critical stock deficit bullet bars">
+                ${store.stock.lowStock.map((item) => {
+                  const pct = Math.max(6, Math.round((item.stock / item.min) * 100));
+                  return `
+                    <div class="viz-bullet-item" title="${esc(item.name)} — ${item.stock} / min ${item.min}">
+                      <div class="stat-row">
+                        <span class="stat-k">${esc(item.code)}</span>
+                        <span class="stat-v is-teal-strong">${item.stock} / ${item.min}</span>
+                      </div>
+                      <div class="viz-bullet-track">
+                        <div class="viz-bullet-fill" style="width:${pct}%"></div>
+                        <span class="viz-bullet-target" aria-hidden="true"></span>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
               <div class="stat-rows">
-                ${store.stock.lowStock.map((item) => `
-                  <div class="stat-row" title="${esc(item.name)} — ${item.stock} / min ${item.min}">
-                    <span class="stat-k">${esc(item.code)}</span>
-                    <span class="stat-v is-teal-strong">${item.stock} / ${item.min}</span>
-                  </div>
-                `).join('')}
                 <div class="stat-row"><span class="stat-k">PRs raised</span><span class="stat-v">${store.stock.purchaseRequests.length} waiting</span></div>
               </div>
               <a href="#/inventory" class="arrow-link">Restock Items →</a>
@@ -587,7 +580,7 @@
             </a>
           </div>
 
-          <!-- Bottom 2-Column Non-Duplicated Operational Duo (Stats-First, Single-Color Teal) -->
+          <!-- Bottom 2-Column Non-Duplicated Maps & Stats Duo (Single-Color Teal) -->
           <div class="zone3-ux-duo">
             <a href="#/procurement" class="zone3-ux-card">
               <div class="zone3-ux-top">
@@ -595,21 +588,17 @@
                 <span class="zone3-ux-chip is-green">+${otdGainPts} pts</span>
               </div>
               <div class="zone3-mini-v num">${proc.otdPct}% OTD</div>
-              <div class="zone3-ux-track" aria-hidden="true">
-                <div class="zone3-ux-fill is-green" style="width:${proc.otdPct}%"></div>
-              </div>
+              ${charts.renderMiniSparkArea(otdSpark, { color: '#0D7A5F', gradId: 'zone3-otd-spark', ariaLabel: `Supplier on-time delivery rising from Jun 38% to Nov ${proc.otdPct}%` })}
               <span class="zone3-mini-sub">${proc.otdDelivered} / ${proc.otdDue} due · ${proc.prsWaiting} PRs waiting</span>
             </a>
 
             <a href="#/job-work" class="zone3-ux-card">
               <div class="zone3-ux-top">
-                <span class="zone3-mini-k">Subcontractors</span>
+                <span class="zone3-mini-k">Subcontractor Hub Map</span>
                 <span class="zone3-ux-chip is-amber">${jw.returnPct}% back</span>
               </div>
               <div class="zone3-mini-v num">${jw.openOrders} open DC</div>
-              <div class="zone3-ux-track" aria-hidden="true">
-                <div class="zone3-ux-fill is-amber" style="width:${Math.round(jw.returnPct)}%"></div>
-              </div>
+              ${charts.renderVendorHubMap(jw.vendors)}
               <span class="zone3-mini-sub">${jw.unitsOut} out · ${jw.unitsReturned}/${jw.unitsSent} returned</span>
             </a>
           </div>
