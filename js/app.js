@@ -19,6 +19,54 @@
   };
 
   let suppressedHash = null;
+  let lastRenderedRoute = null;
+
+  function animateView(root, { isRouteChange } = {}) {
+    if (!root) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+
+    if (isRouteChange) {
+      root.classList.remove('pg-enter');
+      void root.offsetWidth;
+      root.classList.add('pg-enter');
+    }
+
+    const cards = root.querySelectorAll(
+      '.page-head, .stat-card, .card, .detail-panel, .state-card, .trace-hero, .trace-lookup-card, .trace-chain-card, .handover-card, .mini-tile, .medora-zone-right'
+    );
+    let cardIdx = 0;
+    cards.forEach((el) => {
+      if (el.classList.contains('mc-reveal') || el.closest('.mc-card')) return;
+      el.classList.add('pg-reveal');
+      el.style.setProperty('--pg-delay', `${Math.min(cardIdx * 32, 224)}ms`);
+      cardIdx += 1;
+    });
+
+    const rows = root.querySelectorAll('.approval-row, .decision-row, .step-btn, .data-table tbody tr');
+    rows.forEach((el, idx) => {
+      if (idx >= 10) return;
+      el.classList.add('pg-row-in');
+      el.style.setProperty('--pg-delay', `${Math.min(idx * 24, 216)}ms`);
+    });
+
+    const bars = root.querySelectorAll(
+      '.meter-fill, .stat-bar-fill, .zone3-ux-fill, .viz-bullet-fill, .viz-lolli-stem, .mc-stat-bar-fill'
+    );
+    bars.forEach((el, idx) => {
+      el.classList.add('pg-bar-grow');
+      el.style.setProperty('--pg-delay', `${Math.min(60 + idx * 20, 240)}ms`);
+    });
+
+    const vizEls = root.querySelectorAll(
+      '.stat-viz svg, .kpi-viz-slot svg, .viz-waffle, .viz-heatmap, .viz-hub-map, .handover-card-viz svg'
+    );
+    vizEls.forEach((el, idx) => {
+      el.classList.add('pg-viz-in');
+      el.style.setProperty('--pg-delay', `${Math.min(80 + idx * 24, 240)}ms`);
+    });
+  }
 
   function isRouteHash(hash) {
     return !hash || hash === '#' || hash.startsWith('#/');
@@ -84,6 +132,8 @@
 
     const renderer = screens[route] || screens['management-kpi'];
     renderer(root, params, { isNavigation });
+    animateView(root, { isRouteChange: isNavigation || route !== lastRenderedRoute });
+    lastRenderedRoute = route;
     shell.syncChrome(meta.section, meta.label);
     document.title = `SIEME BEE ERP · ${meta.label}`;
   }
@@ -105,6 +155,7 @@
   }
 
   window.SB.ROUTE_META = ROUTE_META;
+  window.SB.animateView = animateView;
   window.SB.renderCurrentRoute = renderCurrentRoute;
   window.SB.previewLoading = previewLoading;
   window.SB.navigate = navigate;
