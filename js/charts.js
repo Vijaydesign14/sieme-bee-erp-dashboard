@@ -7,65 +7,15 @@
   window.SB = window.SB || {};
   const { esc } = window.SB;
 
-  // 5x7 dot-matrix bitmap glyphs
-  const DOT_GLYPHS = {
-    '0': ['01110', '10001', '10011', '10101', '11001', '10001', '01110'],
-    '1': ['00100', '01100', '00100', '00100', '00100', '00100', '01110'],
-    '2': ['01110', '10001', '00001', '00110', '01000', '10000', '11111'],
-    '3': ['11110', '00001', '00001', '01110', '00001', '00001', '11110'],
-    '4': ['00010', '00110', '01010', '10010', '11111', '00010', '00010'],
-    '5': ['11111', '10000', '11110', '00001', '00001', '10001', '01110'],
-    '6': ['00110', '01000', '10000', '11110', '10001', '10001', '01110'],
-    '7': ['11111', '00001', '00010', '00100', '01000', '01000', '01000'],
-    '8': ['01110', '10001', '10001', '01110', '10001', '10001', '01110'],
-    '9': ['01110', '10001', '10001', '01111', '00001', '00010', '01100'],
-    '.': ['00', '00', '00', '00', '00', '11', '11'],
-    ':': ['00', '11', '11', '00', '11', '11', '00'],
-    '%': ['11001', '11010', '00100', '00100', '01011', '10011', '00000'],
-    '/': ['00001', '00010', '00010', '00100', '01000', '01000', '10000'],
-    '-': ['000', '000', '000', '111', '000', '000', '000'],
-    '–': ['000', '000', '000', '111', '000', '000', '000'],
-    '+': ['000', '010', '010', '111', '010', '010', '000'],
-    ' ': ['00', '00', '00', '00', '00', '00', '00']
-  };
-
-  // 1. Medora OS Dot-Matrix Numerals (SVG)
+  // 1. Solid Urbanist Tabular Numerals (replaces 5x7 dot-matrix glyphs)
   function renderDotNum(text, options = {}) {
-    const str = String(text ?? '').replace(/₹/g, '').trim();
-    const dotSize = options.dotSize || 4.6;
-    const gap = options.gap || 1.6;
-    const charGap = options.charGap || 5.2;
+    const str = String(text ?? '').trim();
     const color = options.color || '#1A1D21';
-    const radius = options.radius !== undefined ? options.radius : dotSize * 0.48;
     const height = options.height || 34;
+    const fontSize = Math.round(height * 1.08);
+    const cls = options.className ? `kpi-num-solid ${options.className}` : 'kpi-num-solid';
 
-    const pitch = dotSize + gap;
-    let cursorX = 0;
-    const rects = [];
-
-    for (let i = 0; i < str.length; i += 1) {
-      const ch = str[i];
-      const grid = DOT_GLYPHS[ch];
-      if (!grid) continue;
-      const cols = grid[0].length;
-      for (let r = 0; r < grid.length; r += 1) {
-        for (let c = 0; c < cols; c += 1) {
-          if (grid[r][c] === '1') {
-            const x = cursorX + c * pitch;
-            const y = r * pitch;
-            rects.push(`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${dotSize}" height="${dotSize}" rx="${radius.toFixed(2)}" fill="${color}"/>`);
-          }
-        }
-      }
-      cursorX += cols * pitch + charGap;
-    }
-
-    const totalW = Math.max(10, cursorX - charGap);
-    const totalH = 7 * pitch - gap;
-    const scaledW = (totalW / totalH) * height;
-    const cls = options.className ? `dot-num-svg ${options.className}` : 'dot-num-svg';
-
-    return `<svg class="${cls}" viewBox="0 0 ${totalW.toFixed(1)} ${totalH.toFixed(1)}" width="${scaledW.toFixed(1)}" height="${height}" role="img" aria-label="${esc(text)}" style="display:block;flex-shrink:0">${rects.join('')}</svg>`;
+    return `<span class="${cls}" style="font-size:${fontSize}px;line-height:1;color:${color}">${esc(str)}</span>`;
   }
 
   // 2. Green Aura Vertical Dot Histogram (Plant Readiness Card)

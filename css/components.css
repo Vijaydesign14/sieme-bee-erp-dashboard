@@ -567,7 +567,7 @@
 
 .medora-census-item {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   gap: 8px;
 }
 
@@ -576,6 +576,17 @@
   font-weight: 600;
   color: var(--mute);
   margin-bottom: 3px;
+}
+
+.kpi-num-solid {
+  display: inline-block;
+  font-family: 'Urbanist', system-ui, -apple-system, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 /* Shift / PPV Trajectory Ribbon */
