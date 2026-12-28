@@ -504,6 +504,7 @@
 .mc-odometer-reel {
   display: flex;
   flex-direction: column;
+  transform: translateY(-36px);
   will-change: transform;
   animation: mcRollIn 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -713,8 +714,8 @@
 }
 
 @keyframes mcRollIn {
-  from { transform: translateY(-36px); }
-  to { transform: translateY(0); }
+  from { transform: translateY(0); }
+  to { transform: translateY(-36px); }
 }
 
 @keyframes mcChargeSweep {

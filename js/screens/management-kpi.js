@@ -269,7 +269,7 @@
                     <span class="mc-orb" aria-hidden="true">${icon('factory', 15)}</span>
                     <div style="min-width:0">
                       <div class="mc-title">Plant Readiness</div>
-                      <div class="mc-sub">MRP run · ${esc(store.mrpRunId)}</div>
+                      <div class="mc-sub">MRP run · ${esc(store.mrpRunId.slice(-7))}</div>
                     </div>
                   </div>
                   <span class="mc-chip is-green">Live</span>
@@ -300,11 +300,11 @@
                   <div class="mc-head-left">
                     <span class="mc-ng-badge" aria-hidden="true">${icon('signal', 16)}</span>
                     <div style="min-width:0">
-                      <div class="mc-title">Live PPV Spend</div>
-                      <div class="mc-sub">Plan ₹${pd.ppvPlanTotal.toFixed(2)} L · ${esc(pd.label.replace(/^Showing\s+/i, ''))}</div>
+                      <div class="mc-title">PPV Spend</div>
+                      <div class="mc-sub">Plan ₹${pd.ppvPlanTotal.toFixed(1)} L</div>
                     </div>
                   </div>
-                  <span class="mc-chip is-solar">${esc(pd.ppvPct)}</span>
+                  <span class="mc-chip is-solar">-${esc(pd.ppvPct.split(' ')[0])}</span>
                 </div>
                 <div class="mc-metric-row">
                   <span class="mc-metric-val num">₹${pd.ppvSpent.toFixed(2)}</span>
