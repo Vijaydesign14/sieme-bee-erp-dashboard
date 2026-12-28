@@ -34,7 +34,7 @@
 
 .mc-card a:focus-visible,
 .mc-card button:focus-visible {
-  outline: 2px solid #DCF72B;
+  outline: 2px solid #2DD4BF;
   outline-offset: 2px;
 }
 
@@ -98,21 +98,21 @@
 }
 
 .mc-chip.is-green {
-  background: rgba(52, 226, 122, 0.18);
-  border-color: rgba(125, 245, 168, 0.34);
-  color: #DDFCE7;
+  background: rgba(20, 184, 166, 0.20);
+  border-color: rgba(94, 234, 212, 0.36);
+  color: #CCFBF1;
 }
 
 .mc-chip.is-solar {
-  background: rgba(255, 90, 10, 0.22);
-  border-color: rgba(255, 164, 99, 0.38);
-  color: #FFE6D4;
+  background: rgba(20, 184, 166, 0.20);
+  border-color: rgba(94, 234, 212, 0.36);
+  color: #CCFBF1;
 }
 
 .mc-chip.is-lime {
-  background: rgba(220, 247, 43, 0.18);
-  border-color: rgba(220, 247, 43, 0.42);
-  color: #F4FFB0;
+  background: rgba(13, 122, 95, 0.42);
+  border-color: rgba(94, 234, 212, 0.44);
+  color: #CCFBF1;
 }
 
 .mc-metric-row {
@@ -161,7 +161,7 @@
 }
 
 .mc-foot-link:hover {
-  color: #DCF72B;
+  color: #2DD4BF;
   text-decoration: underline;
   text-underline-offset: 2px;
 }
@@ -177,23 +177,23 @@
 }
 
 /* ==========================================================================
-   ARCHETYPE 1: Step-reality (Plant Readiness · Emerald Waves + Capsule EQ)
+   ARCHETYPE 1: Step-reality (Plant Readiness · Teal Waves + Stats)
    ========================================================================== */
 .mc-step-reality {
-  background: linear-gradient(180deg, #1D1D23 0%, #0B0B0E 100%);
+  background: linear-gradient(180deg, #102624 0%, #091312 100%);
   box-shadow:
-    0 22px 44px -22px rgba(34, 209, 101, 0.52),
-    0 8px 18px -10px rgba(14, 122, 60, 0.34),
-    inset 0 28px 30px -22px rgba(255, 255, 255, 0.24),
-    inset 0 3px 6px rgba(255, 255, 255, 0.16);
+    0 22px 44px -22px rgba(13, 122, 95, 0.56),
+    0 8px 18px -10px rgba(8, 84, 70, 0.38),
+    inset 0 28px 30px -22px rgba(153, 246, 228, 0.22),
+    inset 0 3px 6px rgba(255, 255, 255, 0.14);
 }
 
 .mc-step-reality:hover {
   box-shadow:
-    0 28px 50px -20px rgba(34, 209, 101, 0.64),
-    0 12px 24px -10px rgba(14, 122, 60, 0.44),
-    inset 0 28px 30px -20px rgba(255, 255, 255, 0.30),
-    inset 0 3px 6px rgba(255, 255, 255, 0.22);
+    0 28px 50px -20px rgba(20, 184, 166, 0.62),
+    0 12px 24px -10px rgba(8, 84, 70, 0.44),
+    inset 0 28px 30px -20px rgba(153, 246, 228, 0.28),
+    inset 0 3px 6px rgba(255, 255, 255, 0.20);
 }
 
 .mc-sr-glow-band {
@@ -204,10 +204,10 @@
   height: 52%;
   background: linear-gradient(
     180deg,
-    rgba(14, 122, 60, 0) 0%,
-    rgba(14, 122, 60, 0.16) 48%,
-    rgba(52, 226, 122, 0.38) 82%,
-    rgba(200, 255, 217, 0.58) 100%
+    rgba(13, 122, 95, 0) 0%,
+    rgba(13, 122, 95, 0.18) 48%,
+    rgba(20, 184, 166, 0.36) 82%,
+    rgba(153, 246, 228, 0.52) 100%
   );
   opacity: 0.72;
 }
@@ -223,7 +223,7 @@
 .mc-sr-wave.w-back {
   bottom: -24px;
   height: 82px;
-  background: linear-gradient(180deg, rgba(52, 226, 122, 0.42) 0%, rgba(14, 122, 60, 0) 100%);
+  background: linear-gradient(180deg, rgba(20, 184, 166, 0.40) 0%, rgba(13, 122, 95, 0) 100%);
   filter: blur(11px);
   opacity: 0.62;
   animation: mcWaveDrift 13s ease-in-out infinite alternate;
@@ -232,7 +232,7 @@
 .mc-sr-wave.w-mid {
   bottom: -20px;
   height: 62px;
-  background: linear-gradient(180deg, rgba(125, 245, 168, 0.46) 0%, rgba(52, 226, 122, 0) 100%);
+  background: linear-gradient(180deg, rgba(45, 212, 191, 0.42) 0%, rgba(20, 184, 166, 0) 100%);
   filter: blur(8px);
   opacity: 0.58;
   animation: mcWaveDriftRev 9.5s ease-in-out infinite alternate;
@@ -241,7 +241,7 @@
 .mc-sr-wave.w-front {
   bottom: -16px;
   height: 44px;
-  background: linear-gradient(180deg, rgba(200, 255, 217, 0.56) 0%, rgba(125, 245, 168, 0) 100%);
+  background: linear-gradient(180deg, rgba(153, 246, 228, 0.48) 0%, rgba(45, 212, 191, 0) 100%);
   filter: blur(6px);
   opacity: 0.55;
   animation: mcWaveDrift 7s ease-in-out infinite alternate;
@@ -253,7 +253,7 @@
   right: -8%;
   bottom: -36px;
   height: 68px;
-  background: rgba(155, 247, 190, 0.72);
+  background: rgba(94, 234, 212, 0.62);
   filter: blur(24px);
 }
 
@@ -262,11 +262,11 @@
   height: 34px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.09);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(153, 246, 228, 0.22);
   box-shadow:
     inset 0 -5px 6px rgba(0, 0, 0, 0.42),
-    inset 0 3px 6px rgba(255, 255, 255, 0.34);
-  color: #DDFCE7;
+    inset 0 3px 6px rgba(153, 246, 228, 0.30);
+  color: #99F6E4;
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -291,11 +291,11 @@
 }
 
 .mc-eq-bar.is-active {
-  background: linear-gradient(180deg, #C8FFD9 0%, #34E27A 38%, rgba(14, 122, 60, 0.92) 100%);
+  background: linear-gradient(180deg, #99F6E4 0%, #14B8A6 38%, rgba(13, 122, 95, 0.92) 100%);
 }
 
 .mc-eq-bar.is-peak {
-  box-shadow: 0 0 14px rgba(52, 226, 122, 0.92);
+  box-shadow: 0 0 14px rgba(45, 212, 191, 0.92);
   animation:
     mcBarRise 360ms cubic-bezier(0.22, 1, 0.36, 1) both,
     mcPeakPulse 2.8s ease-in-out 400ms infinite;
@@ -306,25 +306,25 @@
 }
 
 /* ==========================================================================
-   ARCHETYPE 2: nav-glow (Live PPV Spend · Solar Obsidian + Route Streak)
+   ARCHETYPE 2: nav-glow (Live PPV Spend · Obsidian Teal + Route Streak)
    ========================================================================== */
 .mc-nav-glow {
   background:
-    linear-gradient(0deg, rgba(20, 20, 23, 0.4), rgba(20, 20, 23, 0.4)),
-    linear-gradient(180deg, #141417 0%, #000000 100%);
+    linear-gradient(0deg, rgba(16, 38, 36, 0.36), rgba(16, 38, 36, 0.36)),
+    linear-gradient(180deg, #102422 0%, #07100F 100%);
   box-shadow:
-    0 22px 44px -22px rgba(230, 102, 38, 0.56),
-    0 8px 18px -10px rgba(230, 102, 38, 0.34),
-    inset 0 28px 30px -22px rgba(255, 255, 255, 0.24),
-    inset 0 3px 6px rgba(255, 255, 255, 0.16);
+    0 22px 44px -22px rgba(13, 122, 95, 0.56),
+    0 8px 18px -10px rgba(8, 84, 70, 0.38),
+    inset 0 28px 30px -22px rgba(153, 246, 228, 0.22),
+    inset 0 3px 6px rgba(255, 255, 255, 0.14);
 }
 
 .mc-nav-glow:hover {
   box-shadow:
-    0 28px 50px -20px rgba(230, 102, 38, 0.68),
-    0 12px 24px -10px rgba(230, 102, 38, 0.44),
-    inset 0 28px 30px -20px rgba(255, 255, 255, 0.30),
-    inset 0 3px 6px rgba(255, 255, 255, 0.22);
+    0 28px 50px -20px rgba(20, 184, 166, 0.64),
+    0 12px 24px -10px rgba(8, 84, 70, 0.44),
+    inset 0 28px 30px -20px rgba(153, 246, 228, 0.28),
+    inset 0 3px 6px rgba(255, 255, 255, 0.20);
 }
 
 .mc-ng-haze {
@@ -335,13 +335,13 @@
   height: 54%;
   background: linear-gradient(
     180deg,
-    rgba(184, 38, 12, 0) 0%,
-    rgba(184, 38, 12, 0.16) 40%,
-    rgba(255, 90, 10, 0.42) 76%,
-    rgba(255, 154, 77, 0.68) 93%,
-    rgba(255, 230, 207, 0.78) 100%
+    rgba(8, 84, 70, 0) 0%,
+    rgba(8, 84, 70, 0.20) 40%,
+    rgba(13, 122, 95, 0.44) 76%,
+    rgba(20, 184, 166, 0.62) 93%,
+    rgba(153, 246, 228, 0.64) 100%
   );
-  opacity: 0.72;
+  opacity: 0.68;
 }
 
 .mc-ng-puck-light {
@@ -350,7 +350,7 @@
   right: 16%;
   bottom: -18px;
   height: 110px;
-  background: rgba(255, 90, 10, 0.28);
+  background: rgba(20, 184, 166, 0.28);
   filter: blur(36px);
   will-change: opacity, transform;
   animation: mcAmbientBreath 4.2s ease-in-out infinite alternate;
@@ -371,12 +371,12 @@
   height: 34px;
   border-radius: 11px;
   background: rgba(255, 255, 255, 0.09);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(153, 246, 228, 0.22);
   backdrop-filter: blur(8px);
   box-shadow:
-    inset 0 6px 12px -3px rgba(255, 255, 255, 0.18),
-    inset 0 2px 4px rgba(255, 255, 255, 0.2);
-  color: #FFC79E;
+    inset 0 6px 12px -3px rgba(153, 246, 228, 0.18),
+    inset 0 2px 4px rgba(255, 255, 255, 0.18);
+  color: #99F6E4;
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -422,8 +422,8 @@
   position: relative;
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, rgba(255, 90, 10, 0.65) 0%, #FF5A0A 100%);
-  box-shadow: 0 0 12px rgba(230, 102, 38, 0.9);
+  background: linear-gradient(90deg, #0D7A5F 0%, #2DD4BF 100%);
+  box-shadow: 0 0 12px rgba(45, 212, 191, 0.85);
   overflow: hidden;
 }
 
@@ -433,7 +433,7 @@
   bottom: 0;
   left: -40%;
   width: 42%;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 198, 150, 0.72) 60%, #FFFFFF 94%, rgba(255, 255, 255, 0) 100%);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(153, 246, 228, 0.72) 60%, #FFFFFF 94%, rgba(255, 255, 255, 0) 100%);
   filter: blur(1px);
   will-change: transform;
   animation: mcStreakSweep 2.9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
@@ -445,35 +445,35 @@
   width: 14px;
   height: 14px;
   border-radius: 999px;
-  background: linear-gradient(180deg, #FFFFFF 0%, #FFA463 100%);
+  background: linear-gradient(180deg, #FFFFFF 0%, #5EEAD4 100%);
   border: 2.5px solid #FFFFFF;
   box-shadow:
-    0 0 8px rgba(255, 255, 255, 0.7),
-    0 0 18px rgba(230, 102, 38, 0.95);
+    0 0 8px rgba(255, 255, 255, 0.75),
+    0 0 18px rgba(45, 212, 191, 0.92);
   transform: translate(-50%, -50%);
   animation: mcPuckGlow 2.4s ease-in-out infinite alternate;
 }
 
 /* ==========================================================================
-   ARCHETYPE 3: Fast-charge (CEO Approvals · Odometer + Liquid Capsule)
+   ARCHETYPE 3: Fast-charge (CEO Approvals · Odometer + Teal Liquid Capsule)
    ========================================================================== */
 .mc-fast-charge {
   background:
-    radial-gradient(46.39% 46.39% at 50% 40.12%, rgba(38, 38, 43, 0.36) 0%, rgba(8, 8, 10, 0.6) 100%),
-    linear-gradient(180deg, #26262B 0%, #08080A 100%);
+    radial-gradient(46.39% 46.39% at 50% 40.12%, rgba(20, 56, 52, 0.42) 0%, rgba(7, 16, 15, 0.72) 100%),
+    linear-gradient(180deg, #132826 0%, #07100F 100%);
   box-shadow:
-    0 22px 44px -22px rgba(20, 20, 23, 0.58),
-    0 8px 18px -10px rgba(20, 20, 23, 0.34),
-    inset 0 28px 30px -22px rgba(255, 255, 255, 0.24),
-    inset 0 3px 6px rgba(255, 255, 255, 0.18);
+    0 22px 44px -22px rgba(8, 84, 70, 0.58),
+    0 8px 18px -10px rgba(8, 84, 70, 0.36),
+    inset 0 28px 30px -22px rgba(153, 246, 228, 0.22),
+    inset 0 3px 6px rgba(255, 255, 255, 0.16);
 }
 
 .mc-fast-charge:hover {
   box-shadow:
-    0 28px 50px -20px rgba(20, 20, 23, 0.68),
-    0 12px 24px -10px rgba(34, 209, 101, 0.22),
-    inset 0 28px 30px -20px rgba(255, 255, 255, 0.30),
-    inset 0 3px 6px rgba(255, 255, 255, 0.24);
+    0 28px 50px -20px rgba(20, 184, 166, 0.52),
+    0 12px 24px -10px rgba(13, 122, 95, 0.40),
+    inset 0 28px 30px -20px rgba(153, 246, 228, 0.28),
+    inset 0 3px 6px rgba(255, 255, 255, 0.22);
 }
 
 .mc-fc-top-light {
@@ -523,7 +523,7 @@
 .mc-odometer-accent {
   font-size: 13px;
   font-weight: 700;
-  color: #E6623D;
+  color: #5EEAD4;
 }
 
 /* Liquid-Charge Glass Capsule */
@@ -559,10 +559,10 @@
   position: relative;
   height: 100%;
   border-radius: 13px;
-  background: linear-gradient(90deg, #0A6B33 0%, #2BC96A 48%, #7CF06A 80%, #D9FF4A 100%);
+  background: linear-gradient(90deg, #064E3B 0%, #0D7A5F 48%, #14B8A6 80%, #5EEAD4 100%);
   box-shadow:
     inset -2px 0 5px rgba(255, 255, 255, 0.48),
-    0 0 18px rgba(43, 201, 106, 0.42);
+    0 0 18px rgba(20, 184, 166, 0.45);
   overflow: hidden;
   transition: width 380ms cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -616,9 +616,9 @@
 }
 
 .mc-fc-link:hover {
-  background: #DCF72B;
-  border-color: #DCF72B;
-  color: #111827;
+  background: #14B8A6;
+  border-color: #14B8A6;
+  color: #07100F;
   transform: translateY(-1px);
 }
 
@@ -815,25 +815,25 @@
 }
 
 .medora-header-pill.is-alert {
-  background: #FEE2E2;
-  border-color: #FCA5A5;
-  color: #991B1B;
+  background: #0D7A5F;
+  border-color: #085446;
+  color: #FFFFFF;
 }
 
 .medora-header-pill.is-alert:hover {
-  background: #FECACA;
-  border-color: #DC2626;
-  color: #7F1D1D;
+  background: #085446;
+  border-color: #085446;
+  color: #FFFFFF;
 }
 
 .medora-header-pill.is-lime {
-  background: var(--lime);
-  border-color: #1A1D21;
-  color: #111827;
+  background: #E6F4F1;
+  border-color: #0D7A5F;
+  color: #085446;
 }
 
 .medora-header-pill.is-lime:hover {
-  background: #CFF01D;
+  background: #D1EFE9;
 }
 
 /* Progressive Disclosure: Collapsible Zone 3 Plant Telemetry */
@@ -932,35 +932,15 @@
   white-space: nowrap;
 }
 
-.zone3-ux-chip.is-green {
-  background: #E6F4EE;
-  color: #065F46;
-}
-
+.zone3-ux-chip.is-green,
 .zone3-ux-chip.is-amber {
-  background: #FEF3C7;
-  color: #92400E;
+  background: #E6F4F1;
+  color: #085446;
 }
 
-.zone3-ux-track {
-  width: 100%;
-  height: 8px;
-  border-radius: 999px;
-  background: var(--bg);
-  overflow: hidden;
-}
-
-.zone3-ux-fill {
-  height: 100%;
-  border-radius: 999px;
-}
-
-.zone3-ux-fill.is-green {
-  background: #0D7A5F;
-}
-
+.zone3-ux-fill.is-green,
 .zone3-ux-fill.is-amber {
-  background: #D97706;
+  background: #0D7A5F;
 }
 
 /* Fitts's Law hit targets & >= 12px readability floor (Management KPI) */
@@ -999,8 +979,8 @@
 }
 
 .mc-foot-link:hover {
-  background: #DCF72B;
-  color: #111827;
+  background: #14B8A6;
+  color: #07100F;
   text-decoration: none;
 }
 
@@ -1052,4 +1032,179 @@
   .zone3-ux-card:hover {
     transform: none !important;
   }
+}
+
+/* ==========================================================================
+   SINGLE-COLOR TEAL UNIFICATION + STATS-FIRST CARD LAYOUT (medora-v10)
+   ========================================================================== */
+.live-dot-dark {
+  background: #99F6E4;
+}
+
+.notif-dot {
+  background: #0D7A5F;
+}
+
+.telemetry-marker {
+  background: #2DD4BF;
+  border-color: #085446;
+}
+
+.pill-solid-priority {
+  background: #0D7A5F;
+  color: #FFFFFF;
+}
+
+.medora-kpi-card.tone-green,
+.medora-kpi-card.tone-teal,
+.medora-kpi-card.tone-amber,
+.medora-kpi-card.tone-red {
+  background: radial-gradient(95% 75% at 100% 0%, rgba(13, 122, 95, 0.08) 0%, rgba(255, 255, 255, 0) 68%), #FFFFFF;
+}
+
+.kpi-card-icon.is-green,
+.kpi-card-icon.is-teal,
+.kpi-card-icon.is-amber,
+.kpi-card-icon.is-red {
+  background: #E6F4F1;
+  color: #085446;
+}
+
+.queue-aura-icon.tone-red,
+.queue-aura-icon.tone-amber,
+.queue-aura-icon.tone-teal {
+  background: #E6F4F1;
+  color: #085446;
+}
+
+.zone3-ux-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: #E6F4F1;
+  overflow: hidden;
+}
+
+.zone3-ux-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+/* Stats-First Light Card Rows */
+.stat-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 2px;
+  padding-top: 8px;
+  border-top: 1px solid #E6EAEF;
+}
+
+.stat-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 16px;
+  min-width: 0;
+}
+
+.stat-k {
+  color: var(--ink-2);
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stat-v {
+  color: var(--ink-strong);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.stat-v.is-teal-strong {
+  color: #085446;
+}
+
+.stat-bar-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: #E6F4F1;
+  overflow: hidden;
+  margin: 2px 0;
+}
+
+.stat-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: #0D7A5F;
+}
+
+/* Stats-First Dark Obsidian Motion Card Grid */
+.mc-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.mc-stat-cell {
+  padding: 7px 9px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(153, 246, 228, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.mc-stat-k {
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.74);
+  line-height: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mc-stat-v {
+  font-size: 13px;
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mc-stat-bar-track {
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.mc-stat-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0D7A5F 0%, #2DD4BF 100%);
+  box-shadow: 0 0 10px rgba(45, 212, 191, 0.72);
+}
+
+.mc-fc-meta-line {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.78);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }

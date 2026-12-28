@@ -26,41 +26,41 @@
   --line-soft: #E6EAEF;
   --line-strong: #D3D9E0;
 
-  /* Medora OS Electric Accents */
-  --lime: #DCF72B;
-  --lime-hover: #CEE922;
-  --lime-ink: #1A1D21;
+  /* Unified Single-Color Teal Accent Scale */
+  --lime: #0D7A5F;
+  --lime-hover: #0B6B5A;
+  --lime-ink: #FFFFFF;
 
   --obsidian: #16181C;
   --obsidian-hover: #262A30;
 
-  /* Semantic Palette */
-  --teal: #124E54;
-  --green: #3AA832;
-  --green-dark: #124E54;
-  --green-mid: #30A63B;
-  --green-tint: #E6F5E4;
-  --teal-tint: #E4F0F1;
-  --green-ink: #1E6D23;
+  /* Semantic Palette (Monochrome Teal Hierarchy) */
+  --teal: #0D7A5F;
+  --green: #0D7A5F;
+  --green-dark: #085446;
+  --green-mid: #14B8A6;
+  --green-tint: #E6F4F1;
+  --teal-tint: #E6F4F1;
+  --green-ink: #085446;
   --green-line: transparent;
 
-  --amber: #9C5A08;
-  --amber-accent: #E69A32;
-  --amber-tint: #FDF1DC;
+  --amber: #0B6B5A;
+  --amber-accent: #14B8A6;
+  --amber-tint: #E6F4F1;
   --amber-line: transparent;
 
-  --red: #D63649;
-  --red-accent: #D63649;
-  --red-tint: #FCE6E9;
-  --red-badge-active: #F5C3CA;
+  --red: #085446;
+  --red-accent: #0D7A5F;
+  --red-tint: #D1EFE9;
+  --red-badge-active: #0D7A5F;
   --red-line: transparent;
 
-  --rose: #E55A73;
-  --rose-deep: #EB3878;
+  --rose: #0D7A5F;
+  --rose-deep: #085446;
 
-  --info: #1B405B;
-  --info-accent: #1B405B;
-  --info-tint: #E3ECF3;
+  --info: #0B6B5A;
+  --info-accent: #0D7A5F;
+  --info-tint: #E6F4F1;
   --info-line: transparent;
 
   --neutral-ink: #5C636E;
@@ -69,19 +69,19 @@
 
   /* Dark Surface (Hero / Bulk Action Bar / Undo Toast) */
   --hero-dark: #16181C;
-  --hero-teal-end: #124E54;
+  --hero-teal-end: #0D7A5F;
   --hero-on-dark: #FFFFFF;
   --hero-on-dark-mute: rgba(255, 255, 255, 0.78);
 
-  /* Medora OS Signature Atmospheric Aura Gradients */
-  --aura-green: linear-gradient(180deg, #E6B882 0%, #70C254 36%, #30A63B 74%, #59AD70 100%);
-  --aura-solar: radial-gradient(55.56% 70.25% at 50% 50%, #F25E21 0%, rgba(237, 125, 56, 0.44) 52%, rgba(199, 186, 191, 0.45) 86%, rgba(189, 204, 217, 0) 100%), #BFCBD6;
-  --aura-rose: radial-gradient(62% 72% at 50% 42%, #D92662 0%, #E05383 60%, #B83A67 100%);
-  --aura-thermal: linear-gradient(180deg, rgba(235, 92, 82, 0.92) 0%, rgba(242, 158, 102, 0.85) 42%, rgba(199, 214, 224, 0.65) 78%, rgba(224, 232, 237, 0.55) 100%);
-  --aura-telemetry: linear-gradient(90deg, #6B8F70 0%, #ADC97A 36%, #7A9E73 66%, #EBEDF0 82%, #F5F7F7 100%);
-  --aura-teal: linear-gradient(160deg, #DCEAE8 0%, #EBF2F0 52%, #F7F8F9 100%);
-  --aura-amber-soft: linear-gradient(160deg, #FBE7CE 0%, #F5F2EE 58%, #F7F8F9 100%);
-  --aura-rose-soft: linear-gradient(160deg, #FADCE4 0%, #F4EEF0 58%, #F7F8F9 100%);
+  /* Unified Teal Atmospheric Gradients */
+  --aura-green: linear-gradient(180deg, #99F6E4 0%, #14B8A6 38%, #0D7A5F 76%, #085446 100%);
+  --aura-solar: radial-gradient(60% 72% at 50% 50%, #14B8A6 0%, rgba(13, 122, 95, 0.56) 54%, rgba(204, 251, 241, 0.36) 86%, rgba(230, 244, 241, 0) 100%), #0D7A5F;
+  --aura-rose: radial-gradient(62% 72% at 50% 42%, #085446 0%, #0D7A5F 62%, #14B8A6 100%);
+  --aura-thermal: linear-gradient(180deg, #085446 0%, #0D7A5F 45%, #2DD4BF 80%, #CCFBF1 100%);
+  --aura-telemetry: linear-gradient(90deg, #085446 0%, #0D7A5F 38%, #14B8A6 70%, #CCFBF1 100%);
+  --aura-teal: linear-gradient(160deg, #D1EFE9 0%, #E6F4F1 54%, #F7F8F9 100%);
+  --aura-amber-soft: linear-gradient(160deg, #D1EFE9 0%, #E6F4F1 54%, #F7F8F9 100%);
+  --aura-rose-soft: linear-gradient(160deg, #B8E6DC 0%, #E6F4F1 56%, #F7F8F9 100%);
 
   /* Spacing Scale */
   --space-1: 4px;

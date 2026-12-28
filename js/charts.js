@@ -192,8 +192,8 @@
       <svg class="pump-focus-svg" viewBox="0 0 280 230" role="img" aria-label="Industrial centrifugal pump schematic SP5-1042">
         <defs>
           <radialGradient id="pump-halo" cx="50%" cy="48%" r="48%">
-            <stop offset="0%" stop-color="#124E54" stop-opacity="0.16"/>
-            <stop offset="55%" stop-color="#DCF72B" stop-opacity="0.12"/>
+            <stop offset="0%" stop-color="#0D7A5F" stop-opacity="0.18"/>
+            <stop offset="55%" stop-color="#14B8A6" stop-opacity="0.12"/>
             <stop offset="100%" stop-color="#F4F5F6" stop-opacity="0"/>
           </radialGradient>
           <linearGradient id="pump-casing" x1="0" y1="0" x2="1" y2="1">
@@ -227,30 +227,30 @@
         <!-- Terminal box on motor -->
         <rect x="164" y="56" width="38" height="22" rx="6" fill="#1A1D21" stroke="#6B7482" stroke-width="1"/>
         <!-- Shaft coupling -->
-        <rect x="112" y="106" width="24" height="30" rx="5" fill="#124E54"/>
-        <line x1="124" y1="106" x2="124" y2="136" stroke="#DCF72B" stroke-width="2" stroke-dasharray="3 3"/>
+        <rect x="112" y="106" width="24" height="30" rx="5" fill="#0D7A5F"/>
+        <line x1="124" y1="106" x2="124" y2="136" stroke="#5EEAD4" stroke-width="2" stroke-dasharray="3 3"/>
         <!-- Discharge vertical flange -->
         <rect x="74" y="34" width="34" height="38" rx="6" fill="#232830"/>
         <rect x="66" y="28" width="50" height="10" rx="5" fill="#3B434E"/>
         <!-- Suction volute casing -->
         <circle cx="88" cy="121" r="50" fill="url(#pump-casing)" stroke="#3B434E" stroke-width="2"/>
-        <circle cx="88" cy="121" r="35" fill="none" stroke="#124E54" stroke-width="3"/>
-        <circle cx="88" cy="121" r="24" fill="#124E54" opacity="0.35"/>
+        <circle cx="88" cy="121" r="35" fill="none" stroke="#0D7A5F" stroke-width="3"/>
+        <circle cx="88" cy="121" r="24" fill="#0D7A5F" opacity="0.38"/>
         <!-- Impeller vanes inside cutaway -->
-        <g stroke="#DCF72B" stroke-width="2.2" stroke-linecap="round">
+        <g stroke="#2DD4BF" stroke-width="2.2" stroke-linecap="round">
           <path d="M88 121 C88 108 98 102 108 103"/>
           <path d="M88 121 C100 121 106 131 104 141"/>
           <path d="M88 121 C88 134 78 140 68 139"/>
           <path d="M88 121 C76 121 70 111 72 101"/>
         </g>
-        <circle cx="88" cy="121" r="8" fill="#DCF72B"/>
-        <circle cx="88" cy="121" r="3.2" fill="#16181C"/>
+        <circle cx="88" cy="121" r="8" fill="#2DD4BF"/>
+        <circle cx="88" cy="121" r="3.2" fill="#085446"/>
         <!-- Suction port flange -->
         <rect x="24" y="106" width="18" height="30" rx="5" fill="#3B434E"/>
         <!-- Sensor callout dots -->
-        <circle cx="92" cy="36" r="4" fill="#DCF72B" stroke="#16181C" stroke-width="1.5"/>
-        <circle cx="124" cy="108" r="4" fill="#3AA832" stroke="#FFFFFF" stroke-width="1.5"/>
-        <circle cx="183" cy="67" r="4" fill="#E55A73" stroke="#FFFFFF" stroke-width="1.5"/>
+        <circle cx="92" cy="36" r="4" fill="#2DD4BF" stroke="#085446" stroke-width="1.5"/>
+        <circle cx="124" cy="108" r="4" fill="#14B8A6" stroke="#FFFFFF" stroke-width="1.5"/>
+        <circle cx="183" cy="67" r="4" fill="#0D7A5F" stroke="#FFFFFF" stroke-width="1.5"/>
       </svg>
     `;
   }
