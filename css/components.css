@@ -513,7 +513,7 @@
 .medora-hero-row {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 10px;
 }
 
 .medora-hero-top {
@@ -551,24 +551,36 @@
 .medora-hero-main {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 10px;
   min-width: 0;
 }
 
-/* Dot-Matrix Plant Census Strip */
+/* Plant Census KPI Strip */
 .medora-census-strip {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-  padding: 4px 2px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  padding: 0;
 }
 
 .medora-census-item {
   display: flex;
-  align-items: center;
-  gap: 8px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 10px 11px;
+  border-radius: 20px;
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  min-width: 0;
+  transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+}
+
+.medora-census-item:hover {
+  background: #FFFFFF;
+  border-color: var(--line-strong);
+  transform: translateY(-1px);
 }
 
 .medora-census-unit {
@@ -580,10 +592,10 @@
 
 .kpi-num-solid {
   display: inline-block;
-  font-family: 'Urbanist', system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans);
   font-weight: 700;
   letter-spacing: -0.03em;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: tabular-nums lining-nums;
   line-height: 1;
   white-space: nowrap;
   flex-shrink: 0;
@@ -594,7 +606,7 @@
   background: var(--surface);
   border: 1px solid var(--line-soft);
   border-radius: 26px;
-  padding: 12px 16px;
+  padding: 8px 14px;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   gap: 14px;
@@ -624,14 +636,14 @@
 
 .ribbon-svg-wrap {
   min-width: 0;
-  height: 52px;
+  height: 44px;
   display: flex;
   align-items: center;
 }
 
 .ribbon-svg {
   width: 100%;
-  height: 52px;
+  height: 44px;
   display: block;
 }
 
@@ -665,11 +677,11 @@
   background: var(--surface);
   border: 1px solid var(--line-soft);
   border-radius: 26px;
-  padding: 14px;
+  padding: 13px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
   text-align: left;
   transition: transform var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
 }
@@ -681,7 +693,7 @@
 
 .tilted-sheets {
   position: relative;
-  height: 60px;
+  height: 46px;
   display: grid;
   place-items: center;
 }
@@ -723,12 +735,12 @@
   background: var(--aura-rose);
   border: none;
   border-radius: 26px;
-  padding: 14px;
+  padding: 13px;
   color: #FFFFFF;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
   text-align: left;
   transition: transform var(--t-fast) var(--ease);
 }
@@ -771,26 +783,26 @@
 .medora-aura-green {
   background: var(--aura-green);
   border-radius: var(--radius-card);
-  padding: 18px;
+  padding: 15px 16px;
   color: #FFFFFF;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 12px;
-  min-height: 188px;
+  gap: 10px;
+  min-height: 168px;
   min-width: 0;
 }
 
 .medora-aura-solar {
   background: var(--aura-solar);
   border-radius: var(--radius-card);
-  padding: 18px;
+  padding: 15px 16px;
   color: #FFFFFF;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 12px;
-  min-height: 188px;
+  gap: 10px;
+  min-height: 168px;
   min-width: 0;
 }
 
@@ -810,7 +822,8 @@
 .medora-aura-chip {
   padding: 3px 9px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.24);
+  background: rgba(16, 19, 24, 0.30);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   backdrop-filter: blur(6px);
   color: #FFFFFF;
   font-size: 11px;
@@ -834,12 +847,12 @@
   background: var(--surface);
   border: 1px solid var(--line-soft);
   border-radius: var(--radius-card);
-  padding: 18px;
+  padding: 15px 16px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 10px;
-  min-height: 188px;
+  min-height: 168px;
   min-width: 0;
 }
 
@@ -855,6 +868,14 @@
   height: 100%;
   border-radius: 999px;
   background: var(--lime);
+}
+
+.lime-progress-fill.is-warning {
+  background: linear-gradient(90deg, #F59E0B 0%, #D97706 100%);
+}
+
+.lime-progress-fill.is-clear {
+  background: var(--green-mid);
 }
 
 .pending-quick-links {
@@ -893,17 +914,17 @@
   background: var(--surface);
   border: 1px solid var(--line-soft);
   border-radius: 26px;
-  padding: 16px;
+  padding: 14px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
   min-width: 0;
 }
 
 .vital-head {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 6px;
 }
@@ -913,6 +934,7 @@
   font-weight: 600;
   color: var(--ink);
   line-height: 17px;
+  white-space: nowrap;
 }
 
 .vital-sub {
@@ -958,7 +980,12 @@
 .vital-dial-body {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+}
+
+.vital-dial-body .vital-big {
+  font-size: 18px;
+  line-height: 22px;
 }
 
 .vital-big {
@@ -1017,16 +1044,35 @@
 }
 
 .medora-queue-card {
+  position: relative;
   background: var(--surface);
   border: 1.5px solid var(--line-soft);
   border-radius: 26px;
-  padding: 16px;
+  padding: 14px;
   display: flex;
   flex-direction: column;
-  gap: 11px;
+  gap: 9px;
   min-width: 0;
-  cursor: pointer;
   transition: border-color var(--t-fast) var(--ease), background var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+}
+
+.queue-card-select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  border-radius: inherit;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.queue-card-select:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
 }
 
 .medora-queue-card:hover {
@@ -1092,6 +1138,8 @@
 }
 
 .queue-open-btn {
+  position: relative;
+  z-index: 2;
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -1278,7 +1326,7 @@
 
 .zone3-mini-sub {
   font-size: 10.5px;
-  color: var(--mute);
+  color: var(--ink-2);
 }
 
 .split-mini-bars {
@@ -2696,6 +2744,7 @@
   }
 
   .medora-vitals-row { grid-template-columns: minmax(0, 1fr); }
+  .medora-census-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .medora-action-cards { grid-template-columns: 1fr 1fr; }
   .medora-zone3-duo { grid-template-columns: minmax(0, 1fr); }
   .filter-bar { border-radius: 20px; }

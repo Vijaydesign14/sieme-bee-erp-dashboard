@@ -90,11 +90,6 @@
                 <span class="nav-item-label">${esc(item.label)}</span>
                 ${item.meta ? `<span class="nav-meta-pill ${pillToneCls}">${esc(item.meta)}</span>` : ''}
               </a>
-              ${item.active ? `
-                <a href="${item.route === 'management-kpi' ? '#/approvals' : '#/management-kpi'}" class="nav-active-cap" title="${item.route === 'management-kpi' ? 'Go to Approvals' : 'Back to Overview'}" aria-label="${item.route === 'management-kpi' ? 'Go to Approvals' : 'Back to Overview'}">
-                  ${icon(item.route === 'management-kpi' ? 'arrowUpRight' : 'x', 14)}
-                </a>
-              ` : ''}
             </div>
           `;
         }).join('')}
