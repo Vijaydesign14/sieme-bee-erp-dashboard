@@ -84,7 +84,32 @@
 
     const activeFocus = queueItems.find((q) => q.id === local.focusId) || queueItems[0];
     const approvalProgressPct = Math.min(100, Math.max(12, Math.round((ac.pendingTotal / 12) * 100)));
+    const ppvProgressPct = Math.min(96, Math.max(10, Math.round((pd.ppvSpent / pd.ppvPlanTotal) * 100)));
     const blockedLots = store.quality.heldOnHold + store.quality.heldRejected;
+
+    // Step-reality equalizer capsule series (Plant Readiness)
+    const readinessBars = [72, 78, 81, 79, 85, 83, 88, 86, 90, 89, 87, store.mrp.readyPct];
+    const readinessPeakIdx = readinessBars.indexOf(Math.max(...readinessBars));
+    const readinessEqHtml = readinessBars
+      .map((val, i) => {
+        const hPct = Math.max(24, Math.min(100, Math.round(((val - 60) / 35) * 100)));
+        const isPeak = i === readinessPeakIdx;
+        return `<span class="mc-eq-bar is-active${isPeak ? ' is-peak' : ''}" style="--i:${i};height:${hPct}%" title="Period ${i + 1}: ${val}%"></span>`;
+      })
+      .join('');
+
+    // nav-glow glowing inline SVG curve (Live PPV Spend)
+    const ngSeries = pd.ppvSeries || [];
+    const ngMin = Math.min(...ngSeries.map((d) => d.val), 0);
+    const ngMax = Math.max(...ngSeries.map((d) => d.val), pd.ppvPlan || 3.5);
+    const ngSpan = Math.max(0.5, ngMax - ngMin);
+    const ngPts = ngSeries.map((d, i) => {
+      const x = ngSeries.length <= 1 ? 100 : (i / (ngSeries.length - 1)) * 200;
+      const y = 30 - ((d.val - ngMin) / ngSpan) * 24;
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    });
+    const ngPath = ngPts.map((pt, i) => `${i === 0 ? 'M' : 'L'}${pt}`).join(' ');
+    const prevPendingDigit = ac.pendingTotal > 0 ? ac.pendingTotal - 1 : 0;
 
     const pumpsSpark = store.period === 'week'
       ? [{ label: 'W1', val: 11 }, { label: 'W2', val: 13 }, { label: 'W3', val: 12 }, { label: 'W4', val: 14 }, { label: 'W5', val: 15 }, { label: 'Now', val: pd.pumps }]
@@ -122,7 +147,7 @@
 
             <!-- Modern 4-Card KPI Summary Row -->
             <div class="medora-kpi-cards-row" aria-label="Key plant metrics">
-              <a href="#/production" class="medora-kpi-card tone-green" title="Finished pumps: ${pd.pumps} (${esc(pd.pumpsTrend)})">
+              <a href="#/production" class="medora-kpi-card tone-green mc-reveal" style="--mc-delay:0ms" title="Finished pumps: ${pd.pumps} (${esc(pd.pumpsTrend)})">
                 <div class="kpi-card-top">
                   <span class="kpi-card-icon is-green" aria-hidden="true">${icon('factory', 16)}</span>
                   <span class="kpi-card-pill pill-green">+${esc(pd.pumpsTrend.split(' ')[0])}</span>
@@ -139,7 +164,7 @@
                 </div>
               </a>
 
-              <a href="#/inventory" class="medora-kpi-card tone-teal" title="Inventory value: ${formatCr(store.stock.totalCr)} (${store.stock.activeItems} active items)">
+              <a href="#/inventory" class="medora-kpi-card tone-teal mc-reveal" style="--mc-delay:40ms" title="Inventory value: ${formatCr(store.stock.totalCr)} (${store.stock.activeItems} active items)">
                 <div class="kpi-card-top">
                   <span class="kpi-card-icon is-teal" aria-hidden="true">${icon('warehouse', 16)}</span>
                   <span class="kpi-card-pill pill-info num">${store.stock.activeItems} items</span>
@@ -157,7 +182,7 @@
                 </div>
               </a>
 
-              <a href="#/production" class="medora-kpi-card tone-amber" title="Production orders on time: ${pd.ordersOnTimePct}% (${pd.delayed} late)">
+              <a href="#/production" class="medora-kpi-card tone-amber mc-reveal" style="--mc-delay:80ms" title="Production orders on time: ${pd.ordersOnTimePct}% (${pd.delayed} late)">
                 <div class="kpi-card-top">
                   <span class="kpi-card-icon is-amber" aria-hidden="true">${icon('checkCircle', 16)}</span>
                   <span class="kpi-card-pill pill-amber num">${pd.delayed} late</span>
@@ -173,7 +198,7 @@
                 </div>
               </a>
 
-              <a href="#/procurement" class="medora-kpi-card tone-red" title="Overdue purchase orders: ${pd.poOverdue} of ${pd.poOpen} open">
+              <a href="#/procurement" class="medora-kpi-card tone-red mc-reveal" style="--mc-delay:120ms" title="Overdue purchase orders: ${pd.poOverdue} of ${pd.poOpen} open">
                 <div class="kpi-card-top">
                   <span class="kpi-card-icon is-red" aria-hidden="true">${icon('shoppingCart', 16)}</span>
                   <span class="kpi-card-pill pill-red num">${pd.poOpen} open</span>
@@ -227,71 +252,150 @@
             </div>
           </section>
 
-          <!-- Row 2: Signature Aura Cards (Green + Solar + Pending Approvals) -->
+          <!-- Row 2: Luminous Obsidian Motion Cards (Figma Step-reality, nav-glow, Fast-charge) -->
           <section class="medora-aura-row" aria-label="Readiness, PPV spend, and pending approvals">
-            <article class="medora-aura-green">
-              <div class="medora-aura-head">
-                <span class="medora-aura-label">Plant Readiness</span>
-                <span class="medora-aura-chip">MRP Live</span>
+            <!-- Motion Card 1: Step-reality (Plant Readiness) -->
+            <article class="mc-card mc-step-reality mc-reveal" style="--mc-delay:100ms">
+              <div class="mc-ambient" aria-hidden="true">
+                <span class="mc-sr-glow-band"></span>
+                <span class="mc-sr-wave w-back"></span>
+                <span class="mc-sr-wave w-mid"></span>
+                <span class="mc-sr-wave w-front"></span>
+                <span class="mc-sr-core"></span>
               </div>
-              <div class="medora-aura-num-row">
-                ${charts.renderDotNum(store.mrp.readyPct, { height: 40, dotSize: 5, gap: 1.6, color: '#FFFFFF' })}
-                <span class="medora-aura-unit">% ready</span>
-              </div>
-              ${charts.renderDotHistogram([72, 78, 81, 79, 85, 83, 88, 86, 90, 89, 87, store.mrp.readyPct], `Plant readiness score ${store.mrp.readyPct}%`)}
-              <div class="medora-aura-head" style="font-size:11.5px;opacity:0.92">
-                <span>${store.mrp.shortItems} short · ${store.mrp.proposals} proposals</span>
-                <a href="#/production" style="font-weight:600;text-decoration:underline;text-underline-offset:2px">MRP →</a>
-              </div>
-            </article>
-
-            <article class="medora-aura-solar">
-              <div class="medora-aura-head">
-                <span class="medora-aura-label">Live PPV Spend</span>
-                <span class="medora-aura-chip">${esc(pd.ppvPct)}</span>
-              </div>
-              <div class="medora-aura-num-row">
-                ${charts.renderDotNum(pd.ppvSpent.toFixed(2), { height: 40, dotSize: 4.8, gap: 1.5, color: '#FFFFFF' })}
-                <span class="medora-aura-unit">₹L</span>
-              </div>
-              ${charts.renderSolarWaveform(pd.ppvSeries, `Live PPV spend ₹${pd.ppvSpent.toFixed(2)} L vs plan ₹${pd.ppvPlanTotal.toFixed(2)} L`)}
-              <div class="medora-aura-head" style="font-size:11.5px;opacity:0.94">
-                <span>Saved ₹${pd.ppvSaved.toFixed(2)} L vs plan</span>
-                <a href="#/procurement" style="font-weight:600;text-decoration:underline;text-underline-offset:2px">POs →</a>
-              </div>
-            </article>
-
-            <article class="medora-pending-card">
-              <div class="medora-aura-head">
-                <span style="font-size:13.5px;font-weight:600;color:var(--ink)">CEO Approvals</span>
-                <span class="pill ${ac.pendingTotal > 0 ? 'pill-lime' : 'pill-green'}">${ac.pendingTotal} waiting</span>
-              </div>
-              <div style="display:flex;flex-direction:column;gap:6px">
-                <div class="lime-progress-track" aria-hidden="true">
-                  <div class="lime-progress-fill" style="width:${approvalProgressPct}%"></div>
+              <div class="mc-layer-fg">
+                <div class="mc-head">
+                  <div class="mc-head-left">
+                    <span class="mc-orb" aria-hidden="true">${icon('factory', 15)}</span>
+                    <div style="min-width:0">
+                      <div class="mc-title">Plant Readiness</div>
+                      <div class="mc-sub">MRP run · ${esc(store.mrpRunId)}</div>
+                    </div>
+                  </div>
+                  <span class="mc-chip is-green">Live</span>
                 </div>
-                <span style="font-size:11px;color:var(--mute)">Queue pressure · live now</span>
+                <div class="mc-metric-row">
+                  <span class="mc-metric-val num">${store.mrp.readyPct}%</span>
+                  <span class="mc-metric-unit">ready</span>
+                </div>
+                <div class="mc-eq-bars" role="img" aria-label="Plant readiness score trend ending at ${store.mrp.readyPct}%">
+                  ${readinessEqHtml}
+                </div>
+                <div class="mc-foot">
+                  <span>${store.mrp.shortItems} short · ${store.mrp.proposals} proposals</span>
+                  <a href="#/production" class="mc-foot-link">MRP →</a>
+                </div>
               </div>
-              <div class="pending-quick-links">
-                <a href="#/approvals?tab=items" class="pending-link-row">
-                  <span>Items (Engineering)</span>
-                  <span class="mono" style="font-weight:600">${ac.pendingByTab.items}</span>
-                </a>
-                <a href="#/approvals?tab=boms" class="pending-link-row">
-                  <span>BOM Assemblies</span>
-                  <span class="mono" style="font-weight:600">${ac.pendingByTab.boms}</span>
-                </a>
-                <a href="#/approvals?tab=pos" class="pending-link-row">
-                  <span>PO Above Limit</span>
-                  <span class="mono" style="font-weight:600">${ac.pendingByTab.pos}</span>
-                </a>
+            </article>
+
+            <!-- Motion Card 2: nav-glow (Live PPV Spend) -->
+            <article class="mc-card mc-nav-glow mc-reveal" style="--mc-delay:150ms">
+              <div class="mc-ambient" aria-hidden="true">
+                <span class="mc-ng-lanes"></span>
+                <span class="mc-ng-haze"></span>
+                <span class="mc-ng-puck-light"></span>
+              </div>
+              <div class="mc-layer-fg">
+                <div class="mc-head">
+                  <div class="mc-head-left">
+                    <span class="mc-ng-badge" aria-hidden="true">${icon('signal', 16)}</span>
+                    <div style="min-width:0">
+                      <div class="mc-title">Live PPV Spend</div>
+                      <div class="mc-sub">Plan ₹${pd.ppvPlanTotal.toFixed(2)} L · ${esc(pd.label.replace(/^Showing\s+/i, ''))}</div>
+                    </div>
+                  </div>
+                  <span class="mc-chip is-solar">${esc(pd.ppvPct)}</span>
+                </div>
+                <div class="mc-metric-row">
+                  <span class="mc-metric-val num">₹${pd.ppvSpent.toFixed(2)}</span>
+                  <span class="mc-metric-unit">L</span>
+                </div>
+                <svg class="mc-ng-spark" viewBox="0 0 200 34" preserveAspectRatio="none" role="img" aria-label="Live PPV spend curve ₹${pd.ppvSpent.toFixed(2)} L">
+                  <defs>
+                    <filter id="ngGlow" x="-20%" y="-40%" width="140%" height="180%">
+                      <feGaussianBlur stdDeviation="2.4" result="blur"/>
+                      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                    </filter>
+                  </defs>
+                  <path d="${ngPath}" fill="none" stroke="rgba(255, 90, 10, 0.45)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#ngGlow)"/>
+                  <path d="${ngPath}" fill="none" stroke="#FF5A0A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path class="mc-ng-spark-streak" d="${ngPath}" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <div class="mc-ng-route-wrap">
+                  <div class="mc-ng-route-head">
+                    <span>Budget route</span>
+                    <span class="num">${ppvProgressPct}%</span>
+                  </div>
+                  <div class="mc-ng-track" aria-hidden="true">
+                    <div class="mc-ng-fill" style="width:${ppvProgressPct}%">
+                      <span class="mc-ng-streak"></span>
+                    </div>
+                    <span class="mc-ng-puck" style="left:${ppvProgressPct}%"></span>
+                  </div>
+                </div>
+                <div class="mc-foot">
+                  <span>Saved ₹${pd.ppvSaved.toFixed(2)} L vs plan</span>
+                  <a href="#/procurement" class="mc-foot-link">POs →</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Motion Card 3: Fast-charge (CEO Approvals) -->
+            <article class="mc-card mc-fast-charge mc-reveal" style="--mc-delay:200ms">
+              <div class="mc-ambient" aria-hidden="true">
+                <span class="mc-fc-top-light"></span>
+              </div>
+              <div class="mc-layer-fg">
+                <div class="mc-head">
+                  <div style="min-width:0">
+                    <div class="mc-title">CEO Approvals</div>
+                    <div class="mc-sub">Queue load · live now</div>
+                  </div>
+                  <span class="mc-chip ${ac.pendingTotal > 0 ? 'is-lime' : 'is-green'}">${ac.pendingTotal} waiting</span>
+                </div>
+                <div class="mc-scoreboard" aria-label="${ac.pendingTotal} pending approvals">
+                  <span class="mc-odometer-window" aria-hidden="true">
+                    <span class="mc-odometer-reel">
+                      <span class="mc-odometer-digit">${prevPendingDigit}</span>
+                      <span class="mc-odometer-digit">${ac.pendingTotal}</span>
+                    </span>
+                  </span>
+                  <span class="mc-odometer-accent">pending sign-off</span>
+                </div>
+                <div class="mc-battery-wrap">
+                  <div class="mc-battery-ticks num">
+                    <span>0</span>
+                    <span>50%</span>
+                    <span>100%</span>
+                  </div>
+                  <div class="mc-battery" role="img" aria-label="Approval queue charge at ${approvalProgressPct}%">
+                    <div class="mc-liquid" style="width:${approvalProgressPct}%">
+                      <span class="mc-loader-sweep"></span>
+                    </div>
+                    <span class="mc-battery-glass" aria-hidden="true"></span>
+                  </div>
+                </div>
+                <div class="mc-fc-links">
+                  <a href="#/approvals?tab=items" class="mc-fc-link">
+                    <strong>${ac.pendingByTab.items}</strong>
+                    <span>Items</span>
+                  </a>
+                  <a href="#/approvals?tab=boms" class="mc-fc-link">
+                    <strong>${ac.pendingByTab.boms}</strong>
+                    <span>BOMs</span>
+                  </a>
+                  <a href="#/approvals?tab=pos" class="mc-fc-link">
+                    <strong>${ac.pendingByTab.pos}</strong>
+                    <span>PO &gt; ₹2L</span>
+                  </a>
+                </div>
               </div>
             </article>
           </section>
 
           <!-- Row 3: 4 Precision Vital Aura Cards -->
           <section class="medora-vitals-row" aria-label="Quality, traceability, accuracy and critical stock">
-            <article class="medora-vital-card">
+            <article class="medora-vital-card mc-reveal" style="--mc-delay:140ms">
               <div class="vital-head">
                 <div>
                   <div class="vital-title">QC / Blocked</div>
@@ -315,7 +419,7 @@
               <a href="#/quality" class="arrow-link">Open Quality →</a>
             </article>
 
-            <article class="medora-vital-card">
+            <article class="medora-vital-card mc-reveal" style="--mc-delay:170ms">
               <div class="vital-head">
                 <div>
                   <div class="vital-title">Traceability</div>
@@ -333,7 +437,7 @@
               <a href="#/traceability" class="arrow-link">Trace Serial →</a>
             </article>
 
-            <article class="medora-vital-card">
+            <article class="medora-vital-card mc-reveal" style="--mc-delay:200ms">
               <div class="vital-head">
                 <div>
                   <div class="vital-title">Inv. Accuracy</div>
@@ -349,7 +453,7 @@
               <a href="#/inventory" class="arrow-link">Open Inventory →</a>
             </article>
 
-            <article class="medora-vital-card">
+            <article class="medora-vital-card mc-reveal" style="--mc-delay:230ms">
               <div class="vital-head">
                 <div>
                   <div class="vital-title">Critical Stock</div>
@@ -379,8 +483,8 @@
               <span class="showing-label">Click a card to inspect in Plant Telemetry</span>
             </div>
             <div class="medora-queue-grid">
-              ${queueItems.map((q) => `
-                <article class="medora-queue-card ${q.id === activeFocus.id ? 'is-selected' : ''}" data-focus-id="${esc(q.id)}" tabindex="0" role="button" aria-pressed="${q.id === activeFocus.id}">
+              ${queueItems.map((q, idx) => `
+                <article class="medora-queue-card mc-reveal ${q.id === activeFocus.id ? 'is-selected' : ''}" style="--mc-delay:${180 + idx * 30}ms" data-focus-id="${esc(q.id)}" tabindex="0" role="button" aria-pressed="${q.id === activeFocus.id}">
                   <div class="queue-card-top">
                     <span class="queue-aura-icon tone-${q.tone}" aria-hidden="true">${icon(q.ic, 19)}</span>
                     <span class="pill ${q.pillCls}">${esc(q.pill)}</span>

@@ -1,0 +1,772 @@
+/* ==========================================================================
+   SIEME BEE ERP — Luminous Obsidian Motion Cards (Figma Archetypes)
+   1. Step-reality  (Plant Readiness: emerald waves + capsule equalizer)
+   2. nav-glow      (Live PPV Spend: solar haze + route streak + puck)
+   3. Fast-charge   (CEO Approvals: odometer scoreboard + liquid battery)
+   GPU-only animations (transform & opacity) · prefers-reduced-motion safe
+   ========================================================================== */
+
+/* Shared Obsidian Glass Shell */
+.mc-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 30px;
+  padding: 18px;
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 11px;
+  min-height: 224px;
+  min-width: 0;
+  isolation: isolate;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition:
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease;
+}
+
+.mc-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.mc-card a:focus-visible,
+.mc-card button:focus-visible {
+  outline: 2px solid #DCF72B;
+  outline-offset: 2px;
+}
+
+/* Keep foreground content crisp above ambient blooms */
+.mc-layer-fg {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+}
+
+.mc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mc-head-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.mc-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #FFFFFF;
+  line-height: 17px;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mc-sub {
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.78);
+  line-height: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mc-chip {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(6px);
+  color: #FFFFFF;
+  font-size: 10.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.mc-chip.is-green {
+  background: rgba(52, 226, 122, 0.18);
+  border-color: rgba(125, 245, 168, 0.34);
+  color: #DDFCE7;
+}
+
+.mc-chip.is-solar {
+  background: rgba(255, 90, 10, 0.22);
+  border-color: rgba(255, 164, 99, 0.38);
+  color: #FFE6D4;
+}
+
+.mc-chip.is-lime {
+  background: rgba(220, 247, 43, 0.18);
+  border-color: rgba(220, 247, 43, 0.42);
+  color: #F4FFB0;
+}
+
+.mc-metric-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+
+.mc-metric-val {
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: #FFFFFF;
+  font-variant-numeric: tabular-nums;
+}
+
+.mc-metric-unit {
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* Frosted dark footer strip guarantees WCAG AA contrast above ambient glow */
+.mc-foot {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(11, 11, 14, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(8px);
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.mc-foot-link {
+  color: #FFFFFF;
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.mc-foot-link:hover {
+  color: #DCF72B;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Ambient Decorative Container */
+.mc-ambient {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+/* ==========================================================================
+   ARCHETYPE 1: Step-reality (Plant Readiness · Emerald Waves + Capsule EQ)
+   ========================================================================== */
+.mc-step-reality {
+  background: linear-gradient(180deg, #1D1D23 0%, #0B0B0E 100%);
+  box-shadow:
+    0 22px 44px -22px rgba(34, 209, 101, 0.52),
+    0 8px 18px -10px rgba(14, 122, 60, 0.34),
+    inset 0 28px 30px -22px rgba(255, 255, 255, 0.24),
+    inset 0 3px 6px rgba(255, 255, 255, 0.16);
+}
+
+.mc-step-reality:hover {
+  box-shadow:
+    0 28px 50px -20px rgba(34, 209, 101, 0.64),
+    0 12px 24px -10px rgba(14, 122, 60, 0.44),
+    inset 0 28px 30px -20px rgba(255, 255, 255, 0.30),
+    inset 0 3px 6px rgba(255, 255, 255, 0.22);
+}
+
+.mc-sr-glow-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 52%;
+  background: linear-gradient(
+    180deg,
+    rgba(14, 122, 60, 0) 0%,
+    rgba(14, 122, 60, 0.16) 48%,
+    rgba(52, 226, 122, 0.38) 82%,
+    rgba(200, 255, 217, 0.58) 100%
+  );
+  opacity: 0.72;
+}
+
+.mc-sr-wave {
+  position: absolute;
+  left: -40%;
+  width: 180%;
+  border-radius: 50% 50% 0 0;
+  will-change: transform;
+}
+
+.mc-sr-wave.w-back {
+  bottom: -24px;
+  height: 82px;
+  background: linear-gradient(180deg, rgba(52, 226, 122, 0.42) 0%, rgba(14, 122, 60, 0) 100%);
+  filter: blur(11px);
+  opacity: 0.62;
+  animation: mcWaveDrift 13s ease-in-out infinite alternate;
+}
+
+.mc-sr-wave.w-mid {
+  bottom: -20px;
+  height: 62px;
+  background: linear-gradient(180deg, rgba(125, 245, 168, 0.46) 0%, rgba(52, 226, 122, 0) 100%);
+  filter: blur(8px);
+  opacity: 0.58;
+  animation: mcWaveDriftRev 9.5s ease-in-out infinite alternate;
+}
+
+.mc-sr-wave.w-front {
+  bottom: -16px;
+  height: 44px;
+  background: linear-gradient(180deg, rgba(200, 255, 217, 0.56) 0%, rgba(125, 245, 168, 0) 100%);
+  filter: blur(6px);
+  opacity: 0.55;
+  animation: mcWaveDrift 7s ease-in-out infinite alternate;
+}
+
+.mc-sr-core {
+  position: absolute;
+  left: -8%;
+  right: -8%;
+  bottom: -36px;
+  height: 68px;
+  background: rgba(155, 247, 190, 0.72);
+  filter: blur(24px);
+}
+
+.mc-orb {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 -5px 6px rgba(0, 0, 0, 0.42),
+    inset 0 3px 6px rgba(255, 255, 255, 0.34);
+  color: #DDFCE7;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.mc-eq-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  height: 54px;
+  padding: 2px 0;
+}
+
+.mc-eq-bar {
+  flex: 1;
+  border-radius: 999px;
+  min-width: 0;
+  transform-origin: bottom;
+  will-change: transform, opacity;
+  animation: mcBarRise 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 24ms);
+}
+
+.mc-eq-bar.is-active {
+  background: linear-gradient(180deg, #C8FFD9 0%, #34E27A 38%, rgba(14, 122, 60, 0.92) 100%);
+}
+
+.mc-eq-bar.is-peak {
+  box-shadow: 0 0 14px rgba(52, 226, 122, 0.92);
+  animation:
+    mcBarRise 360ms cubic-bezier(0.22, 1, 0.36, 1) both,
+    mcPeakPulse 2.8s ease-in-out 400ms infinite;
+}
+
+.mc-eq-bar.is-idle {
+  background: rgba(255, 255, 255, 0.11);
+}
+
+/* ==========================================================================
+   ARCHETYPE 2: nav-glow (Live PPV Spend · Solar Obsidian + Route Streak)
+   ========================================================================== */
+.mc-nav-glow {
+  background:
+    linear-gradient(0deg, rgba(20, 20, 23, 0.4), rgba(20, 20, 23, 0.4)),
+    linear-gradient(180deg, #141417 0%, #000000 100%);
+  box-shadow:
+    0 22px 44px -22px rgba(230, 102, 38, 0.56),
+    0 8px 18px -10px rgba(230, 102, 38, 0.34),
+    inset 0 28px 30px -22px rgba(255, 255, 255, 0.24),
+    inset 0 3px 6px rgba(255, 255, 255, 0.16);
+}
+
+.mc-nav-glow:hover {
+  box-shadow:
+    0 28px 50px -20px rgba(230, 102, 38, 0.68),
+    0 12px 24px -10px rgba(230, 102, 38, 0.44),
+    inset 0 28px 30px -20px rgba(255, 255, 255, 0.30),
+    inset 0 3px 6px rgba(255, 255, 255, 0.22);
+}
+
+.mc-ng-haze {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 54%;
+  background: linear-gradient(
+    180deg,
+    rgba(184, 38, 12, 0) 0%,
+    rgba(184, 38, 12, 0.16) 40%,
+    rgba(255, 90, 10, 0.42) 76%,
+    rgba(255, 154, 77, 0.68) 93%,
+    rgba(255, 230, 207, 0.78) 100%
+  );
+  opacity: 0.72;
+}
+
+.mc-ng-puck-light {
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  bottom: -18px;
+  height: 110px;
+  background: rgba(255, 90, 10, 0.28);
+  filter: blur(36px);
+  will-change: opacity, transform;
+  animation: mcAmbientBreath 4.2s ease-in-out infinite alternate;
+}
+
+.mc-ng-lanes {
+  position: absolute;
+  inset: 42% 0 0 0;
+  background:
+    linear-gradient(168deg, transparent 22%, rgba(255, 255, 255, 0.06) 50%, transparent 78%),
+    linear-gradient(192deg, transparent 22%, rgba(255, 255, 255, 0.06) 50%, transparent 78%),
+    linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.04) 55%, transparent 100%);
+  opacity: 0.9;
+}
+
+.mc-ng-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+  box-shadow:
+    inset 0 6px 12px -3px rgba(255, 255, 255, 0.18),
+    inset 0 2px 4px rgba(255, 255, 255, 0.2);
+  color: #FFC79E;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.mc-ng-spark {
+  width: 100%;
+  height: 34px;
+  display: block;
+  overflow: visible;
+}
+
+.mc-ng-spark-streak {
+  stroke-dasharray: 28 160;
+  animation: mcCurvePulse 3.6s linear infinite;
+}
+
+.mc-ng-route-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.mc-ng-route-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.80);
+}
+
+.mc-ng-track {
+  position: relative;
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: visible;
+}
+
+.mc-ng-fill {
+  position: relative;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(255, 90, 10, 0.65) 0%, #FF5A0A 100%);
+  box-shadow: 0 0 12px rgba(230, 102, 38, 0.9);
+  overflow: hidden;
+}
+
+.mc-ng-streak {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -40%;
+  width: 42%;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 198, 150, 0.72) 60%, #FFFFFF 94%, rgba(255, 255, 255, 0) 100%);
+  filter: blur(1px);
+  will-change: transform;
+  animation: mcStreakSweep 2.9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.mc-ng-puck {
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFA463 100%);
+  border: 2.5px solid #FFFFFF;
+  box-shadow:
+    0 0 8px rgba(255, 255, 255, 0.7),
+    0 0 18px rgba(230, 102, 38, 0.95);
+  transform: translate(-50%, -50%);
+  animation: mcPuckGlow 2.4s ease-in-out infinite alternate;
+}
+
+/* ==========================================================================
+   ARCHETYPE 3: Fast-charge (CEO Approvals · Odometer + Liquid Capsule)
+   ========================================================================== */
+.mc-fast-charge {
+  background:
+    radial-gradient(46.39% 46.39% at 50% 40.12%, rgba(38, 38, 43, 0.36) 0%, rgba(8, 8, 10, 0.6) 100%),
+    linear-gradient(180deg, #26262B 0%, #08080A 100%);
+  box-shadow:
+    0 22px 44px -22px rgba(20, 20, 23, 0.58),
+    0 8px 18px -10px rgba(20, 20, 23, 0.34),
+    inset 0 28px 30px -22px rgba(255, 255, 255, 0.24),
+    inset 0 3px 6px rgba(255, 255, 255, 0.18);
+}
+
+.mc-fast-charge:hover {
+  box-shadow:
+    0 28px 50px -20px rgba(20, 20, 23, 0.68),
+    0 12px 24px -10px rgba(34, 209, 101, 0.22),
+    inset 0 28px 30px -20px rgba(255, 255, 255, 0.30),
+    inset 0 3px 6px rgba(255, 255, 255, 0.24);
+}
+
+.mc-fc-top-light {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: -42px;
+  height: 92px;
+  background: rgba(255, 255, 255, 0.08);
+  filter: blur(32px);
+}
+
+/* Rolling Odometer Scoreboard */
+.mc-scoreboard {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.mc-odometer-window {
+  display: inline-block;
+  height: 36px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000000 16%, #000000 84%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000000 16%, #000000 84%, transparent 100%);
+}
+
+.mc-odometer-reel {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+  animation: mcRollIn 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.mc-odometer-digit {
+  display: block;
+  height: 36px;
+  line-height: 36px;
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: #FFFFFF;
+  font-variant-numeric: tabular-nums;
+}
+
+.mc-odometer-accent {
+  font-size: 13px;
+  font-weight: 700;
+  color: #E6623D;
+}
+
+/* Liquid-Charge Glass Capsule */
+.mc-battery-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mc-battery-ticks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.72);
+  padding: 0 3px;
+}
+
+.mc-battery {
+  position: relative;
+  width: 100%;
+  height: 32px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 6px 12px rgba(255, 255, 255, 0.12),
+    inset 0 -6px 10px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+.mc-liquid {
+  position: relative;
+  height: 100%;
+  border-radius: 13px;
+  background: linear-gradient(90deg, #0A6B33 0%, #2BC96A 48%, #7CF06A 80%, #D9FF4A 100%);
+  box-shadow:
+    inset -2px 0 5px rgba(255, 255, 255, 0.48),
+    0 0 18px rgba(43, 201, 106, 0.42);
+  overflow: hidden;
+  transition: width 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mc-loader-sweep {
+  position: absolute;
+  top: -12px;
+  bottom: -12px;
+  left: -35%;
+  width: 48px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.55) 50%, rgba(255, 255, 255, 0) 100%);
+  filter: blur(8px);
+  will-change: transform;
+  animation: mcChargeSweep 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.mc-battery-glass {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 4px;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.42) 50%, rgba(255, 255, 255, 0) 100%);
+  filter: blur(2px);
+  pointer-events: none;
+}
+
+/* Dark Frosted Quick Approval Links */
+.mc-fc-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.mc-fc-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 6px 6px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 10.5px;
+  font-weight: 600;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.mc-fc-link:hover {
+  background: #DCF72B;
+  border-color: #DCF72B;
+  color: #111827;
+  transform: translateY(-1px);
+}
+
+.mc-fc-link strong {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   DASHBOARD-WIDE STAGGERED REVEAL (Doherty Threshold <= 400ms)
+   ========================================================================== */
+.mc-reveal {
+  animation: mcCardIn 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--mc-delay, 0ms);
+}
+
+.medora-vital-card,
+.medora-queue-card {
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms ease;
+}
+
+.medora-vital-card:hover,
+.medora-queue-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(22, 24, 28, 0.08);
+}
+
+/* ==========================================================================
+   KEYFRAMES (GPU transform & opacity only)
+   ========================================================================== */
+@keyframes mcCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mcBarRise {
+  from {
+    opacity: 0.45;
+    transform: scaleY(0.18);
+  }
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+@keyframes mcWaveDrift {
+  from { transform: translateX(-6%); }
+  to { transform: translateX(6%); }
+}
+
+@keyframes mcWaveDriftRev {
+  from { transform: translateX(6%); }
+  to { transform: translateX(-6%); }
+}
+
+@keyframes mcPeakPulse {
+  0%, 100% { opacity: 0.92; }
+  50% { opacity: 1; }
+}
+
+@keyframes mcAmbientBreath {
+  from { opacity: 0.65; transform: scaleX(0.95); }
+  to { opacity: 1; transform: scaleX(1.06); }
+}
+
+@keyframes mcStreakSweep {
+  0% { transform: translateX(-100%); opacity: 0; }
+  18% { opacity: 1; }
+  82% { opacity: 1; }
+  100% { transform: translateX(320%); opacity: 0; }
+}
+
+@keyframes mcCurvePulse {
+  from { stroke-dashoffset: 188; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes mcPuckGlow {
+  from { opacity: 0.88; transform: translate(-50%, -50%) scale(0.96); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1.08); }
+}
+
+@keyframes mcRollIn {
+  from { transform: translateY(-36px); }
+  to { transform: translateY(0); }
+}
+
+@keyframes mcChargeSweep {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(520%); }
+}
+
+/* Accessibility: honor reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .mc-reveal,
+  .mc-sr-wave,
+  .mc-eq-bar,
+  .mc-ng-puck-light,
+  .mc-ng-spark-streak,
+  .mc-ng-streak,
+  .mc-ng-puck,
+  .mc-odometer-reel,
+  .mc-loader-sweep {
+    animation: none !important;
+  }
+
+  .mc-card,
+  .mc-liquid,
+  .mc-fc-link,
+  .medora-vital-card,
+  .medora-queue-card {
+    transition: none !important;
+  }
+
+  .mc-card:hover,
+  .medora-vital-card:hover,
+  .medora-queue-card:hover {
+    transform: none !important;
+  }
+}
+
+/* Tablet / Mobile tightening */
+@media (max-width: 1180px) {
+  .mc-card {
+    min-height: 208px;
+  }
+}
+
+@media (max-width: 640px) {
+  .mc-card {
+    border-radius: 26px;
+    padding: 16px;
+    min-height: 196px;
+  }
+
+  .mc-metric-val,
+  .mc-odometer-digit {
+    font-size: 30px;
+  }
+}
