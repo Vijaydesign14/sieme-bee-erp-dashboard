@@ -86,6 +86,26 @@
     const approvalProgressPct = Math.min(100, Math.max(12, Math.round((ac.pendingTotal / 12) * 100)));
     const blockedLots = store.quality.heldOnHold + store.quality.heldRejected;
 
+    const pumpsSpark = store.period === 'week'
+      ? [{ label: 'W1', val: 11 }, { label: 'W2', val: 13 }, { label: 'W3', val: 12 }, { label: 'W4', val: 14 }, { label: 'W5', val: 15 }, { label: 'Now', val: pd.pumps }]
+      : store.period === 'year'
+        ? [{ label: '21', val: 480 }, { label: '22', val: 520 }, { label: '23', val: 560 }, { label: '24', val: 595 }, { label: '25', val: 620 }, { label: 'FY26', val: pd.pumps }]
+        : [{ label: 'Jun', val: 44 }, { label: 'Jul', val: 48 }, { label: 'Aug', val: 51 }, { label: 'Sep', val: 53 }, { label: 'Oct', val: 55 }, { label: 'Nov', val: pd.pumps }];
+
+    const stockMixSegments = store.stock.categories.map((c) => ({
+      label: c.label.split(' ')[0],
+      value: c.pct,
+      display: `${c.pct}%`,
+      color: c.color === '#0B6B5A' ? '#124E54' : c.color === '#113DBB' ? '#1B405B' : c.color === '#F36F0B' ? '#E69A32' : '#8C939E'
+    }));
+
+    const latePoBars = [
+      { label: 'Apex', val: 5, color: '#D63649' },
+      { label: 'Prime', val: 4, color: '#D63649' },
+      { label: 'IES', val: 3, color: '#E69A32' },
+      { label: 'Shakti', val: 2, color: '#E69A32' }
+    ];
+
     root.innerHTML = `
       <div class="medora-spatial-grid">
         <!-- ================= ZONE 2: CENTER WORKSPACE ================= -->
@@ -100,74 +120,108 @@
               ${shell.renderTimeframeTabs()}
             </div>
 
-            <div class="medora-hero-split">
-              <div class="medora-hero-main">
-                <!-- Dot-Matrix Plant Census Strip -->
-                <div class="medora-census-strip" aria-label="Key plant metrics">
-                  <div class="medora-census-item" title="Finished pumps: ${pd.pumps} (${pd.pumpsTrend})">
-                    ${charts.renderDotNum(pd.pumps, { height: 32, dotSize: 4.5, gap: 1.5 })}
-                    <span class="pill pill-lime">Pumps</span>
-                  </div>
-                  <div class="medora-census-item" title="Inventory value: ${formatCr(store.stock.totalCr)}">
-                    ${charts.renderDotNum(store.stock.totalCr.toFixed(2), { height: 32, dotSize: 4.5, gap: 1.5 })}
-                    <span class="pill pill-white">Cr Stock</span>
-                  </div>
-                  <div class="medora-census-item" title="Production orders on time: ${pd.ordersOnTimePct}%">
-                    ${charts.renderDotNum(`${pd.ordersOnTimePct}%`, { height: 32, dotSize: 4.5, gap: 1.5 })}
-                    <span class="pill pill-white">On-Time</span>
-                  </div>
-                  <div class="medora-census-item" title="Overdue purchase orders: ${pd.poOverdue}">
-                    ${charts.renderDotNum(pd.poOverdue, { height: 32, dotSize: 4.5, gap: 1.5, color: '#D63649' })}
-                    <span class="pill pill-red">Late PO</span>
-                  </div>
+            <!-- Modern 4-Card KPI Summary Row -->
+            <div class="medora-kpi-cards-row" aria-label="Key plant metrics">
+              <a href="#/production" class="medora-kpi-card tone-green" title="Finished pumps: ${pd.pumps} (${esc(pd.pumpsTrend)})">
+                <div class="kpi-card-top">
+                  <span class="kpi-card-icon is-green" aria-hidden="true">${icon('factory', 16)}</span>
+                  <span class="kpi-card-pill pill-green">+${esc(pd.pumpsTrend.split(' ')[0])}</span>
                 </div>
+                <div>
+                  <div class="kpi-card-metric">
+                    ${charts.renderDotNum(pd.pumps, { height: 26 })}
+                    <span class="kpi-card-unit">units</span>
+                  </div>
+                  <div class="kpi-card-label">Finished Pumps</div>
+                </div>
+                <div class="kpi-card-viz">
+                  ${charts.renderMiniSparkArea(pumpsSpark, { color: '#3AA832', gradId: 'kpi-pumps-spark', ariaLabel: `Finished pumps trend ending at ${pd.pumps}` })}
+                </div>
+              </a>
 
-                <!-- Shift / PPV Trajectory Ribbon -->
-                <div class="medora-ribbon" aria-label="PPV trajectory ribbon">
-                  <div class="ribbon-now-pill">
-                    <span class="ribbon-icon-badge" aria-hidden="true">${icon('signal', 15)}</span>
-                    <span style="font-size:12px;font-weight:600">PPV Live</span>
+              <a href="#/inventory" class="medora-kpi-card tone-teal" title="Inventory value: ${formatCr(store.stock.totalCr)} (${store.stock.activeItems} active items)">
+                <div class="kpi-card-top">
+                  <span class="kpi-card-icon is-teal" aria-hidden="true">${icon('warehouse', 16)}</span>
+                  <span class="kpi-card-pill pill-info num">${store.stock.activeItems} items</span>
+                </div>
+                <div>
+                  <div class="kpi-card-metric">
+                    ${charts.renderDotNum(store.stock.totalCr.toFixed(2), { height: 26 })}
+                    <span class="kpi-card-unit">Cr</span>
                   </div>
-                  <div class="ribbon-svg-wrap">
-                    ${charts.renderTrajectoryRibbonPlot(pd.ppvSeries, pd.ppvPlan)}
+                  <div class="kpi-card-label">Inventory Stock</div>
+                </div>
+                <div class="kpi-card-viz">
+                  ${charts.renderStackedBar(stockMixSegments, { showLegend: false, ariaLabel: 'Stock mix: 38% raw, 32% finished, 18% components, 12% others' })}
+                  <span class="kpi-card-micro num">Raw 38% · FG 32% · Comp 18%</span>
+                </div>
+              </a>
+
+              <a href="#/production" class="medora-kpi-card tone-amber" title="Production orders on time: ${pd.ordersOnTimePct}% (${pd.delayed} late)">
+                <div class="kpi-card-top">
+                  <span class="kpi-card-icon is-amber" aria-hidden="true">${icon('checkCircle', 16)}</span>
+                  <span class="kpi-card-pill pill-amber num">${pd.delayed} late</span>
+                </div>
+                <div>
+                  <div class="kpi-card-metric">
+                    ${charts.renderDotNum(`${pd.ordersOnTimePct}%`, { height: 26, color: '#9C5A08' })}
                   </div>
-                  <div class="ribbon-meta">
-                    <span class="ribbon-meta-val num">₹${pd.ppvSpent.toFixed(2)} L</span>
-                    <span class="ribbon-meta-sub">${esc(pd.ppvPct)}</span>
+                  <div class="kpi-card-label">On-Time Orders</div>
+                </div>
+                <div class="kpi-card-viz">
+                  ${charts.renderGoalBar(pd.ordersOnTimePct, 85, { ariaLabel: `${pd.ordersOnTimePct}% orders on time vs 85% target` })}
+                </div>
+              </a>
+
+              <a href="#/procurement" class="medora-kpi-card tone-red" title="Overdue purchase orders: ${pd.poOverdue} of ${pd.poOpen} open">
+                <div class="kpi-card-top">
+                  <span class="kpi-card-icon is-red" aria-hidden="true">${icon('shoppingCart', 16)}</span>
+                  <span class="kpi-card-pill pill-red num">${pd.poOpen} open</span>
+                </div>
+                <div>
+                  <div class="kpi-card-metric">
+                    ${charts.renderDotNum(pd.poOverdue, { height: 26, color: '#D63649' })}
+                    <span class="kpi-card-unit">POs</span>
                   </div>
+                  <div class="kpi-card-label">Late POs</div>
+                </div>
+                <div class="kpi-card-viz">
+                  ${charts.renderMiniPillBars(latePoBars, { max: 6, unit: ' late POs', ariaLabel: `${pd.poOverdue} overdue POs across 4 suppliers` })}
+                </div>
+              </a>
+            </div>
+
+            <!-- Sleek Utility Row: PPV Trajectory Ribbon + Compact Action Cards -->
+            <div class="medora-hero-utility-row">
+              <div class="medora-ribbon" aria-label="PPV trajectory ribbon">
+                <div class="ribbon-now-pill">
+                  <span class="ribbon-icon-badge" aria-hidden="true">${icon('signal', 15)}</span>
+                  <span style="font-size:12px;font-weight:600">PPV Live</span>
+                </div>
+                <div class="ribbon-svg-wrap">
+                  ${charts.renderTrajectoryRibbonPlot(pd.ppvSeries, pd.ppvPlan)}
+                </div>
+                <div class="ribbon-meta">
+                  <span class="ribbon-meta-val num">₹${pd.ppvSpent.toFixed(2)} L</span>
+                  <span class="ribbon-meta-sub">${esc(pd.ppvPct)}</span>
                 </div>
               </div>
 
-              <!-- Top Right Action Cards: Export Reports + Live Plant Pulse -->
-              <div class="medora-action-cards">
-                <button type="button" class="medora-dicom-card" id="kpi-download-btn" aria-label="Export management KPI report as CSV">
-                  <div class="tilted-sheets" aria-hidden="true">
-                    <div class="tilted-sheet s1">
-                      <span class="sheet-line short"></span>
-                      <span class="sheet-line"></span>
-                      <span class="sheet-line"></span>
-                    </div>
-                    <div class="tilted-sheet s2">
-                      <span class="sheet-line short"></span>
-                      <span class="sheet-line"></span>
-                      <span class="sheet-line"></span>
-                    </div>
-                  </div>
-                  <div>
-                    <div class="medora-action-title">Export Reports</div>
-                    <div class="medora-action-sub">CSV · ${esc(pd.label)}</div>
-                  </div>
+              <div class="medora-action-cards-compact">
+                <button type="button" class="medora-compact-action medora-dicom-compact" id="kpi-download-btn" aria-label="Export management KPI report as CSV">
+                  <span class="medora-compact-icon" aria-hidden="true">${icon('download', 15)}</span>
+                  <span style="min-width:0">
+                    <span class="medora-compact-title" style="display:block">Export CSV</span>
+                    <span class="medora-compact-sub" style="display:block">${esc(pd.label.replace(/^Showing\s+/i, ''))}</span>
+                  </span>
                 </button>
 
-                <a href="#/alerts" class="medora-pulse-card" aria-label="Open live plant pulse alerts">
-                  <div style="display:flex;align-items:center;justify-content:space-between">
-                    <span class="medora-pulse-icon" aria-hidden="true">${icon('bell', 18)}</span>
-                    <span class="pill" style="background:rgba(255,255,255,0.24);color:#FFFFFF;font-size:11px">${al.critical} crit</span>
-                  </div>
-                  <div>
-                    <div class="medora-action-title">Live Plant Pulse</div>
-                    <div class="medora-action-sub">${al.openTotal} open alerts · act now</div>
-                  </div>
+                <a href="#/alerts" class="medora-compact-action medora-pulse-compact" aria-label="Open live plant pulse alerts">
+                  <span class="medora-pulse-icon" aria-hidden="true">${icon('bell', 16)}</span>
+                  <span style="min-width:0">
+                    <span class="medora-compact-title" style="display:block">Plant Pulse</span>
+                    <span class="medora-compact-sub" style="display:block">${al.openTotal} open · ${al.critical} crit</span>
+                  </span>
                 </a>
               </div>
             </div>

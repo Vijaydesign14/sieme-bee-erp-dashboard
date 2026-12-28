@@ -589,6 +589,203 @@
   flex-shrink: 0;
 }
 
+/* Modern 4-Card KPI Summary Row */
+.medora-kpi-cards-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.medora-kpi-card {
+  background: #FFFFFF;
+  border: 1px solid var(--line-soft);
+  border-radius: 24px;
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  box-shadow: 0 2px 8px rgba(22, 24, 28, 0.03);
+  transition: transform var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+}
+
+.medora-kpi-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--line-strong);
+  box-shadow: 0 10px 24px rgba(22, 24, 28, 0.07);
+}
+
+.medora-kpi-card.tone-green {
+  background: radial-gradient(95% 75% at 100% 0%, rgba(58, 168, 50, 0.10) 0%, rgba(255, 255, 255, 0) 68%), #FFFFFF;
+}
+
+.medora-kpi-card.tone-teal {
+  background: radial-gradient(95% 75% at 100% 0%, rgba(18, 78, 84, 0.10) 0%, rgba(255, 255, 255, 0) 68%), #FFFFFF;
+}
+
+.medora-kpi-card.tone-amber {
+  background: radial-gradient(95% 75% at 100% 0%, rgba(230, 154, 50, 0.13) 0%, rgba(255, 255, 255, 0) 68%), #FFFFFF;
+}
+
+.medora-kpi-card.tone-red {
+  background: radial-gradient(95% 75% at 100% 0%, rgba(214, 54, 73, 0.11) 0%, rgba(255, 255, 255, 0) 68%), #FFFFFF;
+}
+
+.kpi-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.kpi-card-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.kpi-card-icon.is-green { background: var(--green-tint); color: var(--green-ink); }
+.kpi-card-icon.is-teal { background: var(--teal-tint); color: var(--teal); }
+.kpi-card-icon.is-amber { background: var(--amber-tint); color: var(--amber); }
+.kpi-card-icon.is-red { background: var(--red-tint); color: var(--red); }
+
+.kpi-card-pill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 14px;
+  white-space: nowrap;
+}
+
+.kpi-card-metric {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+
+.kpi-card-unit {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mute);
+  white-space: nowrap;
+}
+
+.kpi-card-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2);
+  line-height: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.kpi-card-viz {
+  margin-top: 2px;
+  min-height: 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 5px;
+}
+
+.kpi-card-micro {
+  font-size: 10.5px;
+  line-height: 13px;
+  color: var(--mute);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Sleek Utility Row Below KPI Cards (PPV Live Ribbon + Compact Actions) */
+.medora-hero-utility-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(268px, 1fr);
+  gap: 12px;
+  align-items: stretch;
+}
+
+.medora-action-cards-compact {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.medora-compact-action {
+  border-radius: 22px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-align: left;
+  min-width: 0;
+  transition: transform var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
+}
+
+.medora-compact-action:hover {
+  transform: translateY(-1px);
+}
+
+.medora-dicom-compact {
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  color: var(--ink);
+}
+
+.medora-dicom-compact:hover {
+  background: #FFFFFF;
+}
+
+.medora-compact-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: var(--teal);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 1px 3px rgba(22, 24, 28, 0.06);
+}
+
+.medora-pulse-compact {
+  background: var(--aura-rose);
+  border: none;
+  color: #FFFFFF;
+}
+
+.medora-pulse-compact .medora-pulse-icon {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+.medora-compact-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.medora-compact-sub {
+  font-size: 10.5px;
+  line-height: 14px;
+  opacity: 0.85;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 /* Shift / PPV Trajectory Ribbon */
 .medora-ribbon {
   background: var(--surface);
@@ -2634,6 +2831,8 @@
 /* ---------- Responsive Overrides ---------- */
 @media (max-width: 1180px) {
   .medora-hero-split { grid-template-columns: minmax(0, 1fr); }
+  .medora-kpi-cards-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .medora-hero-utility-row { grid-template-columns: minmax(0, 1fr); }
   .medora-vitals-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .trace-chain-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .stepper-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -2772,6 +2971,8 @@
 }
 
 @media (max-width: 420px) {
+  .medora-kpi-cards-row { grid-template-columns: minmax(0, 1fr); }
+  .medora-action-cards-compact { grid-template-columns: minmax(0, 1fr); }
   .mrp-stats { grid-template-columns: minmax(0, 1fr); }
   .mrp-stat-col { border-left: none; padding-left: 0; }
   .trace-chain-grid, .trace-kv-grid, .trace-hero-stats { grid-template-columns: minmax(0, 1fr); }

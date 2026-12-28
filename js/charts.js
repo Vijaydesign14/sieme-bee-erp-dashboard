@@ -678,6 +678,29 @@
     `;
   }
 
+  // 19. Goal Progress Bar (e.g. On-Time % vs Target %)
+  function renderGoalBar(pct, targetPct = 85, options = {}) {
+    const W = 180, H = 36;
+    const padX = 2;
+    const trackW = W - padX * 2;
+    const val = Math.max(0, Math.min(100, Number(pct) || 0));
+    const target = Math.max(10, Math.min(100, Number(targetPct) || 85));
+    const fillW = (val / 100) * trackW;
+    const targetX = padX + (target / 100) * trackW;
+    const fillColor = val >= target ? '#3AA832' : val >= 55 ? '#E69A32' : '#D63649';
+    const textColor = val >= target ? '#1E6D23' : val >= 55 ? '#9C5A08' : '#D63649';
+
+    return `
+      <svg class="viz-mini-svg" style="height:36px" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(options.ariaLabel || `${val}% actual vs ${target}% target`)}">
+        <rect x="${padX}" y="9" width="${trackW}" height="10" rx="5" fill="#ECEEF0"/>
+        ${fillW > 0 ? `<rect x="${padX}" y="9" width="${fillW.toFixed(1)}" height="10" rx="5" fill="${fillColor}"/>` : ''}
+        <line x1="${targetX.toFixed(1)}" y1="4" x2="${targetX.toFixed(1)}" y2="23" stroke="#1A1D21" stroke-width="1.5" stroke-dasharray="2.5 2"/>
+        <text x="${padX}" y="33" font-size="9" font-weight="600" fill="${textColor}">${val}% actual</text>
+        <text x="${Math.min(W - padX, targetX + 12).toFixed(1)}" y="33" text-anchor="end" font-size="8.5" fill="#7B828D">Goal ${target}%</text>
+      </svg>
+    `;
+  }
+
   window.SB.charts = {
     renderDotNum,
     renderDotHistogram,
@@ -696,6 +719,7 @@
     renderMiniSparkArea,
     renderMiniPillBars,
     renderThresholdBar,
-    renderSlaCompareBar
+    renderSlaCompareBar,
+    renderGoalBar
   };
 })();
