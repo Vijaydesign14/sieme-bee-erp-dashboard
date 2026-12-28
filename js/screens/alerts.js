@@ -13,6 +13,19 @@
     const ac = getAlertCounts();
     const owners = ['Everyone', ...new Set(store.alerts.map((a) => a.owner))];
 
+    const critRolesMap = {};
+    store.alerts
+      .filter((a) => a.status === 'open' && a.severity === 'critical')
+      .forEach((a) => {
+        critRolesMap[a.ownerRole] = (critRolesMap[a.ownerRole] || 0) + 1;
+      });
+    const critPalette = ['#D63649', '#E55A73', '#991B1B', '#B91C1C'];
+    const critSegments = Object.entries(critRolesMap).map(([role, count], idx) => ({
+      label: role,
+      value: count,
+      color: critPalette[idx % critPalette.length]
+    }));
+
     const rows = store.alerts.filter((a) => {
       if (a.status !== 'open') return false;
       if (local.severity !== 'all' && a.severity !== local.severity) return false;
@@ -42,6 +55,14 @@
           </div>
           <div style="margin:4px 0">${charts.renderDotNum(ac.critical, { height: 34, dotSize: 4.8, gap: 1.5, color: '#D63649' })}</div>
           <p class="stat-sub">Stops work on the shop floor. Act now.</p>
+          <div class="stat-viz">
+            ${charts.renderStackedBar(
+              critSegments.length
+                ? critSegments
+                : [{ label: 'All clear', value: 1, display: '0', color: '#3AA832' }],
+              { ariaLabel: `${ac.critical} critical alerts by team` }
+            )}
+          </div>
         </article>
 
         <article class="stat-card">
@@ -51,6 +72,16 @@
           </div>
           <div style="margin:4px 0">${charts.renderDotNum(ac.warning, { height: 34, dotSize: 4.8, gap: 1.5, color: '#9C5A08' })}</div>
           <p class="stat-sub">May delay the schedule if left.</p>
+          <div class="stat-viz">
+            ${charts.renderMiniPillBars([
+              { label: 'Mon', val: 4 },
+              { label: 'Tue', val: 5 },
+              { label: 'Wed', val: 4 },
+              { label: 'Thu', val: 3 },
+              { label: 'Fri', val: 4 },
+              { label: 'Now', val: ac.warning, highlight: true }
+            ], { max: 6, color: '#E69A32', highlightColor: '#D97706', unit: ' warnings', ariaLabel: `Open warning alerts trend, ${ac.warning} active now` })}
+          </div>
         </article>
 
         <article class="stat-card">
@@ -60,6 +91,16 @@
           </div>
           <div style="margin:4px 0">${charts.renderDotNum(ac.resolvedToday, { height: 34, dotSize: 4.8, gap: 1.5, color: '#1E6D23' })}</div>
           <p class="stat-sub">Average time to resolve: 18 min</p>
+          <div class="stat-viz">
+            ${charts.renderMiniSparkArea([
+              { label: '08:00', val: 1 },
+              { label: '09:00', val: 1 },
+              { label: '10:00', val: 2 },
+              { label: '11:00', val: 2 },
+              { label: '12:00', val: 3 },
+              { label: 'Now', val: ac.resolvedToday }
+            ], { color: '#3AA832', gradId: 'alerts-resolved-spark', ariaLabel: `${ac.resolvedToday} alerts resolved today` })}
+          </div>
         </article>
       </section>
 
