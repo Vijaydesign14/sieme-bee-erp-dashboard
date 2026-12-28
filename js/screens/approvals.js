@@ -1,6 +1,6 @@
 /* ==========================================================================
    SIEME BEE ERP — Screen 2: CEO Approvals & Item Lifecycle
-   Matches Figma frame "ADMIN CEO Approval" with full interactivity
+   Upgraded with data-driven Teal KPI cards & full interactive workflow
    ========================================================================== */
 (function () {
   window.SB = window.SB || {};
@@ -17,12 +17,12 @@
   };
 
   const TABS = [
-    { id: 'items', label: 'Items', showZero: true },
-    { id: 'boms', label: 'BOMs', showZero: false },
-    { id: 'vendors', label: 'Vendors', showZero: true },
-    { id: 'pos', label: 'Purchase orders', showZero: true },
-    { id: 'oas', label: 'Sales order acknowledgements', showZero: true },
-    { id: 'forecasts', label: 'Forecasts', showZero: true }
+    { id: 'items', label: 'Items', shortLabel: 'Items', showZero: true },
+    { id: 'boms', label: 'BOMs', shortLabel: 'BOMs', showZero: false },
+    { id: 'vendors', label: 'Vendors', shortLabel: 'Vend', showZero: true },
+    { id: 'pos', label: 'Purchase orders', shortLabel: 'POs', showZero: true },
+    { id: 'oas', label: 'Sales order acknowledgements', shortLabel: 'OAs', showZero: true },
+    { id: 'forecasts', label: 'Forecasts', shortLabel: 'Fcst', showZero: true }
   ];
 
   const STATUSES = [
@@ -87,13 +87,37 @@
   }
 
   window.SB.screens['approvals'] = function (root, params, ctx) {
-    const { store, icon, esc, shell, getApprovalCounts } = window.SB;
+    const { store, icon, esc, shell, charts, getApprovalCounts } = window.SB;
     if (ctx && ctx.isNavigation) applyRouteParams(params || new URLSearchParams());
     shell.uiState.approvalTab = local.tab;
     syncRouteUrl();
 
     const ac = getApprovalCounts();
+    const tabMeta = TABS.find((t) => t.id === local.tab) || TABS[0];
     const tabStatus = ac.statusByTab[local.tab] || { pending: 0, approved: 0, inactive: 0, obsolete: 0 };
+
+    // Strictly store-derived summary counts for KPI cards
+    const totalRecords = store.approvals.length;
+    const approvedCount = store.approvals.filter((r) => r.status === 'approved').length;
+    const inactiveCount = store.approvals.filter((r) => r.status === 'inactive').length;
+    const obsoleteCount = store.approvals.filter((r) => r.status === 'obsolete').length;
+    const reviewedCount = totalRecords - ac.pendingTotal;
+    const reviewedPct = totalRecords ? Math.round((reviewedCount / totalRecords) * 100) : 0;
+
+    const pendingBars = TABS.map((t) => ({
+      label: t.shortLabel,
+      val: ac.pendingByTab[t.id] || 0,
+      highlight: t.id === local.tab
+    }));
+    const pendingBarMax = Math.max(1, ...pendingBars.map((d) => d.val)) + 1;
+
+    const tabTotal = tabStatus.pending + tabStatus.approved + tabStatus.inactive + tabStatus.obsolete;
+    const tabSegments = [
+      { label: 'Pending', value: tabStatus.pending, color: '#085446' },
+      { label: 'Approved', value: tabStatus.approved, color: '#0D7A5F' },
+      { label: 'Inactive', value: tabStatus.inactive, color: '#14B8A6' },
+      { label: 'Obsolete', value: tabStatus.obsolete, color: '#5EEAD4' }
+    ].filter((s) => s.value > 0);
 
     const filtered = store.approvals.filter((r) => {
       if (r.tab !== local.tab) return false;
@@ -124,6 +148,70 @@
         </div>
       </header>
 
+      <!-- 3 Data-Driven Teal KPI Summary Cards -->
+      <section class="grid-3" aria-label="Approval summary metrics">
+        <article class="stat-card pg-reveal" style="--pg-delay:0ms;min-width:0">
+          <div class="card-head" style="align-items:center">
+            <span class="stat-label">Pending Queue</span>
+            <span class="pill ${ac.pendingTotal > 0 ? 'pill-amber' : 'pill-green'}">${ac.pendingTotal > 0 ? 'Waiting' : 'Clear'}</span>
+          </div>
+          <div class="kpi-card-metric" style="margin:2px 0">
+            ${charts.renderDotNum(ac.pendingTotal, { height: 32, color: '#085446' })}
+            <span class="kpi-card-unit">pending</span>
+          </div>
+          <div class="kpi-viz-slot">
+            ${charts.renderMiniPillBars(pendingBars, {
+              max: pendingBarMax,
+              color: '#14B8A6',
+              highlightColor: '#085446',
+              unit: ' pending',
+              ariaLabel: `Pending approvals by category, ${ac.pendingTotal} total waiting`
+            })}
+          </div>
+          <div class="stat-rows">
+            <div class="stat-row"><span class="stat-k">Items / BOMs</span><span class="stat-v is-teal-strong">${ac.pendingByTab.items} / ${ac.pendingByTab.boms}</span></div>
+            <div class="stat-row"><span class="stat-k">POs (&gt; ₹2L)</span><span class="stat-v">${ac.pendingByTab.pos} waiting</span></div>
+          </div>
+        </article>
+
+        <article class="stat-card pg-reveal" style="--pg-delay:50ms;min-width:0">
+          <div class="card-head" style="align-items:center">
+            <span class="stat-label">Reviewed Share</span>
+            <span class="pill pill-info">Lifecycle</span>
+          </div>
+          <div class="kpi-viz-slot" style="align-items:center;padding:2px 0">
+            ${charts.renderRadialDotDial(reviewedPct, `${reviewedPct}% of all ${totalRecords} approval records reviewed`)}
+          </div>
+          <div class="stat-rows">
+            <div class="stat-row"><span class="stat-k">Reviewed / Total</span><span class="stat-v is-teal-strong">${reviewedCount} / ${totalRecords}</span></div>
+            <div class="stat-row"><span class="stat-k">Approved / Obs.</span><span class="stat-v">${approvedCount} / ${obsoleteCount}</span></div>
+          </div>
+        </article>
+
+        <article class="stat-card pg-reveal" style="--pg-delay:100ms;min-width:0">
+          <div class="card-head" style="align-items:center">
+            <span class="stat-label">${esc(tabMeta.shortLabel)} Breakdown</span>
+            <span class="pill pill-white num">${tabTotal} recs</span>
+          </div>
+          <div class="kpi-card-metric" style="margin:2px 0">
+            ${charts.renderDotNum(tabTotal, { height: 32, color: '#085446' })}
+            <span class="kpi-card-unit">${esc(tabMeta.shortLabel.toLowerCase())}</span>
+          </div>
+          <div class="kpi-viz-slot">
+            ${charts.renderStackedBar(
+              tabSegments.length
+                ? tabSegments
+                : [{ label: 'None in tab', value: 1, display: '0', color: '#CCFBF1' }],
+              { ariaLabel: `${tabMeta.label} lifecycle breakdown: ${tabStatus.pending} pending, ${tabStatus.approved} approved, ${tabStatus.inactive} inactive, ${tabStatus.obsolete} obsolete` }
+            )}
+          </div>
+          <div class="stat-rows">
+            <div class="stat-row"><span class="stat-k">Active filter</span><span class="stat-v is-teal-strong">${filtered.length} shown</span></div>
+            <div class="stat-row"><span class="stat-k">All inactive</span><span class="stat-v">${inactiveCount} records</span></div>
+          </div>
+        </article>
+      </section>
+
       <!-- Category Tabs -->
       <div class="tabs-row" role="tablist" aria-label="Approval categories">
         ${TABS.map((t) => {
@@ -153,7 +241,7 @@
             <label for="appr-search" class="visually-hidden">Search by item code, name or model</label>
             <input type="search" id="appr-search" placeholder="Search by item code, name or model" value="${esc(local.query)}">
           </div>
-          <button type="button" class="btn btn-white btn-sm" style="height:30px;border-radius:32px" id="appr-filters-btn">${icon('sliders', 15)} Filters</button>
+          <button type="button" class="btn btn-white btn-sm" style="height:34px;border-radius:32px" id="appr-filters-btn">${icon('sliders', 15)} Filters</button>
         </div>
       </div>
 
@@ -221,7 +309,7 @@
           ` : `
             <div class="card-head">
               <div>
-                <h2 class="card-title mono" style="font-size:17px;font-weight:600">${esc(active.id)}</h2>
+                <h2 class="card-title mono" style="font-size:18px;font-weight:600">${esc(active.id)}</h2>
                 <p class="card-sub">${esc(active.title)}</p>
               </div>
               <div style="display:flex;align-items:center;gap:6px">
@@ -239,7 +327,7 @@
               <dt>Used in</dt><dd>${esc(active.usedIn)}</dd>
             </dl>
 
-            <h3 class="card-title" style="font-size:14px">Check before you approve</h3>
+            <h3 class="card-title" style="font-size:15.5px">Check before you approve</h3>
             <ul class="check-list">
               ${active.checks.map((chk, idx) => `
                 <li>
