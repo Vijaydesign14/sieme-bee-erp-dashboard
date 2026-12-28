@@ -8,7 +8,7 @@
 
   // ---------- 1. INVENTORY ----------
   window.SB.screens['inventory'] = function (root) {
-    const { store, icon, esc, formatCr, formatINR, shell, getPeriodData } = window.SB;
+    const { store, icon, esc, formatCr, formatINR, charts, shell, getPeriodData } = window.SB;
     const st = store.stock;
     const pd = getPeriodData();
 
@@ -31,17 +31,30 @@
       <section class="grid-2">
         <article class="card">
           <div class="card-head">
-            <div><h2 class="card-title">Stock value</h2><p class="card-sub">What the stock on hand is worth</p></div>
+            <div><h2 class="card-title">Inventory value</h2><p class="card-sub">What the inventory on hand is worth</p></div>
             <span class="stat-value num">${formatCr(st.totalCr)}</span>
           </div>
-          <div class="split-tiles">
-            ${st.categories.map((c) => `
-              <div class="mini-tile mini-tile-neutral">
-                <span class="donut-row-label" style="font-size:12px"><span class="status-dot" style="background:${c.color}"></span>${esc(c.label)}</span>
-                <span class="mini-tile-num num" style="font-size:20px;margin-top:4px">${formatCr(c.cr)}</span>
-                <span class="cell-sub num">${c.pct}% of stock value</span>
-              </div>
-            `).join('')}
+          <div class="inv-value-grid">
+            ${charts.renderDonut(
+              st.categories.map((c) => ({
+                label: c.label,
+                value: c.pct,
+                valueText: `${formatCr(c.cr)} (${c.pct}%)`,
+                color: c.color === '#0B6B5A' ? '#124E54' : c.color === '#113DBB' ? '#1B405B' : c.color === '#F36F0B' ? '#E69A32' : '#8C939E'
+              })),
+              formatCr(st.totalCr),
+              'total value',
+              `Inventory value breakdown totalling ${formatCr(st.totalCr)}`
+            )}
+            <div class="split-tiles">
+              ${st.categories.map((c) => `
+                <div class="mini-tile mini-tile-neutral">
+                  <span class="donut-row-label" style="font-size:12px"><span class="status-dot" style="background:${c.color === '#0B6B5A' ? '#124E54' : c.color === '#113DBB' ? '#1B405B' : c.color === '#F36F0B' ? '#E69A32' : '#8C939E'}"></span>${esc(c.label)}</span>
+                  <span class="mini-tile-num num" style="font-size:20px;margin-top:4px">${formatCr(c.cr)}</span>
+                  <span class="cell-sub num">${c.pct}% of inventory value</span>
+                </div>
+              `).join('')}
+            </div>
           </div>
           <div class="card-foot">
             <span class="num">${st.activeItems} active items · stock matches records</span>
@@ -51,27 +64,45 @@
 
         <article class="card">
           <div class="card-head">
-            <div><h2 class="card-title">Where it is and what it is for</h2><p class="card-sub">Three warehouses · share of total stock value</p></div>
+            <div><h2 class="card-title">Where it is and what it is for</h2><p class="card-sub">Three warehouses · share of total inventory value</p></div>
             <span class="pill pill-info">3 warehouses</span>
           </div>
           <div class="grid-2" style="gap:20px;margin:auto 0">
             <div class="meter-list">
               <strong style="font-size:12px;color:var(--ink-2)">By warehouse</strong>
+              ${charts.renderStackedBar(
+                st.warehouses.map((w, idx) => ({
+                  label: w.name.split(' ')[0],
+                  value: w.sharePct,
+                  display: `${w.sharePct}%`,
+                  color: idx === 0 ? '#124E54' : idx === 1 ? '#3AA832' : '#1B405B'
+                })),
+                { showLegend: false, ariaLabel: 'Warehouse inventory value share' }
+              )}
               ${st.warehouses.map((w) => `
                 <div>
                   <div class="meter-head"><span class="meter-label">${esc(w.name)}</span><span class="meter-val num">${w.sharePct}% · ${formatCr(w.cr)}</span></div>
-                  <div class="meter-track"><div class="meter-fill fill-teal" style="width:${w.sharePct * 2.2}%"></div></div>
+                  <div class="meter-track"><div class="meter-fill fill-teal" style="width:${Math.min(100, Math.round((w.sharePct / 45) * 100))}%"></div></div>
                 </div>
               `).join('')}
             </div>
             <div class="meter-list">
               <strong style="font-size:12px;color:var(--ink-2)">By purpose</strong>
+              ${charts.renderStackedBar(
+                st.purposes.map((p) => ({
+                  label: p.label.split(' ')[0],
+                  value: p.pct,
+                  display: `${p.pct}%`,
+                  color: p.color === '#0B6B5A' ? '#124E54' : p.color === '#113DBB' ? '#1B405B' : '#8C939E'
+                })),
+                { showLegend: false, ariaLabel: 'Inventory allocation by purpose' }
+              )}
               ${st.purposes.map((p) => {
                 const cls = p.color === '#0B6B5A' ? 'fill-teal' : p.color === '#113DBB' ? 'fill-info' : 'fill-grey';
                 return `
                   <div>
                     <div class="meter-head"><span class="meter-label">${esc(p.label)}</span><span class="meter-val num">${p.pct}%</span></div>
-                    <div class="meter-track"><div class="meter-fill ${cls}" style="width:${p.pct * 1.9}%"></div></div>
+                    <div class="meter-track"><div class="meter-fill ${cls}" style="width:${p.pct}%"></div></div>
                   </div>
                 `;
               }).join('')}
@@ -85,6 +116,28 @@
           <div class="card-head">
             <div><h2 class="card-title">How old is the stock?</h2><p class="card-sub">Share of each warehouse by time on the shelf</p></div>
             <span class="pill pill-amber num">${formatCr(st.over90DaysCr)} over 90 days</span>
+          </div>
+          <div class="aging-viz-list" aria-label="100% stacked aging bars by warehouse">
+            <div class="viz-stacked-legend" style="margin-bottom:2px">
+              <span class="viz-legend-item"><span class="viz-legend-dot" style="background:#3AA832"></span>0–30 d</span>
+              <span class="viz-legend-item"><span class="viz-legend-dot" style="background:#124E54"></span>31–60 d</span>
+              <span class="viz-legend-item"><span class="viz-legend-dot" style="background:#E69A32"></span>61–90 d</span>
+              <span class="viz-legend-item"><span class="viz-legend-dot" style="background:#D63649"></span>&gt;90 d</span>
+            </div>
+            ${st.warehouses.map((w) => `
+              <div class="aging-viz-row">
+                <div class="aging-viz-head">
+                  <span>${esc(w.code)}</span>
+                  <span class="num" style="font-size:11px;color:${w.ageOver >= 8 ? 'var(--red)' : 'var(--amber)'}">${w.ageOver}% over 90 d</span>
+                </div>
+                ${charts.renderStackedBar([
+                  { label: '0–30 d', value: w.age30, display: `${w.age30}%`, color: '#3AA832' },
+                  { label: '31–60 d', value: w.age60, display: `${w.age60}%`, color: '#124E54' },
+                  { label: '61–90 d', value: w.age90, display: `${w.age90}%`, color: '#E69A32' },
+                  { label: '>90 d', value: w.ageOver, display: `${w.ageOver}%`, color: '#D63649' }
+                ], { showLegend: false, ariaLabel: `${w.code} aging distribution` })}
+              </div>
+            `).join('')}
           </div>
           <div class="table-wrap table-wrap-framed">
             <table class="data-table">
@@ -192,6 +245,12 @@
             <span class="stat-label">Open purchase orders</span>
             <div style="margin:2px 0">${charts.renderDotNum(p.openPOs, { height: 30, dotSize: 4.2, gap: 1.4 })}</div>
             <p class="stat-sub num">${formatCr(p.committedCr)} committed</p>
+            <div class="stat-viz">
+              ${charts.renderStackedBar([
+                { label: 'On track', value: p.openPOs - p.overduePOs, color: '#124E54' },
+                { label: 'Overdue', value: p.overduePOs, color: '#D63649' }
+              ], { ariaLabel: `${p.openPOs - p.overduePOs} on track and ${p.overduePOs} overdue purchase orders` })}
+            </div>
           </div>
           <div class="stat-badge-row"><span class="pill pill-red num">${p.overduePOs} overdue</span></div>
         </article>
@@ -200,6 +259,9 @@
             <span class="stat-label">Delivered on time</span>
             <div style="margin:2px 0">${charts.renderDotNum(`${p.otdPct}%`, { height: 30, dotSize: 4.2, gap: 1.4, color: '#124E54' })}</div>
             <p class="stat-sub num">${p.otdDelivered} of ${p.otdDue} orders due in Nov</p>
+            <div class="stat-viz">
+              ${charts.renderMiniSparkArea(p.otdSeries, { color: '#124E54', gradId: 'proc-otd-spark', suffix: '%', ariaLabel: 'Supplier on-time delivery rising from 38% to 59%' })}
+            </div>
           </div>
           <div class="stat-badge-row"><span class="pill pill-green">Up 21 points since Jun</span></div>
         </article>
@@ -208,6 +270,15 @@
             <span class="stat-label">Requests waiting for review</span>
             <div style="margin:2px 0">${charts.renderDotNum(p.prsWaiting, { height: 30, dotSize: 4.2, gap: 1.4 })}</div>
             <p class="stat-sub">Purchase requests from Stores</p>
+            <div class="stat-viz">
+              ${charts.renderMiniPillBars([
+                { label: '312', val: 4, highlight: true },
+                { label: '315', val: 3 },
+                { label: '318', val: 2 },
+                { label: '319', val: 2 },
+                { label: '321', val: 1 }
+              ], { max: 5, color: '#1B405B', highlightColor: '#E69A32', unit: 'd wait', ariaLabel: 'Age in days of 5 waiting purchase requests' })}
+            </div>
           </div>
           <div class="stat-badge-row"><span class="pill pill-amber">Purchase manager</span></div>
         </article>
@@ -216,6 +287,9 @@
             <span class="stat-label">Waiting for your sign-off</span>
             <div style="margin:2px 0">${charts.renderDotNum(poPending, { height: 30, dotSize: 4.2, gap: 1.4, color: poPending > 0 ? '#16181C' : '#1E6D23' })}</div>
             <p class="stat-sub">${poPending > 0 ? 'PO-2026-141 · ₹2.44 L, above limit' : 'No POs waiting for CEO'}</p>
+            <div class="stat-viz">
+              ${charts.renderThresholdBar(poPending > 0 ? 2.44 : 0, 2.0, { max: 3.0, unit: 'L', prefix: '₹', ariaLabel: 'PO value compared against ₹2.00 L sign-off threshold' })}
+            </div>
           </div>
           <div class="stat-badge-row">
             ${poPending > 0 ? `<a href="#/approvals?tab=pos" class="pill pill-lime">Needs CEO</a>` : `<span class="pill pill-green">Caught up</span>`}
@@ -293,9 +367,11 @@
 
   // ---------- 3. ACCOUNTABILITY ----------
   window.SB.screens['accountability'] = function (root) {
-    const { store, icon, esc, shell, getPeriodData } = window.SB;
+    const { store, icon, esc, charts, shell, getPeriodData } = window.SB;
     const acc = store.accountability;
     const pd = getPeriodData();
+    const signOffColors = ['#E55A73', '#E69A32', '#3AA832', '#124E54', '#1B405B'];
+    const signOffTotal = acc.waitingSignOff.reduce((sum, w) => sum + w.count, 0);
 
     root.innerHTML = `
       <header class="page-head">
@@ -316,15 +392,28 @@
         <article class="card">
           <div class="card-head">
             <div><h2 class="card-title">Waiting for a sign-off</h2><p class="card-sub">Live now · work that is stuck until someone acts</p></div>
-            <span class="pill pill-info num">13 waiting</span>
+            <span class="pill pill-info num">${signOffTotal} waiting</span>
           </div>
-          <div class="signoff-grid" style="margin:auto 0">
-            ${acc.waitingSignOff.map((w) => `
-              <div class="mini-tile mini-tile-${w.tone}">
-                <span class="mini-tile-num num">${w.count}</span>
-                <span class="mini-tile-label">${esc(w.label)}</span>
-              </div>
-            `).join('')}
+          <div class="signoff-viz-layout">
+            ${charts.renderDonut(
+              acc.waitingSignOff.map((w, idx) => ({
+                label: w.label,
+                value: w.count,
+                valueText: `${w.count} waiting`,
+                color: signOffColors[idx % signOffColors.length]
+              })),
+              String(signOffTotal),
+              'waiting',
+              `${signOffTotal} items waiting for sign-off across 5 stages`
+            )}
+            <div class="signoff-grid">
+              ${acc.waitingSignOff.map((w, idx) => `
+                <div class="mini-tile mini-tile-${w.tone}">
+                  <span class="mini-tile-num num">${w.count}</span>
+                  <span class="mini-tile-label"><span class="signoff-tile-dot" style="background:${signOffColors[idx % signOffColors.length]}"></span>${esc(w.label)}</span>
+                </div>
+              `).join('')}
+            </div>
           </div>
           <div class="card-foot">
             <span>Quality inspection has the most waiting</span>
@@ -338,19 +427,25 @@
             <span class="pill pill-red">1 over target</span>
           </div>
           <div class="handover-list" style="margin:auto 0">
-            ${acc.handovers.map((h) => `
-              <div class="handover-card">
-                <div>
-                  <div class="decision-title">${esc(h.name)}</div>
-                  <div class="decision-sub">${esc(h.sub)}</div>
+            ${acc.handovers.map((h) => {
+              const daysNum = parseInt(h.days, 10) || 0;
+              return `
+                <div class="handover-card handover-card-viz">
+                  <div class="handover-card-top">
+                    <div>
+                      <div class="decision-title">${esc(h.name)}</div>
+                      <div class="decision-sub">${esc(h.sub)}</div>
+                    </div>
+                    <span class="pill pill-${h.tone} num">${esc(h.days)}</span>
+                  </div>
+                  ${charts.renderSlaCompareBar(daysNum, 5, 10, h.tone)}
                 </div>
-                <span class="pill pill-${h.tone} num">${esc(h.days)}</span>
-              </div>
-            `).join('')}
+              `;
+            }).join('')}
           </div>
           <div class="card-foot">
             <span>Subcontractor hand-over is 4 days over target</span>
-            <strong style="color:var(--ink)">Target: under 5 days</strong>
+            <strong style="color:var(--ink)">Target: under 5 days (dashed line)</strong>
           </div>
         </article>
       </section>

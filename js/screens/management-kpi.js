@@ -30,7 +30,7 @@
         focusSub: 'Requires CEO sign-off (> ₹2.00 L)',
         callouts: {
           tl: { k: 'Value', v: '₹2.44 L' },
-          tr: { k: 'Vendor', v: 'Shakti Steel', title: 'Shakti Steel Traders' },
+          tr: { k: 'Vendor', v: 'Shakti Steel' },
           bl: { k: 'Open POs', v: `${pd.poOpen} · ${pd.poOverdue} late` },
           br: { k: 'Readiness', v: `${store.mrp.readyPct}% ready` }
         },
@@ -90,7 +90,7 @@
       <div class="medora-spatial-grid">
         <!-- ================= ZONE 2: CENTER WORKSPACE ================= -->
         <div class="medora-zone-center">
-          <!-- Row 1: Editorial Hero, KPI Census, Trajectory Ribbon & Top Actions -->
+          <!-- Row 1: Editorial Hero, Dot-Matrix Census, Trajectory Ribbon & Top Actions -->
           <section class="medora-hero-row" aria-label="Operations Command Center">
             <div class="medora-hero-top">
               <div class="medora-hero-identity">
@@ -102,24 +102,24 @@
 
             <div class="medora-hero-split">
               <div class="medora-hero-main">
-                <!-- KPI Census Strip -->
+                <!-- Dot-Matrix Plant Census Strip -->
                 <div class="medora-census-strip" aria-label="Key plant metrics">
-                  <a href="#/production" class="medora-census-item" title="Finished pumps: ${pd.pumps} (${pd.pumpsTrend})">
-                    ${charts.renderKpiNum(pd.pumps, { height: 26 })}
+                  <div class="medora-census-item" title="Finished pumps: ${pd.pumps} (${pd.pumpsTrend})">
+                    ${charts.renderDotNum(pd.pumps, { height: 32, dotSize: 4.5, gap: 1.5 })}
                     <span class="pill pill-lime">Pumps</span>
-                  </a>
-                  <a href="#/inventory" class="medora-census-item" title="Inventory value: ${formatCr(store.stock.totalCr)}">
-                    ${charts.renderKpiNum(store.stock.totalCr.toFixed(2), { height: 26 })}
+                  </div>
+                  <div class="medora-census-item" title="Inventory value: ${formatCr(store.stock.totalCr)}">
+                    ${charts.renderDotNum(store.stock.totalCr.toFixed(2), { height: 32, dotSize: 4.5, gap: 1.5 })}
                     <span class="pill pill-white">Cr Stock</span>
-                  </a>
-                  <a href="#/production" class="medora-census-item" title="Production orders on time: ${pd.ordersOnTimePct}%">
-                    ${charts.renderKpiNum(`${pd.ordersOnTimePct}%`, { height: 26 })}
+                  </div>
+                  <div class="medora-census-item" title="Production orders on time: ${pd.ordersOnTimePct}%">
+                    ${charts.renderDotNum(`${pd.ordersOnTimePct}%`, { height: 32, dotSize: 4.5, gap: 1.5 })}
                     <span class="pill pill-white">On-Time</span>
-                  </a>
-                  <a href="#/procurement" class="medora-census-item" title="Overdue purchase orders: ${pd.poOverdue}">
-                    ${charts.renderKpiNum(pd.poOverdue, { height: 26, color: '#D63649' })}
+                  </div>
+                  <div class="medora-census-item" title="Overdue purchase orders: ${pd.poOverdue}">
+                    ${charts.renderDotNum(pd.poOverdue, { height: 32, dotSize: 4.5, gap: 1.5, color: '#D63649' })}
                     <span class="pill pill-red">Late PO</span>
-                  </a>
+                  </div>
                 </div>
 
                 <!-- Shift / PPV Trajectory Ribbon -->
@@ -155,18 +155,18 @@
                   </div>
                   <div>
                     <div class="medora-action-title">Export Reports</div>
-                    <div class="medora-action-sub">CSV · ${esc(pd.label.replace(/^Showing\s+/i, ''))}</div>
+                    <div class="medora-action-sub">CSV · ${esc(pd.label)}</div>
                   </div>
                 </button>
 
                 <a href="#/alerts" class="medora-pulse-card" aria-label="Open live plant pulse alerts">
                   <div style="display:flex;align-items:center;justify-content:space-between">
                     <span class="medora-pulse-icon" aria-hidden="true">${icon('bell', 18)}</span>
-                    <span class="medora-aura-chip">${al.critical} crit</span>
+                    <span class="pill" style="background:rgba(255,255,255,0.24);color:#FFFFFF;font-size:11px">${al.critical} crit</span>
                   </div>
                   <div>
                     <div class="medora-action-title">Live Plant Pulse</div>
-                    <div class="medora-action-sub">${al.openTotal} open alerts</div>
+                    <div class="medora-action-sub">${al.openTotal} open alerts · act now</div>
                   </div>
                 </a>
               </div>
@@ -181,7 +181,7 @@
                 <span class="medora-aura-chip">MRP Live</span>
               </div>
               <div class="medora-aura-num-row">
-                ${charts.renderKpiNum(store.mrp.readyPct, { height: 40, color: '#FFFFFF' })}
+                ${charts.renderDotNum(store.mrp.readyPct, { height: 40, dotSize: 5, gap: 1.6, color: '#FFFFFF' })}
                 <span class="medora-aura-unit">% ready</span>
               </div>
               ${charts.renderDotHistogram([72, 78, 81, 79, 85, 83, 88, 86, 90, 89, 87, store.mrp.readyPct], `Plant readiness score ${store.mrp.readyPct}%`)}
@@ -197,7 +197,7 @@
                 <span class="medora-aura-chip">${esc(pd.ppvPct)}</span>
               </div>
               <div class="medora-aura-num-row">
-                ${charts.renderKpiNum(pd.ppvSpent.toFixed(2), { height: 40, color: '#FFFFFF' })}
+                ${charts.renderDotNum(pd.ppvSpent.toFixed(2), { height: 40, dotSize: 4.8, gap: 1.5, color: '#FFFFFF' })}
                 <span class="medora-aura-unit">₹L</span>
               </div>
               ${charts.renderSolarWaveform(pd.ppvSeries, `Live PPV spend ₹${pd.ppvSpent.toFixed(2)} L vs plan ₹${pd.ppvPlanTotal.toFixed(2)} L`)}
@@ -210,26 +210,26 @@
             <article class="medora-pending-card">
               <div class="medora-aura-head">
                 <span style="font-size:13.5px;font-weight:600;color:var(--ink)">CEO Approvals</span>
-                <span class="pill ${ac.pendingTotal > 0 ? 'pill-amber' : 'pill-green'}">${ac.pendingTotal} waiting</span>
+                <span class="pill ${ac.pendingTotal > 0 ? 'pill-lime' : 'pill-green'}">${ac.pendingTotal} waiting</span>
               </div>
               <div style="display:flex;flex-direction:column;gap:6px">
                 <div class="lime-progress-track" aria-hidden="true">
-                  <div class="lime-progress-fill ${ac.pendingTotal > 0 ? 'is-warning' : 'is-clear'}" style="width:${approvalProgressPct}%"></div>
+                  <div class="lime-progress-fill" style="width:${approvalProgressPct}%"></div>
                 </div>
-                <span style="font-size:11px;color:var(--mute)">${ac.pendingTotal > 0 ? `${ac.pendingTotal} of 12 SLA cap · action needed` : 'All approvals caught up'}</span>
+                <span style="font-size:11px;color:var(--mute)">Queue pressure · live now</span>
               </div>
               <div class="pending-quick-links">
                 <a href="#/approvals?tab=items" class="pending-link-row">
                   <span>Items (Engineering)</span>
-                  <span class="num" style="font-weight:600">${ac.pendingByTab.items}</span>
+                  <span class="mono" style="font-weight:600">${ac.pendingByTab.items}</span>
                 </a>
                 <a href="#/approvals?tab=boms" class="pending-link-row">
                   <span>BOM Assemblies</span>
-                  <span class="num" style="font-weight:600">${ac.pendingByTab.boms}</span>
+                  <span class="mono" style="font-weight:600">${ac.pendingByTab.boms}</span>
                 </a>
                 <a href="#/approvals?tab=pos" class="pending-link-row">
                   <span>PO Above Limit</span>
-                  <span class="num" style="font-weight:600">${ac.pendingByTab.pos}</span>
+                  <span class="mono" style="font-weight:600">${ac.pendingByTab.pos}</span>
                 </a>
               </div>
             </article>
@@ -273,7 +273,7 @@
                 ${charts.renderRadialDotDial(store.traceability.coveragePct, `Traceability coverage ${store.traceability.coveragePct}%`)}
                 <div>
                   <div class="vital-big num">${store.traceability.totalSerials.toLocaleString('en-IN')}</div>
-                  <div class="vital-sub">serials</div>
+                  <div class="vital-sub">pump serials</div>
                 </div>
               </div>
               <a href="#/traceability" class="arrow-link">Trace Serial →</a>
@@ -282,7 +282,7 @@
             <article class="medora-vital-card">
               <div class="vital-head">
                 <div>
-                  <div class="vital-title">Accuracy</div>
+                  <div class="vital-title">Inv. Accuracy</div>
                   <div class="vital-sub">Book vs count</div>
                 </div>
                 <span class="pill pill-white">Audited</span>
@@ -307,7 +307,7 @@
                 ${store.stock.lowStock.map((item) => `
                   <div class="medora-biomarker-item" title="${esc(item.name)} — ${item.stock} / min ${item.min}">
                     <span class="biomarker-label">${esc(item.code)}</span>
-                    <span class="num" style="font-weight:600;color:${item.tone === 'red' ? 'var(--red)' : 'var(--amber)'}">${item.stock}/${item.min}</span>
+                    <span class="mono" style="font-weight:600;color:${item.tone === 'red' ? 'var(--red)' : 'var(--amber)'}">${item.stock}/${item.min}</span>
                   </div>
                 `).join('')}
               </div>
@@ -326,8 +326,7 @@
             </div>
             <div class="medora-queue-grid">
               ${queueItems.map((q) => `
-                <article class="medora-queue-card ${q.id === activeFocus.id ? 'is-selected' : ''}">
-                  <button type="button" class="queue-card-select" data-focus-id="${esc(q.id)}" aria-pressed="${q.id === activeFocus.id}" aria-label="Inspect ${esc(q.id)} ${esc(q.title)} in Plant Telemetry"></button>
+                <article class="medora-queue-card ${q.id === activeFocus.id ? 'is-selected' : ''}" data-focus-id="${esc(q.id)}" tabindex="0" role="button" aria-pressed="${q.id === activeFocus.id}">
                   <div class="queue-card-top">
                     <span class="queue-aura-icon tone-${q.tone}" aria-hidden="true">${icon(q.ic, 19)}</span>
                     <span class="pill ${q.pillCls}">${esc(q.pill)}</span>
@@ -339,7 +338,7 @@
                   </div>
                   <div class="queue-card-foot">
                     <span class="showing-label">${q.id === activeFocus.id ? 'In spotlight' : 'Preview'}</span>
-                    <a href="${q.href}" class="queue-open-btn">Open ${icon('arrowUpRight', 13)}</a>
+                    <a href="${q.href}" class="queue-open-btn" data-stop-focus="true">Open ${icon('arrowUpRight', 13)}</a>
                   </div>
                 </article>
               `).join('')}
@@ -370,11 +369,11 @@
               ${charts.renderPumpFocusGraphic()}
               <div class="spatial-callout tl">
                 <span class="callout-k">${esc(activeFocus.callouts.tl.k)}</span>
-                <span class="callout-v num">${esc(activeFocus.callouts.tl.v)}</span>
+                <span class="callout-v mono">${esc(activeFocus.callouts.tl.v)}</span>
               </div>
               <div class="spatial-callout tr">
                 <span class="callout-k">${esc(activeFocus.callouts.tr.k)}</span>
-                <span class="callout-v" title="${esc(activeFocus.callouts.tr.title || activeFocus.callouts.tr.v)}">${esc(activeFocus.callouts.tr.v)}</span>
+                <span class="callout-v">${esc(activeFocus.callouts.tr.v)}</span>
               </div>
               <div class="spatial-callout bl">
                 <span class="callout-k">${esc(activeFocus.callouts.bl.k)}</span>
@@ -389,7 +388,7 @@
             <a href="#/traceability" class="medora-telemetry-bar" title="Open Pump Traceability">
               <div class="telemetry-bar-head">
                 <span>${esc(activeFocus.barLabel)}</span>
-                <span class="num" style="font-weight:600;color:var(--ink-strong)">${esc(activeFocus.barVal)}</span>
+                <span class="mono" style="font-weight:600;color:var(--ink-strong)">${esc(activeFocus.barVal)}</span>
               </div>
               <div class="telemetry-gradient-track">
                 <div class="telemetry-marker" style="left:${activeFocus.barPos}%"></div>
@@ -409,7 +408,7 @@
                   <div class="split-mini-row">
                     <div class="split-mini-row-head">
                       <span>${esc(c.label.split(' ')[0])}</span>
-                      <span class="num">${c.pct}%</span>
+                      <span class="mono">${c.pct}%</span>
                     </div>
                     <div class="split-mini-track">
                       <div class="split-mini-fill" style="width:${c.pct}%;background:${c.color === '#0B6B5A' ? '#124E54' : c.color === '#113DBB' ? '#1B405B' : c.color === '#F36F0B' ? '#E69A32' : '#8C939E'}"></div>
@@ -423,7 +422,7 @@
               <a href="#/production" class="zone3-mini-card">
                 <span class="zone3-mini-k">MRP Engine</span>
                 <span class="zone3-mini-v num">${store.mrp.proposals} proposals</span>
-                <span class="zone3-mini-sub">${store.mrp.shortItems} short · ${store.mrp.exceptions} msgs</span>
+                <span class="zone3-mini-sub">${store.mrp.exceptions} exc · ${store.mrp.shortItems} short</span>
               </a>
               <a href="#/job-work" class="zone3-mini-card">
                 <span class="zone3-mini-k">Subcontractors</span>
@@ -434,7 +433,7 @@
           </div>
 
           <a href="#/audit" class="btn btn-primary" style="width:100%;height:40px">
-            Open Audit &amp; Exceptions (${store.accountability.exceptionsTotal}) ${icon('arrowUpRight', 15)}
+            Open Exceptions (${store.mrp.exceptionsBtn}) ${icon('arrowUpRight', 15)}
           </a>
         </aside>
       </div>
@@ -460,12 +459,22 @@
     }
 
     // Bind Priority Queue spotlight switching
-    root.querySelectorAll('.queue-card-select').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const id = btn.getAttribute('data-focus-id');
+    root.querySelectorAll('[data-focus-id]').forEach((card) => {
+      const activate = () => {
+        const id = card.getAttribute('data-focus-id');
         if (id && id !== local.focusId) {
           local.focusId = id;
           window.SB.renderCurrentRoute();
+        }
+      };
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('[data-stop-focus]')) return;
+        activate();
+      });
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          activate();
         }
       });
     });

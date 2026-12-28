@@ -1,14 +1,14 @@
 /* ==========================================================================
-   SIEME BEE ERP — Medora OS SVG Charts & KPI Numerals
-   Includes solid Urbanist tabular KPI numerals, pill bar charts, solar
-   waveforms, trajectory ribbon spline, radial dot dial, thermal pill & pump schematic.
+   SIEME BEE ERP — Medora OS SVG Dot-Matrix Engine & Charts
+   Includes 5x7 dot-matrix glyphs, aura histograms, solar waveforms,
+   trajectory ribbon spline, radial dot dial, thermal pill & pump schematic.
    ========================================================================== */
 (function () {
   window.SB = window.SB || {};
   const { esc } = window.SB;
 
-  // 1. Solid Urbanist Tabular Numerals
-  function renderKpiNum(text, options = {}) {
+  // 1. Solid Urbanist Tabular Numerals (replaces 5x7 dot-matrix glyphs)
+  function renderDotNum(text, options = {}) {
     const str = String(text ?? '').trim();
     const color = options.color || '#1A1D21';
     const height = options.height || 34;
@@ -18,49 +18,39 @@
     return `<span class="${cls}" style="font-size:${fontSize}px;line-height:1;color:${color}">${esc(str)}</span>`;
   }
 
-  // 2. Green Aura Rounded Pill Bar Chart (Plant Readiness Card)
+  // 2. Green Aura Vertical Dot Histogram (Plant Readiness Card)
   function renderDotHistogram(values, ariaLabel) {
     const cols = values && values.length ? values : [76, 82, 79, 86, 84, 91, 88, 93, 88, 85, 90, 88];
     const W = 204, H = 56;
-    const padY = 4;
-    const chartH = H - padY * 2;
+    const rows = 6;
     const colGap = W / cols.length;
-    const barW = Math.min(10, colGap * 0.58);
-    const targetY = padY + chartH * (1 - 0.8);
+    const dots = [];
 
-    const bars = cols.map((rawV, c) => {
-      const v = Math.max(0, Math.min(100, Number(rawV) || 0));
-      const x = c * colGap + (colGap - barW) / 2;
-      const fillH = Math.max(4, (v / 100) * chartH);
-      const fillY = padY + chartH - fillH;
-      const fill = c === cols.length - 1 ? '#DCF72B' : 'rgba(255,255,255,0.92)';
-      return `
-        <g>
-          <title>Period ${c + 1}: ${v}% readiness</title>
-          <rect x="${x.toFixed(1)}" y="${padY}" width="${barW.toFixed(1)}" height="${chartH}" rx="4" fill="rgba(255,255,255,0.18)"/>
-          <rect x="${x.toFixed(1)}" y="${fillY.toFixed(1)}" width="${barW.toFixed(1)}" height="${fillH.toFixed(1)}" rx="4" fill="${fill}"/>
-        </g>
-      `;
-    }).join('');
+    cols.forEach((v, c) => {
+      const filled = Math.max(1, Math.round((v / 100) * rows));
+      for (let r = 0; r < rows; r += 1) {
+        const y = H - 6 - r * 8.5;
+        const x = c * colGap + colGap / 2;
+        const active = r < filled;
+        const fill = active
+          ? (c === cols.length - 1 ? '#DCF72B' : 'rgba(255,255,255,0.92)')
+          : 'rgba(255,255,255,0.22)';
+        dots.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${active ? 2.6 : 2.1}" fill="${fill}"/>`);
+      }
+    });
 
-    return `
-      <svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(ariaLabel || 'Plant readiness pill bar chart')}">
-        <line x1="0" y1="${targetY.toFixed(1)}" x2="${W}" y2="${targetY.toFixed(1)}" stroke="rgba(255,255,255,0.35)" stroke-width="1" stroke-dasharray="3 3"/>
-        ${bars}
-      </svg>
-    `;
+    return `<svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(ariaLabel || 'Plant readiness dot histogram')}">${dots.join('')}</svg>`;
   }
 
   // 3. Solar Aura Waveform (Live PPV Spend Card)
   function renderSolarWaveform(series, ariaLabel) {
     const vals = (series && series.length ? series.map((d) => d.val) : [2.6, 2.9, 3.0, 3.1, 3.2, 3.2, 3.56]);
     const W = 204, H = 56;
-    const padL = 4, padR = 8;
     const min = Math.min(...vals) * 0.85;
     const max = Math.max(...vals) * 1.08;
-    const step = (W - padL - padR) / (vals.length - 1);
+    const step = W / (vals.length - 1);
     const pts = vals.map((v, i) => ({
-      x: padL + i * step,
+      x: i * step,
       y: H - 10 - ((v - min) / (max - min || 1)) * (H - 20)
     }));
 
@@ -82,16 +72,12 @@
 
   // 4. Trajectory Ribbon Spline Plot (Zone 2 Hero Ribbon)
   function renderTrajectoryRibbonPlot(series, planVal) {
-    const W = 200, H = 44;
-    const padL = 6, padR = 10, padT = 13, padB = 6;
+    const W = 430, H = 56;
+    const padL = 8, padR = 14, padT = 12, padB = 14;
     const plotW = W - padL - padR;
     const plotH = H - padT - padB;
-    const allVals = [...series.map((d) => d.val), planVal];
-    const rawMin = Math.min(...allVals);
-    const rawMax = Math.max(...allVals);
-    const span = Math.max(0.4, rawMax - rawMin);
-    const min = rawMin - span * 0.22;
-    const max = rawMax + span * 0.28;
+    const min = Math.min(planVal - 1.1, ...series.map((d) => d.val)) * 0.96;
+    const max = Math.max(planVal + 0.3, ...series.map((d) => d.val)) * 1.04;
     const x = (i) => padL + (series.length > 1 ? (i / (series.length - 1)) * plotW : plotW / 2);
     const y = (v) => padT + plotH - ((v - min) / (max - min || 1)) * plotH;
     const planY = y(planVal);
@@ -110,8 +96,8 @@
       const cy = y(d.val);
       return `
         <g>
-          ${isLast ? `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="7" fill="rgba(220,247,43,0.55)"/>` : ''}
-          <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${isLast ? 3.8 : 2.3}" fill="${d.over ? '#F25E21' : '#1A1D21'}" stroke="#FFFFFF" stroke-width="1.2">
+          ${isLast ? `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="8" fill="rgba(220,247,43,0.55)"/>` : ''}
+          <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${isLast ? 4 : 2.6}" fill="${d.over ? '#F25E21' : '#1A1D21'}" stroke="#FFFFFF" stroke-width="1.2">
             <title>${esc(d.label)}: ₹${d.val.toFixed(2)} L/day</title>
           </circle>
         </g>
@@ -126,25 +112,24 @@
             <stop offset="100%" stop-color="#3AA832" stop-opacity="0"/>
           </linearGradient>
         </defs>
-        <line x1="${padL}" y1="${planY.toFixed(1)}" x2="${W - padR}" y2="${planY.toFixed(1)}" stroke="#8C939E" stroke-width="1" stroke-dasharray="3 4"/>
-        <text x="${padL}" y="${Math.max(9.5, planY - 3.5).toFixed(1)}" font-size="9.5" font-weight="600" fill="#5C636E">Plan ₹${planVal.toFixed(1)}L/d</text>
+        <line x1="${padL}" y1="${planY.toFixed(1)}" x2="${W - padR}" y2="${planY.toFixed(1)}" stroke="#A5ABB4" stroke-width="1" stroke-dasharray="3 4"/>
         <path d="${areaD}" fill="url(#medora-ribbon-area)"/>
-        <path d="${lineD}" fill="none" stroke="#1A1D21" stroke-width="1.9" stroke-linecap="round"/>
+        <path d="${lineD}" fill="none" stroke="#1A1D21" stroke-width="1.8" stroke-linecap="round"/>
         ${nodes}
       </svg>
     `;
   }
 
-  // 5. 28-Spoke Radial Dot Dial (Traceability Coverage Vital Card)
+  // 5. 32-Spoke Radial Dot Dial (Traceability Coverage Vital Card)
   function renderRadialDotDial(pct, ariaLabel) {
-    const size = 74, cx = 37, cy = 37, spokes = 28;
+    const size = 92, cx = 46, cy = 46, spokes = 28;
     const filledCount = Math.round((Math.max(0, Math.min(100, pct)) / 100) * spokes);
     const items = [];
 
     for (let i = 0; i < spokes; i += 1) {
       const angle = ((i / spokes) * 360 - 90) * (Math.PI / 180);
-      const rOuter = 32;
-      const rInner = 23;
+      const rOuter = 38;
+      const rInner = 28;
       const x1 = cx + Math.cos(angle) * rInner;
       const y1 = cy + Math.sin(angle) * rInner;
       const x2 = cx + Math.cos(angle) * rOuter;
@@ -153,14 +138,14 @@
       const stroke = active
         ? (i >= filledCount - 3 ? '#3AA832' : '#124E54')
         : '#DDE2E6';
-      items.push(`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${stroke}" stroke-width="2.6" stroke-linecap="round"/>`);
+      items.push(`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${stroke}" stroke-width="3" stroke-linecap="round"/>`);
     }
 
     return `
       <svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" role="img" aria-label="${esc(ariaLabel || `${pct}% coverage`)}" style="flex-shrink:0">
         ${items.join('')}
-        <circle cx="${cx}" cy="${cy}" r="16" fill="#FFFFFF"/>
-        <text x="${cx}" y="${cy + 3.5}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1A1D21">${pct}%</text>
+        <circle cx="${cx}" cy="${cy}" r="18" fill="#FFFFFF"/>
+        <text x="${cx}" y="${cy + 4}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1A1D21">${pct}%</text>
       </svg>
     `;
   }
@@ -528,9 +513,173 @@
     `;
   }
 
+  // 14. Horizontal Stacked Pill Bar with Optional Inline Legend
+  function renderStackedBar(segments, options = {}) {
+    const items = (segments || []).filter((s) => Number(s.value) > 0);
+    const total = items.reduce((acc, s) => acc + Number(s.value), 0) || 1;
+    const showLegend = options.showLegend !== false;
+    const ariaLabel = options.ariaLabel || 'Breakdown stacked bar';
+
+    const segsHtml = items.map((s) => {
+      const pct = Math.max(4, (Number(s.value) / total) * 100);
+      const disp = s.display !== undefined ? s.display : s.value;
+      return `<span class="viz-stacked-seg" style="flex:${Number(s.value)} 0 0;background:${s.color}" title="${esc(s.label)}: ${esc(disp)} (${Math.round((Number(s.value) / total) * 100)}%)"></span>`;
+    }).join('');
+
+    const legendHtml = showLegend ? `
+      <div class="viz-stacked-legend">
+        ${items.map((s) => {
+          const disp = s.display !== undefined ? s.display : s.value;
+          return `<span class="viz-legend-item"><span class="viz-legend-dot" style="background:${s.color}"></span>${esc(s.label)} <strong class="num">${esc(disp)}</strong></span>`;
+        }).join('')}
+      </div>
+    ` : '';
+
+    return `
+      <div class="viz-stacked" role="img" aria-label="${esc(ariaLabel)}">
+        <div class="viz-stacked-track">${segsHtml}</div>
+        ${legendHtml}
+      </div>
+    `;
+  }
+
+  // 15. Compact Mini Spark Area Chart (for KPI stat cards)
+  function renderMiniSparkArea(values, options = {}) {
+    const raw = (values && values.length ? values : [2, 3, 3, 4, 4, 5]);
+    const data = raw.map((d, i) => (typeof d === 'number'
+      ? { label: `P${i + 1}`, val: d }
+      : { label: d.label || `P${i + 1}`, val: Number(d.val) || 0 }));
+    const W = 180, H = 44;
+    const padL = 6, padR = 8, padT = 8, padB = 8;
+    const nums = data.map((d) => d.val);
+    const minV = Math.min(...nums);
+    const maxV = Math.max(...nums);
+    const span = Math.max(1, maxV - minV);
+    const lo = minV - span * 0.2;
+    const hi = maxV + span * 0.2;
+    const x = (i) => padL + (data.length > 1 ? (i / (data.length - 1)) * (W - padL - padR) : (W - padL - padR) / 2);
+    const y = (v) => padT + (H - padT - padB) - ((v - lo) / (hi - lo || 1)) * (H - padT - padB);
+    const color = options.color || '#3AA832';
+    const gradId = options.gradId || 'sb-mini-spark-grad';
+    const suffix = options.suffix || '';
+
+    let lineD = `M ${x(0).toFixed(1)},${y(data[0].val).toFixed(1)}`;
+    for (let i = 1; i < data.length; i += 1) {
+      const mx = (x(i - 1) + x(i)) / 2;
+      lineD += ` C ${mx.toFixed(1)},${y(data[i - 1].val).toFixed(1)} ${mx.toFixed(1)},${y(data[i].val).toFixed(1)} ${x(i).toFixed(1)},${y(data[i].val).toFixed(1)}`;
+    }
+    const lastIdx = data.length - 1;
+    const areaD = `${lineD} L ${x(lastIdx).toFixed(1)},${(H - padB + 4).toFixed(1)} L ${x(0).toFixed(1)},${(H - padB + 4).toFixed(1)} Z`;
+
+    const dots = data.map((d, i) => {
+      const cx = x(i), cy = y(d.val);
+      const isLast = i === lastIdx;
+      return isLast
+        ? `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="6.5" fill="rgba(220,247,43,0.55)"/><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="3.6" fill="#DCF72B" stroke="#16181C" stroke-width="1.4"><title>${esc(d.label)}: ${d.val}${esc(suffix)}</title></circle>`
+        : `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="2.2" fill="#FFFFFF" stroke="${color}" stroke-width="1.3"><title>${esc(d.label)}: ${d.val}${esc(suffix)}</title></circle>`;
+    }).join('');
+
+    const labels = data.length >= 2
+      ? `<text x="${padL}" y="${H - 1}" font-size="8.5" fill="#7B828D">${esc(data[0].label)}</text><text x="${W - padR}" y="${H - 1}" text-anchor="end" font-size="8.5" font-weight="600" fill="#1A1D21">${esc(data[lastIdx].label)}</text>`
+      : '';
+
+    return `
+      <svg class="viz-mini-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(options.ariaLabel || 'Trend sparkline')}">
+        <defs>
+          <linearGradient id="${esc(gradId)}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${color}" stop-opacity="0.26"/>
+            <stop offset="100%" stop-color="${color}" stop-opacity="0.02"/>
+          </linearGradient>
+        </defs>
+        <path d="${areaD}" fill="url(#${esc(gradId)})"/>
+        <path d="${lineD}" fill="none" stroke="${color}" stroke-width="2.1" stroke-linecap="round"/>
+        ${dots}
+        ${labels}
+      </svg>
+    `;
+  }
+
+  // 16. Compact Vertical Pill Bars with Background Tracks (for KPI stat cards)
+  function renderMiniPillBars(items, options = {}) {
+    const list = items && items.length ? items : [];
+    const W = 180, H = 44;
+    const padT = 3, padB = 12, padX = 4;
+    const chartH = H - padT - padB;
+    const maxV = options.max || Math.max(1, ...list.map((d) => Number(d.val) || 0)) * 1.15;
+    const slotW = (W - padX * 2) / (list.length || 1);
+    const barW = Math.min(18, Math.max(8, slotW * 0.56));
+    const unit = options.unit || '';
+    const baseColor = options.color || '#124E54';
+    const hiColor = options.highlightColor || '#DCF72B';
+
+    const bars = list.map((d, i) => {
+      const val = Math.max(0, Number(d.val) || 0);
+      const x = padX + i * slotW + (slotW - barW) / 2;
+      const cx = x + barW / 2;
+      const fh = Math.max(4, (val / maxV) * chartH);
+      const fy = padT + chartH - fh;
+      const fill = d.color || (d.highlight ? hiColor : baseColor);
+      return `
+        <g>
+          <title>${esc(d.label)}: ${val}${esc(unit)}</title>
+          <rect x="${x.toFixed(1)}" y="${padT}" width="${barW.toFixed(1)}" height="${chartH}" rx="4" fill="#ECEEF0"/>
+          <rect x="${x.toFixed(1)}" y="${fy.toFixed(1)}" width="${barW.toFixed(1)}" height="${fh.toFixed(1)}" rx="4" fill="${fill}"/>
+          <text x="${cx.toFixed(1)}" y="${H - 1}" text-anchor="middle" font-size="8.2" font-weight="${d.highlight ? 700 : 400}" fill="${d.highlight ? '#1A1D21' : '#7B828D'}">${esc(d.label)}</text>
+        </g>
+      `;
+    }).join('');
+
+    return `
+      <svg class="viz-mini-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(options.ariaLabel || 'Bar chart')}">
+        ${bars}
+      </svg>
+    `;
+  }
+
+  // 17. Threshold Gauge Bar (e.g. PO Value vs CEO Approval Limit)
+  function renderThresholdBar(current, limit, options = {}) {
+    const W = 180, H = 36;
+    const padX = 2;
+    const trackW = W - padX * 2;
+    const maxV = options.max || Math.max(limit * 1.4, current * 1.15, 1);
+    const curVal = Math.max(0, Number(current) || 0);
+    const limVal = Math.max(0.1, Number(limit) || 1);
+    const unit = options.unit || '';
+    const prefix = options.prefix || '';
+    const limX = padX + Math.min(1, limVal / maxV) * trackW;
+    const curW = Math.min(trackW, (curVal / maxV) * trackW);
+    const over = curVal > limVal;
+    const baseW = over ? Math.min(curW, limX - padX) : curW;
+    const overW = over ? Math.max(0, curW - (limX - padX)) : 0;
+
+    return `
+      <svg class="viz-mini-svg" style="height:36px" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(options.ariaLabel || `${prefix}${curVal}${unit} vs limit ${prefix}${limVal}${unit}`)}">
+        <rect x="${padX}" y="9" width="${trackW}" height="10" rx="5" fill="#ECEEF0"/>
+        ${baseW > 0 ? `<rect x="${padX}" y="9" width="${baseW.toFixed(1)}" height="10" rx="5" fill="${over ? '#124E54' : '#3AA832'}"/>` : ''}
+        ${overW > 0 ? `<rect x="${limX.toFixed(1)}" y="9" width="${overW.toFixed(1)}" height="10" rx="4" fill="#E69A32"/>` : ''}
+        <line x1="${limX.toFixed(1)}" y1="4" x2="${limX.toFixed(1)}" y2="23" stroke="#1A1D21" stroke-width="1.6" stroke-dasharray="2.5 2"/>
+        <text x="${padX}" y="33" font-size="9" font-weight="600" fill="${over ? '#9C5A08' : '#1E6D23'}">${esc(prefix)}${curVal.toFixed(2)} ${esc(unit)}</text>
+        <text x="${limX.toFixed(1)}" y="33" text-anchor="middle" font-size="8.5" fill="#7B828D">Cap ${esc(prefix)}${limVal.toFixed(1)}${esc(unit)}</text>
+      </svg>
+    `;
+  }
+
+  // 18. SLA Hand-Over Comparison Bar (target dashed marker)
+  function renderSlaCompareBar(days, targetDays = 5, maxDays = 10, tone = 'green') {
+    const val = Math.max(0, Number(days) || 0);
+    const pct = Math.min(100, Math.round((val / maxDays) * 100));
+    const targetPct = Math.min(96, Math.round((targetDays / maxDays) * 100));
+    const fillCls = tone === 'red' ? 'fill-red' : tone === 'amber' ? 'fill-amber' : 'fill-green';
+    return `
+      <div class="sla-bar-wrap" role="img" aria-label="${val} days compared to ${targetDays}-day target">
+        <div class="sla-bar-fill ${fillCls}" style="width:${pct}%"></div>
+        <span class="sla-bar-target" style="left:${targetPct}%" title="Target: ${targetDays} days"></span>
+      </div>
+    `;
+  }
+
   window.SB.charts = {
-    renderKpiNum,
-    renderDotNum: renderKpiNum,
+    renderDotNum,
     renderDotHistogram,
     renderSolarWaveform,
     renderTrajectoryRibbonPlot,
@@ -542,6 +691,11 @@
     renderDonut,
     renderRing,
     renderAreaChart,
-    renderSimpleBarChart
+    renderSimpleBarChart,
+    renderStackedBar,
+    renderMiniSparkArea,
+    renderMiniPillBars,
+    renderThresholdBar,
+    renderSlaCompareBar
   };
 })();

@@ -34,6 +34,13 @@
             <span class="stat-label">Production orders</span>
             <div style="margin:2px 0">${charts.renderDotNum(pr.total, { height: 30, dotSize: 4.2, gap: 1.4 })}</div>
             <p class="stat-sub">${pr.completed} done · ${pr.running} running · ${pr.planned} planned</p>
+            <div class="stat-viz">
+              ${charts.renderStackedBar([
+                { label: 'Done', value: pr.completed, color: '#3AA832' },
+                { label: 'Run', value: pr.running, color: '#124E54' },
+                { label: 'Plan', value: pr.planned, color: '#E69A32' }
+              ], { ariaLabel: `${pr.completed} completed, ${pr.running} running, ${pr.planned} planned production orders` })}
+            </div>
           </div>
           <div class="stat-badge-row"><span class="pill pill-white num">${pr.totalUnits} units in total</span></div>
         </article>
@@ -42,6 +49,16 @@
             <span class="stat-label">Completed</span>
             <div style="margin:2px 0">${charts.renderDotNum(pr.completed, { height: 30, dotSize: 4.2, gap: 1.4, color: '#1E6D23' })}</div>
             <p class="stat-sub">${pr.completedUnits} units built and stamped</p>
+            <div class="stat-viz">
+              ${charts.renderMiniSparkArea([
+                { label: 'Jun', val: 2 },
+                { label: 'Jul', val: 2 },
+                { label: 'Aug', val: 3 },
+                { label: 'Sep', val: 3 },
+                { label: 'Oct', val: 4 },
+                { label: 'Nov', val: pr.completed }
+              ], { color: '#3AA832', gradId: 'prod-comp-spark', ariaLabel: 'Completed production orders rising to 4 in Nov' })}
+            </div>
           </div>
           <div class="stat-badge-row"><span class="pill pill-green num">40% of orders</span></div>
         </article>
@@ -50,6 +67,16 @@
             <span class="stat-label">Running</span>
             <div style="margin:2px 0">${charts.renderDotNum(pr.running, { height: 30, dotSize: 4.2, gap: 1.4, color: '#124E54' })}</div>
             <p class="stat-sub">${pr.runningUnits} units in final assembly</p>
+            <div class="stat-viz">
+              ${charts.renderMiniPillBars([
+                { label: 'W1', val: 2 },
+                { label: 'W2', val: 3 },
+                { label: 'W3', val: 2 },
+                { label: 'W4', val: 4 },
+                { label: 'W5', val: 3 },
+                { label: 'Now', val: pr.running, highlight: true }
+              ], { max: 5, color: '#124E54', highlightColor: '#124E54', unit: ' orders', ariaLabel: 'Running production orders weekly trend' })}
+            </div>
           </div>
           <div class="stat-badge-row"><span class="pill pill-info num">30% of orders</span></div>
         </article>
@@ -58,6 +85,13 @@
             <span class="stat-label">Planned</span>
             <div style="margin:2px 0">${charts.renderDotNum(pr.planned, { height: 30, dotSize: 4.2, gap: 1.4, color: '#9C5A08' })}</div>
             <p class="stat-sub">${pr.plannedUnits} units waiting to start</p>
+            <div class="stat-viz">
+              ${charts.renderMiniPillBars([
+                { label: 'PO-448', val: 22 },
+                { label: 'PO-451', val: 24, highlight: true },
+                { label: 'PO-454', val: 16 }
+              ], { max: 30, color: '#E69A32', highlightColor: '#D97706', unit: ' units', ariaLabel: '62 planned pump units queued across 3 orders' })}
+            </div>
           </div>
           <div class="stat-badge-row"><span class="pill pill-amber num">30% of orders</span></div>
         </article>
@@ -192,6 +226,12 @@
             <span class="stat-label">Job work orders</span>
             <div style="margin:2px 0">${charts.renderDotNum(jw.totalOrders, { height: 30, dotSize: 4.2, gap: 1.4 })}</div>
             <p class="stat-sub">${jw.openOrders} open · ${jw.closedOrders} closed</p>
+            <div class="stat-viz">
+              ${charts.renderStackedBar([
+                { label: 'Open', value: jw.openOrders, color: '#124E54' },
+                { label: 'Closed', value: jw.closedOrders, color: '#3AA832' }
+              ], { ariaLabel: `${jw.openOrders} open and ${jw.closedOrders} closed job work orders` })}
+            </div>
           </div>
           <div class="stat-badge-row"><span class="pill pill-green">All tracked</span></div>
         </article>
@@ -200,6 +240,16 @@
             <span class="stat-label">Units sent out</span>
             <div style="margin:2px 0">${charts.renderDotNum(jw.unitsSent, { height: 30, dotSize: 4.2, gap: 1.4, color: '#124E54' })}</div>
             <p class="stat-sub">Material sent to vendors</p>
+            <div class="stat-viz">
+              ${charts.renderMiniPillBars([
+                { label: 'Jun', val: 108 },
+                { label: 'Jul', val: 124 },
+                { label: 'Aug', val: 132 },
+                { label: 'Sep', val: 146 },
+                { label: 'Oct', val: 138 },
+                { label: 'Nov', val: 163, highlight: true }
+              ], { max: 180, color: '#124E54', highlightColor: '#3AA832', unit: ' units', ariaLabel: 'Monthly units dispatched to subcontractors' })}
+            </div>
           </div>
           <div class="stat-badge-row"><span class="pill pill-info num">${jw.openOrders} open challans</span></div>
         </article>
@@ -208,6 +258,16 @@
             <span class="stat-label">Units returned and accepted</span>
             <div style="margin:2px 0">${charts.renderDotNum(jw.unitsReturned, { height: 30, dotSize: 4.2, gap: 1.4, color: '#1E6D23' })}</div>
             <p class="stat-sub num">${jw.returnPct}% of units sent</p>
+            <div class="stat-viz">
+              ${charts.renderMiniSparkArea([
+                { label: 'Jun', val: 74 },
+                { label: 'Jul', val: 78 },
+                { label: 'Aug', val: 80 },
+                { label: 'Sep', val: 82 },
+                { label: 'Oct', val: 83.5 },
+                { label: 'Nov', val: jw.returnPct }
+              ], { color: '#3AA832', gradId: 'jw-return-spark', suffix: '%', ariaLabel: `Return and acceptance rate climbing to ${jw.returnPct}%` })}
+            </div>
           </div>
           <div class="stat-badge-row"><span class="pill pill-green">On track</span></div>
         </article>
@@ -216,6 +276,16 @@
             <span class="stat-label">Units at vendors now</span>
             <div style="margin:2px 0">${charts.renderDotNum(jw.unitsOut, { height: 30, dotSize: 4.2, gap: 1.4, color: '#D63649' })}</div>
             <p class="stat-sub">With 3 vendors</p>
+            <div class="stat-viz">
+              ${charts.renderStackedBar(
+                jw.vendors.map((v, idx) => ({
+                  label: v.short === 'Sri Venkateswara' ? 'SVF' : v.short.split(' ')[0],
+                  value: v.units,
+                  color: idx === 0 ? '#D63649' : idx === 1 ? '#E69A32' : '#124E54'
+                })),
+                { ariaLabel: '125 units at 3 vendors: Lakshmi 48, Sri Venkateswara 42, Anand 35' }
+              )}
+            </div>
           </div>
           <div class="stat-badge-row"><span class="pill pill-red">1 challan 14 days late</span></div>
         </article>
