@@ -13,57 +13,57 @@
   --surface-muted: #ECEEF0;
   --focus-canvas: #F4F5F6;
 
-  /* Inks */
-  --ink: #1A1D21;
-  --ink-strong: #16181C;
-  --ink-2: #4B525C;
-  --mute: #7B828D;
-  --mute-soft: #8C939E;
-  --ink-inactive: #A5ABB4;
+  /* Inks — Hardened for WCAG AA (>= 4.5:1) on #FFFFFF, #F7F8F9 & #ECEEF0 */
+  --ink: #16181C;
+  --ink-strong: #111317;
+  --ink-2: #374151;
+  --mute: #4B5563;
+  --mute-soft: #525B67;
+  --ink-inactive: #59616C;
 
   /* Borders */
-  --line: #E3E7EC;
-  --line-soft: #E6EAEF;
-  --line-strong: #D3D9E0;
+  --line: #DFE4EA;
+  --line-soft: #E5E9EF;
+  --line-strong: #CBD3DC;
 
-  /* Medora OS Electric Accents */
+  /* Medora OS Electric Lime — strictly for selected & interactive states */
   --lime: #DCF72B;
   --lime-hover: #CEE922;
-  --lime-ink: #1A1D21;
+  --lime-ink: #16181C;
 
   --obsidian: #16181C;
   --obsidian-hover: #262A30;
 
-  /* Semantic Palette */
-  --teal: #124E54;
-  --green: #3AA832;
-  --green-dark: #124E54;
-  --green-mid: #30A63B;
-  --green-tint: #E6F5E4;
+  /* Semantic Palette — Red & Amber strictly for problems (WCAG AA >= 4.5:1) */
+  --teal: #0F4C52;
+  --green: #166534;
+  --green-dark: #0F4C52;
+  --green-mid: #166534;
+  --green-tint: #E6F4EA;
   --teal-tint: #E4F0F1;
-  --green-ink: #1E6D23;
+  --green-ink: #14532D;
   --green-line: transparent;
 
-  --amber: #9C5A08;
-  --amber-accent: #E69A32;
-  --amber-tint: #FDF1DC;
+  --amber: #854D0E;
+  --amber-accent: #B45309;
+  --amber-tint: #FEF3C7;
   --amber-line: transparent;
 
-  --red: #D63649;
-  --red-accent: #D63649;
-  --red-tint: #FCE6E9;
+  --red: #B42334;
+  --red-accent: #B42334;
+  --red-tint: #FCE8EB;
   --red-badge-active: #F5C3CA;
   --red-line: transparent;
 
-  --rose: #E55A73;
-  --rose-deep: #EB3878;
+  --rose: #B42334;
+  --rose-deep: #9F1239;
 
-  --info: #1B405B;
-  --info-accent: #1B405B;
-  --info-tint: #E3ECF3;
+  --info: #1E3A5F;
+  --info-accent: #1E3A5F;
+  --info-tint: #E6EEF6;
   --info-line: transparent;
 
-  --neutral-ink: #5C636E;
+  --neutral-ink: #374151;
   --neutral-tint: #ECEEF0;
   --neutral-line: transparent;
 
@@ -98,14 +98,14 @@
   --font-inter: "Urbanist", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  --text-xs: 0.75rem;       /* 12px */
-  --text-sm: 0.8125rem;     /* 13px */
+  --text-xs: 0.75rem;       /* 12px minimum */
+  --text-sm: 0.875rem;      /* 14px body / row text */
   --text-base: 0.875rem;    /* 14px */
   --text-md: 1rem;          /* 16px */
   --text-lg: 1.125rem;      /* 18px */
   --text-title: 1.75rem;    /* 28px */
-  --text-hero: clamp(1.9rem, 2.8vw, 2.5rem); /* 40px editorial Urbanist hero */
-  --text-stat: 1.75rem;     /* 28px */
+  --text-hero: clamp(1.75rem, 2.5vw, 2.25rem); /* crisp editorial Urbanist hero */
+  --text-stat: 2rem;        /* 32px solid tabular KPI figure */
 
   /* Radii */
   --radius-panel: 32px;

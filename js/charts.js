@@ -312,70 +312,56 @@
     return `M ${x.toFixed(1)},${(y + h).toFixed(1)} L ${x.toFixed(1)},${(y + rad).toFixed(1)} Q ${x.toFixed(1)},${y.toFixed(1)} ${(x + rad).toFixed(1)},${y.toFixed(1)} L ${(x + w - rad).toFixed(1)},${y.toFixed(1)} Q ${(x + w).toFixed(1)},${y.toFixed(1)} ${(x + w).toFixed(1)},${(y + rad).toFixed(1)} L ${(x + w).toFixed(1)},${(y + h).toFixed(1)} Z`;
   }
 
-  // 9. PPV Bar Chart (Medora Palette)
-  function renderPPVBarChart(series, planVal) {
-    const W = 612, H = 204;
-    const padL = 36, padR = 24, padT = 30, padB = 30;
+  // 9. Purchase Spend Bar Chart (Disciplined semantic colors, >=12px labelled axes)
+  function renderPPVBarChart(series, planVal, xAxisLabel) {
+    const W = 720, H = 228;
+    const padL = 48, padR = 24, padT = 30, padB = 46;
     const plotW = W - padL - padR;
     const plotH = H - padT - padB;
     const maxV = Math.max(4.0, planVal + 0.5, ...series.map((d) => d.val + 0.4));
     const y = (v) => padT + plotH - (v / maxV) * plotH;
     const planY = y(planVal);
     const slotW = plotW / series.length;
-    const barW = Math.min(43, slotW * 0.58);
+    const barW = Math.min(54, slotW * 0.54);
     const baseY = padT + plotH;
 
     const gridLines = [0, 1, 2, 3, 4].filter((v) => v <= maxV).map((v) => `
-      <line x1="${padL}" y1="${y(v).toFixed(1)}" x2="${W - padR}" y2="${y(v).toFixed(1)}" stroke="${v === 0 ? '#A5ABB4' : '#E3E7EC'}" stroke-width="1"/>
-      <text x="${padL - 10}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="#7B828D" font-weight="400">${v}</text>
+      <line x1="${padL}" y1="${y(v).toFixed(1)}" x2="${W - padR}" y2="${y(v).toFixed(1)}" stroke="${v === 0 ? '#525B67' : '#DFE4EA'}" stroke-width="1"/>
+      <text x="${padL - 10}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end" font-size="12" fill="#4B5563" font-weight="500">${v}</text>
     `).join('');
-
-    const overIdx = series.findIndex((d) => d.over);
-    const dashEndX = overIdx >= 0
-      ? padL + overIdx * slotW + (slotW - barW) / 2 - 4
-      : W - padR;
 
     const bars = series.map((d, idx) => {
       const bx = padL + idx * slotW + (slotW - barW) / 2;
       const cx = bx + barW / 2;
       const by = y(d.val);
-      const bh = Math.max(18, baseY - by);
-      const fill = d.over ? 'url(#sb-ppv-orange)' : 'url(#sb-ppv-teal)';
+      const bh = Math.max(24, baseY - by);
+      const fill = d.over ? '#B42334' : '#1F4E54';
       const labelTxt = d.over ? d.val.toFixed(2) : d.val.toFixed(1);
 
       return `
         <g class="chart-bar-g">
-          <path d="${topRoundedBarPath(bx, by, barW, bh, 12)}" fill="${fill}">
-            <title>${esc(d.label)}: ₹${d.val.toFixed(2)} L ${d.over ? '(above plan)' : '(below plan)'}</title>
+          <path d="${topRoundedBarPath(bx, by, barW, bh, 10)}" fill="${fill}">
+            <title>${esc(d.label)}: ₹${d.val.toFixed(2)} L per day ${d.over ? '(above plan)' : '(at or below plan)'}</title>
           </path>
-          <text x="${cx.toFixed(1)}" y="${(by + (d.over ? 20 : 18)).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="600" fill="#FFFFFF">${esc(labelTxt)}</text>
-          <text x="${cx.toFixed(1)}" y="${H - 10}" text-anchor="middle" font-size="11" font-weight="400" fill="#7B828D">${esc(d.label)}</text>
+          <text x="${cx.toFixed(1)}" y="${(by + 19).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="600" fill="#FFFFFF">${esc(labelTxt)}</text>
+          <text x="${cx.toFixed(1)}" y="${(baseY + 18).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="500" fill="#374151">${esc(d.label)}</text>
         </g>
       `;
     }).join('');
 
-    const summary = `Purchase spend bar chart comparing ${series.length} periods against the ₹${planVal.toFixed(1)} L per day plan line.`;
+    const xCaption = xAxisLabel || 'Period';
+    const summary = `Purchase spend per day bar chart comparing ${series.length} periods against the ₹${planVal.toFixed(1)} L per day plan line.`;
 
     return `
       <div class="chart-wrap">
         <svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(summary)}">
           <title>Purchase spend per day vs plan</title>
           <desc>${esc(summary)}</desc>
-          <defs>
-            <linearGradient id="sb-ppv-teal" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#3AA832"/>
-              <stop offset="100%" stop-color="#124E54"/>
-            </linearGradient>
-            <linearGradient id="sb-ppv-orange" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#F25E21"/>
-              <stop offset="100%" stop-color="#E55A73"/>
-            </linearGradient>
-          </defs>
-          <text x="${padL}" y="14" font-size="11" fill="#7B828D" font-weight="400">₹ lakh per day</text>
+          <text x="${padL}" y="16" font-size="12" fill="#374151" font-weight="600">₹ lakh / day</text>
           ${gridLines}
           ${bars}
-          <line x1="${padL}" y1="${planY.toFixed(1)}" x2="${dashEndX.toFixed(1)}" y2="${planY.toFixed(1)}" stroke="#1A1D21" stroke-width="1.2" stroke-dasharray="4 4"/>
-          <circle cx="${dashEndX.toFixed(1)}" cy="${planY.toFixed(1)}" r="2.5" fill="#1A1D21"/>
+          <line x1="${padL}" y1="${planY.toFixed(1)}" x2="${W - padR}" y2="${planY.toFixed(1)}" stroke="#16181C" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <text x="${((padL + W - padR) / 2).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="12" fill="#4B5563" font-weight="500">${esc(xCaption)}</text>
         </svg>
       </div>
     `;
