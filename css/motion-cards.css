@@ -1779,3 +1779,287 @@ dialog[open] {
     font-size: 32px;
   }
 }
+
+
+/* ==========================================================================
+   MOTION-ANIMATION SKILL SYSTEM (medora-v15)
+   Synthesized from HorizonX, OrbUI, beUI, affectUI, and OriginKit
+   GPU-only (transform + opacity) · Doherty Threshold (<= 400ms)
+   Teal primary + semantic status accents · Full prefers-reduced-motion support
+   ========================================================================== */
+
+/* 1. HorizonX Shared Motion Tokens */
+:root {
+  --motion-press: 140ms;
+  --motion-exit: 150ms;
+  --motion-hover: 180ms;
+  --motion-enter: 240ms;
+  --motion-card: 300ms;
+  --motion-chart: 360ms;
+
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-quick: cubic-bezier(0.4, 0, 1, 1);
+  --ease-spring-soft: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* HorizonX: Toast slide-up entrance & modal backdrop fade */
+.toast {
+  animation: pgToastIn var(--motion-enter) var(--ease-out-expo) both;
+}
+
+dialog[open]::backdrop {
+  animation: pgBackdropIn var(--motion-hover) var(--ease-out-expo) both;
+}
+
+/* HorizonX: Sliding active pill indicator for .period-group */
+.period-group.has-slider {
+  position: relative;
+  isolation: isolate;
+}
+
+.period-group.has-slider .period-btn {
+  position: relative;
+  z-index: 1;
+  transition: color var(--motion-hover) var(--ease-spring-soft);
+}
+
+.period-group.has-slider .period-btn:hover {
+  background: rgba(13, 122, 95, 0.08);
+}
+
+.period-group.has-slider .period-btn[aria-pressed="true"],
+.period-group.has-slider .period-btn[aria-selected="true"] {
+  background: transparent;
+  color: #FFFFFF;
+}
+
+.period-group.has-slider .period-btn[aria-pressed="true"]:hover,
+.period-group.has-slider .period-btn[aria-selected="true"]:hover {
+  background: transparent;
+  color: #FFFFFF;
+}
+
+.pg-tab-slider {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 0;
+  border-radius: 999px;
+  background: var(--obsidian);
+  z-index: 0;
+  pointer-events: none;
+  will-change: transform, width;
+  transform: translateX(0);
+  transition:
+    transform 220ms var(--ease-spring-soft),
+    width 220ms var(--ease-spring-soft);
+}
+
+/* 2. OrbUI: Calm live status pulse & notification sonar ring */
+.live-dot-dark {
+  animation: motionOrbBreath 3.8s ease-in-out infinite alternate;
+}
+
+.notif-dot::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(220, 38, 38, 0.55);
+  pointer-events: none;
+  animation: motionNotifSonar 2.6s var(--ease-out-expo) infinite;
+}
+
+/* 3. beUI: Vertical bar grow, waffle/heatmap cell pop, spring hover/press */
+.pg-bar-y {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: pgBarY 340ms var(--ease-out-expo) both;
+  animation-delay: var(--pg-delay, 60ms);
+}
+
+.pg-cell-pop {
+  transform-origin: center;
+  animation: pgCellPop var(--motion-enter) var(--ease-spring-soft) both;
+  animation-delay: var(--pg-delay, 0ms);
+}
+
+.stat-card,
+.handover-card,
+.mini-tile,
+.trace-chain-card,
+.medora-kpi-card,
+.approval-row,
+.decision-row,
+.step-btn,
+.filter-pill,
+.btn,
+.btn-pill-table {
+  transition-timing-function: var(--ease-spring-soft);
+}
+
+.btn:active,
+.btn-pill-table:active,
+.filter-pill:active,
+.period-btn:active {
+  transition-duration: var(--motion-press);
+}
+
+/* 4. affectUI: Workflow panel swap & active Teal ring glow */
+.pg-panel-swap {
+  animation: pgPanelSwap 220ms var(--ease-out-expo) both;
+}
+
+.approval-row.is-selected,
+.step-btn.active {
+  border-color: rgba(13, 122, 95, 0.42);
+  box-shadow: 0 0 0 3px rgba(13, 122, 95, 0.14), 0 8px 20px rgba(8, 84, 70, 0.08);
+}
+
+/* 5. OriginKit: Restrained pointer-follow specular sheen (focal cards only) */
+.medora-kpi-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.medora-kpi-card::before,
+.mc-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--motion-hover) var(--ease-out-expo);
+}
+
+.medora-kpi-card::before {
+  z-index: 2;
+  background: radial-gradient(
+    220px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(13, 122, 95, 0.11) 0%,
+    rgba(20, 184, 166, 0.04) 42%,
+    transparent 72%
+  );
+}
+
+.mc-card::before {
+  z-index: 3;
+  background: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(153, 246, 228, 0.14) 0%,
+    rgba(45, 212, 191, 0.05) 42%,
+    transparent 72%
+  );
+}
+
+.medora-kpi-card:hover::before,
+.mc-card:hover::before {
+  opacity: 1;
+}
+
+/* Keyframes (GPU-only: transform & opacity) */
+@keyframes pgToastIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pgBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes motionOrbBreath {
+  from {
+    opacity: 0.72;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes motionNotifSonar {
+  0% {
+    opacity: 0.65;
+    transform: scale(0.85);
+  }
+  70% {
+    opacity: 0;
+    transform: scale(1.95);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.95);
+  }
+}
+
+@keyframes pgBarY {
+  from {
+    opacity: 0.45;
+    transform: scaleY(0.12);
+  }
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+@keyframes pgCellPop {
+  from {
+    opacity: 0.5;
+    transform: scale(0.86);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pgPanelSwap {
+  from {
+    opacity: 0.35;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Accessibility: Disable all medora-v15 motion cleanly */
+@media (prefers-reduced-motion: reduce) {
+  .toast,
+  dialog[open]::backdrop,
+  .live-dot-dark,
+  .notif-dot::after,
+  .pg-bar-y,
+  .pg-cell-pop,
+  .pg-panel-swap {
+    animation: none !important;
+  }
+
+  .pg-tab-slider,
+  .period-group.has-slider .period-btn,
+  .medora-kpi-card::before,
+  .mc-card::before {
+    transition: none !important;
+  }
+
+  .medora-kpi-card:hover::before,
+  .mc-card:hover::before {
+    opacity: 0 !important;
+  }
+}
