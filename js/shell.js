@@ -32,7 +32,7 @@
     const al = getAlertCounts();
     const r = uiState.currentRoute;
     const isAppr = r === 'approvals' || r === 'audit';
-    const openDC = (store.jobWork && store.jobWork.openOrders) || 0;
+    const unitsOut = (store.jobWork && store.jobWork.unitsOut) || 125;
     const blockedLots = store.quality ? (store.quality.heldOnHold + store.quality.heldRejected) : 0;
     const readyPct = (store.mrp && store.mrp.readyPct) || 88;
     const tracePct = (store.traceability && store.traceability.coveragePct) || 99.2;
@@ -53,7 +53,7 @@
         label: 'Plant Ops',
         items: [
           { route: 'production', label: 'Production', ic: 'factory', meta: `${readyPct}%`, tone: '', active: r === 'production' },
-          { route: 'job-work', label: 'Job Work', ic: 'truck', meta: `${openDC} DC`, tone: '', active: r === 'job-work' },
+          { route: 'job-work', label: 'Job Work', ic: 'truck', meta: `${unitsOut} DC`, tone: '', active: r === 'job-work' },
           { route: 'quality', label: 'Quality', ic: 'clipboardCheck', meta: `${blockedLots} lots`, tone: 'amber', active: r === 'quality' },
           { route: 'traceability', label: 'Traceability', ic: 'qrCode', meta: `${tracePct}%`, tone: '', active: r === 'traceability' }
         ]

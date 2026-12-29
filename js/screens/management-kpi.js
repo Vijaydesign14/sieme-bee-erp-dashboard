@@ -235,7 +235,7 @@
                 </div>
                 <div class="stat-rows">
                   <div class="stat-row"><span class="stat-k">Raw / FG</span><span class="stat-v">₹4.74 · ₹3.99 Cr</span></div>
-                  <div class="stat-row"><span class="stat-k">Comp. / Oth.</span><span class="stat-v">₹2.25 · ₹1.50 Cr</span></div>
+                  <div class="stat-row"><span class="stat-k">Comp / Oth</span><span class="stat-v">₹2.25 · ₹1.50 Cr</span></div>
                 </div>
               </a>
 
@@ -441,7 +441,7 @@
               </div>
               <div class="stat-rows">
                 <div class="stat-row"><span class="stat-k">Serials</span><span class="stat-v">${tr.totalSerials.toLocaleString('en-IN')}</span></div>
-                <div class="stat-row"><span class="stat-k">Gap / Lead</span><span class="stat-v">${notCoveredPct}% · ${esc(tr.pumps['SP5-1042'].leadTime)}</span></div>
+                <div class="stat-row"><span class="stat-k">Gap</span><span class="stat-v">${notCoveredPct}% · ${esc(tr.pumps['SP5-1042'].leadTime)}</span></div>
               </div>
               <a href="#/traceability" class="arrow-link">Trace Serial →</a>
             </article>
@@ -457,7 +457,7 @@
               ${charts.renderWarehouseHeatmap(store.stock.warehouses)}
               <div class="stat-rows">
                 <div class="stat-row"><span class="stat-k">Count (${esc(store.stock.lastCountDate)})</span><span class="stat-v">${esc(varianceStr)}</span></div>
-                <div class="stat-row"><span class="stat-k">&gt;90d Stock</span><span class="stat-v">₹${store.stock.over90DaysCr.toFixed(2)} Cr (${store.stock.over90DaysPct}%)</span></div>
+                <div class="stat-row"><span class="stat-k">&gt;90d</span><span class="stat-v">₹${store.stock.over90DaysCr.toFixed(2)} Cr (${store.stock.over90DaysPct}%)</span></div>
               </div>
               <a href="#/inventory" class="arrow-link">Open Inventory →</a>
             </article>
@@ -604,7 +604,7 @@
           </div>
 
           <a href="#/audit" class="btn btn-primary" style="width:100%;height:42px">
-            Open Exceptions (${store.mrp.exceptionsBtn}) ${icon('arrowUpRight', 15)}
+            Open Audit Exceptions (${store.accountability.exceptionsTotal}) ${icon('arrowUpRight', 15)}
           </a>
         </aside>
       </div>

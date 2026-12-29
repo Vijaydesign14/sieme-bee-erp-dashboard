@@ -2125,3 +2125,75 @@ dialog[open]::backdrop {
     width: 100%;
   }
 }
+
+
+/* ==========================================================================
+   11-PAGE CONSISTENCY UNIFICATION (medora-v19)
+   Unified light KPI cards (#FFFFFF / #DDE7E4 / 24px) & light .trace-hero
+   ========================================================================== */
+.stat-card,
+.medora-kpi-card {
+  background: #FFFFFF;
+  border: 1px solid #DDE7E4;
+  border-radius: 24px;
+  box-shadow: 0 2px 8px rgba(22, 24, 28, 0.03);
+}
+
+.stat-card:hover,
+.medora-kpi-card:hover {
+  background: #FFFFFF;
+  border-color: rgba(13, 122, 95, 0.42);
+  box-shadow: 0 10px 24px rgba(8, 84, 70, 0.08);
+}
+
+/* Light-theme #/traceability hero card */
+.trace-hero {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4FBF9 100%);
+  border: 1px solid #DDE7E4;
+  border-radius: 24px;
+  color: #16181C;
+  box-shadow:
+    0 4px 14px -6px rgba(8, 84, 70, 0.10),
+    0 1px 3px rgba(22, 24, 28, 0.04);
+}
+
+.trace-hero-icon {
+  background: #E6F4F1;
+  border: 1px solid #CCE8E1;
+  color: #085446;
+}
+
+.trace-serial {
+  color: #16181C;
+}
+
+.trace-hero-sub {
+  color: #4B525C;
+}
+
+.trace-hero-pill {
+  background: #E6F4F1;
+  border: 1px solid #B8E6DC;
+  color: #085446;
+}
+
+.trace-hero-stats {
+  border-top: 1px solid #DCE9E5;
+  padding-top: 14px;
+  gap: 12px;
+}
+
+.trace-hero-stats > div {
+  background: #F4F8F7;
+  border: 1px solid #DCE9E5;
+  border-radius: 14px;
+  padding: 10px 14px;
+}
+
+.trace-stat-label {
+  color: #4B525C;
+}
+
+.trace-stat-val {
+  color: #16181C;
+}

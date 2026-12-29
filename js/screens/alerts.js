@@ -85,7 +85,7 @@
           <h1 class="page-title">Open Alerts</h1>
           <p class="page-sub">Shortages, late deliveries and quality problems that need someone to act. Each row says who owns it and what to do next.</p>
           <div class="sla-meta-row">
-            <span class="pill pill-lime"><span class="status-dot" style="background:#16181C" aria-hidden="true"></span>Live now</span>
+            <span class="pill pill-lime"><span class="status-dot" style="background:#99F6E4" aria-hidden="true"></span>Live now</span>
             <span>Alerts answered within target: 100%${avgResolveMin ? ` · Average time to resolve: ${avgResolveMin} min` : ''}</span>
           </div>
         </div>

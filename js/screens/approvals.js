@@ -143,7 +143,7 @@
           <p class="page-sub">Review what is waiting for you, or mark approved items inactive, obsolete or active again. Select a row to see its details on the right.</p>
         </div>
         <div class="page-head-right">
-          <span class="pill ${ac.pendingTotal > 0 ? 'pill-lime' : 'pill-green'}"><span class="status-dot ${ac.pendingTotal > 0 ? 'dot-grey' : 'dot-green'}" style="${ac.pendingTotal > 0 ? 'background:#16181C' : ''}" aria-hidden="true"></span>Live now · ${ac.pendingTotal} waiting</span>
+          <span class="pill ${ac.pendingTotal > 0 ? 'pill-lime' : 'pill-green'}"><span class="status-dot ${ac.pendingTotal > 0 ? 'dot-grey' : 'dot-green'}" style="${ac.pendingTotal > 0 ? 'background:#99F6E4' : ''}" aria-hidden="true"></span>Live now · ${ac.pendingTotal} waiting</span>
           <a href="#/audit" class="arrow-link">Audit and exceptions (${store.accountability.exceptionsTotal})</a>
         </div>
       </header>

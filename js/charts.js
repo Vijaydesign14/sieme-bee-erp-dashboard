@@ -33,7 +33,7 @@
         const x = c * colGap + colGap / 2;
         const active = r < filled;
         const fill = active
-          ? (c === cols.length - 1 ? '#DCF72B' : 'rgba(255,255,255,0.92)')
+          ? (c === cols.length - 1 ? '#5EEAD4' : 'rgba(255,255,255,0.92)')
           : 'rgba(255,255,255,0.22)';
         dots.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${active ? 2.6 : 2.1}" fill="${fill}"/>`);
       }
@@ -65,7 +65,7 @@
       <svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(ariaLabel || 'Live PPV spend waveform')}">
         <line x1="0" y1="${(H * 0.36).toFixed(1)}" x2="${W}" y2="${(H * 0.36).toFixed(1)}" stroke="rgba(255,255,255,0.38)" stroke-width="1" stroke-dasharray="3 4"/>
         <path d="${pathD}" fill="none" stroke="rgba(255,255,255,0.95)" stroke-width="2.4" stroke-linecap="round"/>
-        <circle cx="${last.x.toFixed(1)}" cy="${last.y.toFixed(1)}" r="5" fill="#DCF72B" stroke="#16181C" stroke-width="1.5"/>
+        <circle cx="${last.x.toFixed(1)}" cy="${last.y.toFixed(1)}" r="5" fill="#2DD4BF" stroke="#085446" stroke-width="1.5"/>
       </svg>
     `;
   }
@@ -96,7 +96,7 @@
       const cy = y(d.val);
       return `
         <g>
-          ${isLast ? `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="8" fill="rgba(220,247,43,0.55)"/>` : ''}
+          ${isLast ? `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="8" fill="rgba(20, 184, 166, 0.28)"/>` : ''}
           <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${isLast ? 4 : 2.6}" fill="${d.over ? '#F25E21' : '#1A1D21'}" stroke="#FFFFFF" stroke-width="1.2">
             <title>${esc(d.label)}: ₹${d.val.toFixed(2)} L/day</title>
           </circle>
@@ -108,8 +108,8 @@
       <svg class="ribbon-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Daily PPV spend trajectory against plan">
         <defs>
           <linearGradient id="medora-ribbon-area" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#3AA832" stop-opacity="0.22"/>
-            <stop offset="100%" stop-color="#3AA832" stop-opacity="0"/>
+            <stop offset="0%" stop-color="#0D7A5F" stop-opacity="0.22"/>
+            <stop offset="100%" stop-color="#0D7A5F" stop-opacity="0"/>
           </linearGradient>
         </defs>
         <line x1="${padL}" y1="${planY.toFixed(1)}" x2="${W - padR}" y2="${planY.toFixed(1)}" stroke="#A5ABB4" stroke-width="1" stroke-dasharray="3 4"/>
@@ -313,8 +313,8 @@
           <desc>${esc(summary)}</desc>
           <defs>
             <linearGradient id="sb-ppv-teal" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#3AA832"/>
-              <stop offset="100%" stop-color="#124E54"/>
+              <stop offset="0%" stop-color="#14B8A6"/>
+              <stop offset="100%" stop-color="#085446"/>
             </linearGradient>
             <linearGradient id="sb-ppv-orange" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#F25E21"/>
@@ -410,8 +410,8 @@
       const xLabel = d.sub ? `${d.label} · ${d.sub}` : d.label;
       return `
         <g class="chart-bar-g">
-          ${isLast ? `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="8" fill="rgba(220,247,43,0.5)"/>` : ''}
-          <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="4" fill="${isLast ? '#DCF72B' : '#FFFFFF'}" stroke="#1A1D21" stroke-width="1.8">
+          ${isLast ? `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="8" fill="rgba(20, 184, 166, 0.28)"/>` : ''}
+          <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="4" fill="${isLast ? '#14B8A6' : '#FFFFFF'}" stroke="#085446" stroke-width="1.8">
             <title>${esc(d.label)}: ₹${d.val.toFixed(1)} L (${esc(d.sub || '')})</title>
           </circle>
           <text x="${(i === 0 ? cx + 6 : cx).toFixed(1)}" y="${(cy - 12).toFixed(1)}" text-anchor="${i === 0 ? 'start' : 'middle'}" font-size="11.5" font-weight="${isLast ? 700 : 600}" fill="#1A1D21">${d.val.toFixed(1)}</text>
@@ -426,14 +426,14 @@
           <title>${esc(ariaLabel)}</title>
           <defs>
             <linearGradient id="sb-wip-area" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#3AA832" stop-opacity="0.24"/>
-              <stop offset="100%" stop-color="#124E54" stop-opacity="0.02"/>
+              <stop offset="0%" stop-color="#0D7A5F" stop-opacity="0.24"/>
+              <stop offset="100%" stop-color="#0D7A5F" stop-opacity="0.02"/>
             </linearGradient>
           </defs>
           <text x="${padL}" y="14" font-size="11" fill="#7B828D">${esc(unitLabel)}</text>
           ${grid}
           <path d="${areaD}" fill="url(#sb-wip-area)"/>
-          <path d="${lineD}" fill="none" stroke="#124E54" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+          <path d="${lineD}" fill="none" stroke="#085446" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
           ${dots}
         </svg>
       </div>
@@ -475,9 +475,9 @@
         const pillX = Math.min(W - padR - pillW, Math.max(padL, cx - pillW / 2));
         const pillY = Math.max(4, by - pillH - 12);
         topLabel = `
-          <rect x="${pillX.toFixed(1)}" y="${pillY.toFixed(1)}" width="${pillW.toFixed(1)}" height="${pillH}" rx="10" fill="#DCF72B"/>
-          <text x="${(pillX + pillW / 2).toFixed(1)}" y="${(pillY + 13.5).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="600" fill="#1A1D21">${esc(txt)}</text>
-          <circle cx="${cx.toFixed(1)}" cy="${(by - 5).toFixed(1)}" r="2.5" fill="#1A1D21"/>
+          <rect x="${pillX.toFixed(1)}" y="${pillY.toFixed(1)}" width="${pillW.toFixed(1)}" height="${pillH}" rx="10" fill="#085446"/>
+          <text x="${(pillX + pillW / 2).toFixed(1)}" y="${(pillY + 13.5).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="600" fill="#FFFFFF">${esc(txt)}</text>
+          <circle cx="${cx.toFixed(1)}" cy="${(by - 5).toFixed(1)}" r="2.5" fill="#085446"/>
         `;
       }
 
@@ -498,8 +498,8 @@
           <title>${esc(options.ariaLabel || 'Bar chart')}</title>
           <defs>
             <linearGradient id="sb-cap-teal" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#3AA832"/>
-              <stop offset="100%" stop-color="#124E54"/>
+              <stop offset="0%" stop-color="#14B8A6"/>
+              <stop offset="100%" stop-color="#085446"/>
             </linearGradient>
             <pattern id="sb-cap-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
               <rect width="7" height="7" fill="#ECEEF0"/>
@@ -559,7 +559,7 @@
     const hi = maxV + span * 0.2;
     const x = (i) => padL + (data.length > 1 ? (i / (data.length - 1)) * (W - padL - padR) : (W - padL - padR) / 2);
     const y = (v) => padT + (H - padT - padB) - ((v - lo) / (hi - lo || 1)) * (H - padT - padB);
-    const color = options.color || '#3AA832';
+    const color = options.color || '#085446';
     const gradId = options.gradId || 'sb-mini-spark-grad';
     const suffix = options.suffix || '';
 
@@ -575,7 +575,7 @@
       const cx = x(i), cy = y(d.val);
       const isLast = i === lastIdx;
       return isLast
-        ? `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="6.5" fill="rgba(220,247,43,0.55)"/><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="3.6" fill="#DCF72B" stroke="#16181C" stroke-width="1.4"><title>${esc(d.label)}: ${d.val}${esc(suffix)}</title></circle>`
+        ? `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="6.5" fill="rgba(20, 184, 166, 0.28)"/><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="3.6" fill="#14B8A6" stroke="#085446" stroke-width="1.4"><title>${esc(d.label)}: ${d.val}${esc(suffix)}</title></circle>`
         : `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="2.2" fill="#FFFFFF" stroke="${color}" stroke-width="1.3"><title>${esc(d.label)}: ${d.val}${esc(suffix)}</title></circle>`;
     }).join('');
 
@@ -610,7 +610,7 @@
     const barW = Math.min(18, Math.max(8, slotW * 0.56));
     const unit = options.unit || '';
     const baseColor = options.color || '#124E54';
-    const hiColor = options.highlightColor || '#DCF72B';
+    const hiColor = options.highlightColor || '#085446';
 
     const bars = list.map((d, i) => {
       const val = Math.max(0, Number(d.val) || 0);
@@ -655,10 +655,10 @@
     return `
       <svg class="viz-mini-svg" style="height:36px" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(options.ariaLabel || `${prefix}${curVal}${unit} vs limit ${prefix}${limVal}${unit}`)}">
         <rect x="${padX}" y="9" width="${trackW}" height="10" rx="5" fill="#ECEEF0"/>
-        ${baseW > 0 ? `<rect x="${padX}" y="9" width="${baseW.toFixed(1)}" height="10" rx="5" fill="${over ? '#124E54' : '#3AA832'}"/>` : ''}
-        ${overW > 0 ? `<rect x="${limX.toFixed(1)}" y="9" width="${overW.toFixed(1)}" height="10" rx="4" fill="#E69A32"/>` : ''}
-        <line x1="${limX.toFixed(1)}" y1="4" x2="${limX.toFixed(1)}" y2="23" stroke="#1A1D21" stroke-width="1.6" stroke-dasharray="2.5 2"/>
-        <text x="${padX}" y="33" font-size="9" font-weight="600" fill="${over ? '#9C5A08' : '#1E6D23'}">${esc(prefix)}${curVal.toFixed(2)} ${esc(unit)}</text>
+        ${baseW > 0 ? `<rect x="${padX}" y="9" width="${baseW.toFixed(1)}" height="10" rx="5" fill="#14B8A6"/>` : ''}
+        ${overW > 0 ? `<rect x="${limX.toFixed(1)}" y="9" width="${overW.toFixed(1)}" height="10" rx="4" fill="#085446"/>` : ''}
+        <line x1="${limX.toFixed(1)}" y1="4" x2="${limX.toFixed(1)}" y2="23" stroke="#085446" stroke-width="1.6" stroke-dasharray="2.5 2"/>
+        <text x="${padX}" y="33" font-size="9" font-weight="600" fill="#085446">${esc(prefix)}${curVal.toFixed(2)} ${esc(unit)}</text>
         <text x="${limX.toFixed(1)}" y="33" text-anchor="middle" font-size="8.5" fill="#7B828D">Cap ${esc(prefix)}${limVal.toFixed(1)}${esc(unit)}</text>
       </svg>
     `;
@@ -687,8 +687,8 @@
     const target = Math.max(10, Math.min(100, Number(targetPct) || 85));
     const fillW = (val / 100) * trackW;
     const targetX = padX + (target / 100) * trackW;
-    const fillColor = val >= target ? '#3AA832' : val >= 55 ? '#E69A32' : '#D63649';
-    const textColor = val >= target ? '#1E6D23' : val >= 55 ? '#9C5A08' : '#D63649';
+    const fillColor = val >= target ? '#0D7A5F' : val >= 55 ? '#14B8A6' : '#D63649';
+    const textColor = val >= target ? '#085446' : val >= 55 ? '#0D7A5F' : '#D63649';
 
     return `
       <svg class="viz-mini-svg" style="height:36px" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(options.ariaLabel || `${val}% actual vs ${target}% target`)}">
