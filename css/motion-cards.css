@@ -2053,3 +2053,75 @@ dialog[open]::backdrop {
     opacity: 0 !important;
   }
 }
+
+
+/* ==========================================================================
+   MOBILE TIMEFRAME TOGGLE AUTO-LAYOUT (medora-v18)
+   Keeps segmented Weekly | Monthly | Yearly visible & full-width <= 767px
+   ========================================================================== */
+@media (max-width: 767px) {
+  .period-select-wrap {
+    display: none !important;
+  }
+
+  .period-group {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: center;
+    width: 100%;
+    height: 44px;
+    padding: 4px;
+    gap: 4px;
+  }
+
+  .period-group .period-btn {
+    width: 100%;
+    height: 34px;
+    padding: 0 8px;
+    font-size: 13px;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .medora-hero-top {
+    width: 100%;
+  }
+
+  .medora-hero-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .medora-hero-actions .period-group {
+    grid-column: 1 / -1;
+  }
+
+  .medora-hero-actions .medora-header-pill {
+    width: 100%;
+    min-height: 40px;
+    justify-content: center;
+  }
+
+  .page-head-right {
+    width: 100%;
+    align-items: stretch;
+  }
+
+  .page-head-controls {
+    width: 100%;
+    justify-content: stretch;
+    gap: 8px;
+  }
+
+  .page-head-controls .period-group,
+  .toolbar-left .period-group {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  .toolbar-left {
+    width: 100%;
+  }
+}
