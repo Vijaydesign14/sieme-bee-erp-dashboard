@@ -900,13 +900,13 @@
 
     return `
       <svg class="mc-mini-bars" viewBox="0 0 ${W} ${H}" role="img" aria-label="Daily purchase spend bars vs ₹${planVal.toFixed(2)} L limit">
-        <line x1="0" y1="${planY.toFixed(1)}" x2="${W}" y2="${planY.toFixed(1)}" stroke="rgba(255,255,255,0.55)" stroke-width="1.2" stroke-dasharray="3 3"/>
+        <line x1="0" y1="${planY.toFixed(1)}" x2="${W}" y2="${planY.toFixed(1)}" stroke="rgba(8, 84, 70, 0.45)" stroke-width="1.2" stroke-dasharray="3 3"/>
         ${data.map((d, i) => {
           const x = padX + i * slotW + (slotW - barW) / 2;
           const by = y(d.val);
           const bh = Math.max(3, padT + plotH - by);
           const isOver = Boolean(d.over || d.val > planVal);
-          const fill = isOver ? '#5EEAD4' : '#14B8A6';
+          const fill = isOver ? '#085446' : '#14B8A6';
           return `
             <rect x="${x.toFixed(1)}" y="${by.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="3.5" fill="${fill}" opacity="${isOver ? '1' : '0.84'}">
               <title>${esc(d.label)}: ₹${d.val.toFixed(2)} L</title>

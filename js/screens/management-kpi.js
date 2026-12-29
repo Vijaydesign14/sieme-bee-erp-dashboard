@@ -597,9 +597,9 @@
                 <span class="zone3-mini-k">Subcontractor Hub Map</span>
                 <span class="zone3-ux-chip is-amber">${jw.returnPct}% back</span>
               </div>
-              <div class="zone3-mini-v num">${jw.openOrders} open DC</div>
+              <div class="zone3-mini-v num">${jw.unitsOut} open DC</div>
               ${charts.renderVendorHubMap(jw.vendors)}
-              <span class="zone3-mini-sub">${jw.unitsOut} out · ${jw.unitsReturned}/${jw.unitsSent} returned</span>
+              <span class="zone3-mini-sub">${jw.openOrders} challans · ${jw.unitsReturned}/${jw.unitsSent} returned</span>
             </a>
           </div>
 

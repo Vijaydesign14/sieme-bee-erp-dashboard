@@ -1,18 +1,19 @@
 /* ==========================================================================
-   SIEME BEE ERP — Luminous Obsidian Motion Cards (Figma Archetypes)
-   1. Step-reality  (Plant Readiness: emerald waves + capsule equalizer)
-   2. nav-glow      (Live PPV Spend: solar haze + route streak + puck)
+   SIEME BEE ERP — Luminous Light-Glass Motion Cards (medora-v17)
+   1. Step-reality  (Plant Readiness: soft teal waves + capsule equalizer)
+   2. nav-glow      (Live PPV Spend: teal mist + route streak + puck)
    3. Fast-charge   (CEO Approvals: odometer scoreboard + liquid battery)
    GPU-only animations (transform & opacity) · prefers-reduced-motion safe
    ========================================================================== */
 
-/* Shared Obsidian Glass Shell */
+/* Shared Light-Glass Card Shell */
 .mc-card {
   position: relative;
   overflow: hidden;
   border-radius: 30px;
   padding: 18px;
-  color: #FFFFFF;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4FBF9 100%);
+  color: #16181C;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -20,7 +21,10 @@
   min-height: 224px;
   min-width: 0;
   isolation: isolate;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid #DDE7E4;
+  box-shadow:
+    0 4px 14px -6px rgba(8, 84, 70, 0.10),
+    0 1px 3px rgba(22, 24, 28, 0.04);
   transition:
     transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -29,12 +33,15 @@
 
 .mc-card:hover {
   transform: translateY(-3px);
-  border-color: rgba(255, 255, 255, 0.24);
+  border-color: rgba(13, 122, 95, 0.34);
+  box-shadow:
+    0 10px 24px -8px rgba(8, 84, 70, 0.16),
+    0 3px 8px rgba(22, 24, 28, 0.06);
 }
 
 .mc-card a:focus-visible,
 .mc-card button:focus-visible {
-  outline: 2px solid #2DD4BF;
+  outline: 2px solid #0D7A5F;
   outline-offset: 2px;
 }
 
@@ -66,7 +73,7 @@
 .mc-title {
   font-size: 13.5px;
   font-weight: 600;
-  color: #FFFFFF;
+  color: #16181C;
   line-height: 17px;
   letter-spacing: -0.01em;
   white-space: nowrap;
@@ -77,7 +84,7 @@
 .mc-sub {
   font-size: 11px;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.78);
+  color: #4B525C;
   line-height: 14px;
   white-space: nowrap;
   overflow: hidden;
@@ -87,10 +94,9 @@
 .mc-chip {
   padding: 3px 9px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  backdrop-filter: blur(6px);
-  color: #FFFFFF;
+  background: #F4F6F8;
+  border: 1px solid #DCE4E8;
+  color: #16181C;
   font-size: 10.5px;
   font-weight: 600;
   white-space: nowrap;
@@ -98,21 +104,21 @@
 }
 
 .mc-chip.is-green {
-  background: rgba(22, 163, 74, 0.24);
-  border-color: rgba(134, 239, 172, 0.44);
-  color: #BBF7D0;
+  background: #DCFCE7;
+  border-color: #BBF7D0;
+  color: #166534;
 }
 
 .mc-chip.is-solar {
-  background: rgba(217, 119, 6, 0.26);
-  border-color: rgba(253, 230, 138, 0.44);
-  color: #FDE68A;
+  background: #FEF3C7;
+  border-color: #FDE68A;
+  color: #B45309;
 }
 
 .mc-chip.is-lime {
-  background: rgba(13, 122, 95, 0.42);
-  border-color: rgba(94, 234, 212, 0.44);
-  color: #CCFBF1;
+  background: #E6F4F1;
+  border-color: #B8E6DC;
+  color: #085446;
 }
 
 .mc-metric-row {
@@ -127,43 +133,48 @@
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.04em;
-  color: #FFFFFF;
+  color: #16181C;
   font-variant-numeric: tabular-nums;
 }
 
 .mc-metric-unit {
   font-size: 14px;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.78);
+  color: #4B525C;
 }
 
-/* Frosted dark footer strip guarantees WCAG AA contrast above ambient glow */
+/* Crisp light footer strip with high-contrast Teal CTA pill */
 .mc-foot {
   margin-top: auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 6px 10px;
+  padding: 5px 6px 5px 12px;
   border-radius: 999px;
-  background: rgba(11, 11, 14, 0.56);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(8px);
+  background: #F4F8F7;
+  border: 1px solid #DCE9E5;
   font-size: 11px;
-  color: rgba(255, 255, 255, 0.88);
+  color: #4B525C;
 }
 
 .mc-foot-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #0D7A5F;
   color: #FFFFFF;
   font-weight: 700;
   white-space: nowrap;
   text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease;
 }
 
 .mc-foot-link:hover {
-  color: #2DD4BF;
-  text-decoration: underline;
-  text-underline-offset: 2px;
+  background: #085446;
+  color: #FFFFFF;
+  text-decoration: none;
 }
 
 /* Ambient Decorative Container */
@@ -177,23 +188,19 @@
 }
 
 /* ==========================================================================
-   ARCHETYPE 1: Step-reality (Plant Readiness · Teal Waves + Stats)
+   ARCHETYPE 1: Step-reality (Plant Readiness · Light Teal Waves + Stats)
    ========================================================================== */
 .mc-step-reality {
-  background: linear-gradient(180deg, #102624 0%, #091312 100%);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F2FAF8 100%);
   box-shadow:
-    0 6px 14px -8px rgba(8, 24, 22, 0.28),
-    0 2px 6px -2px rgba(8, 24, 22, 0.16),
-    inset 0 22px 24px -20px rgba(153, 246, 228, 0.18),
-    inset 0 2px 5px rgba(255, 255, 255, 0.12);
+    0 4px 14px -6px rgba(8, 84, 70, 0.10),
+    0 1px 3px rgba(22, 24, 28, 0.04);
 }
 
 .mc-step-reality:hover {
   box-shadow:
-    0 10px 20px -10px rgba(8, 24, 22, 0.34),
-    0 4px 10px -4px rgba(13, 122, 95, 0.20),
-    inset 0 22px 24px -18px rgba(153, 246, 228, 0.24),
-    inset 0 2px 5px rgba(255, 255, 255, 0.16);
+    0 10px 24px -8px rgba(8, 84, 70, 0.16),
+    0 3px 8px rgba(22, 24, 28, 0.06);
 }
 
 .mc-sr-glow-band {
@@ -201,15 +208,14 @@
   left: 0;
   right: 0;
   bottom: 0;
-  height: 52%;
+  height: 48%;
   background: linear-gradient(
     180deg,
-    rgba(13, 122, 95, 0) 0%,
-    rgba(13, 122, 95, 0.18) 48%,
-    rgba(20, 184, 166, 0.36) 82%,
-    rgba(153, 246, 228, 0.52) 100%
+    rgba(20, 184, 166, 0) 0%,
+    rgba(153, 246, 228, 0.24) 60%,
+    rgba(94, 234, 212, 0.34) 100%
   );
-  opacity: 0.72;
+  opacity: 0.34;
 }
 
 .mc-sr-wave {
@@ -223,27 +229,27 @@
 .mc-sr-wave.w-back {
   bottom: -24px;
   height: 82px;
-  background: linear-gradient(180deg, rgba(20, 184, 166, 0.40) 0%, rgba(13, 122, 95, 0) 100%);
+  background: linear-gradient(180deg, rgba(20, 184, 166, 0.28) 0%, rgba(153, 246, 228, 0) 100%);
   filter: blur(11px);
-  opacity: 0.62;
+  opacity: 0.30;
   animation: mcWaveDrift 13s ease-in-out infinite alternate;
 }
 
 .mc-sr-wave.w-mid {
   bottom: -20px;
   height: 62px;
-  background: linear-gradient(180deg, rgba(45, 212, 191, 0.42) 0%, rgba(20, 184, 166, 0) 100%);
+  background: linear-gradient(180deg, rgba(45, 212, 191, 0.32) 0%, rgba(204, 251, 241, 0) 100%);
   filter: blur(8px);
-  opacity: 0.58;
+  opacity: 0.28;
   animation: mcWaveDriftRev 9.5s ease-in-out infinite alternate;
 }
 
 .mc-sr-wave.w-front {
   bottom: -16px;
   height: 44px;
-  background: linear-gradient(180deg, rgba(153, 246, 228, 0.48) 0%, rgba(45, 212, 191, 0) 100%);
+  background: linear-gradient(180deg, rgba(94, 234, 212, 0.38) 0%, rgba(204, 251, 241, 0) 100%);
   filter: blur(6px);
-  opacity: 0.55;
+  opacity: 0.26;
   animation: mcWaveDrift 7s ease-in-out infinite alternate;
 }
 
@@ -253,20 +259,19 @@
   right: -8%;
   bottom: -36px;
   height: 68px;
-  background: rgba(94, 234, 212, 0.62);
+  background: rgba(94, 234, 212, 0.36);
   filter: blur(24px);
+  opacity: 0.30;
 }
 
 .mc-orb {
   width: 34px;
   height: 34px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.09);
-  border: 1px solid rgba(153, 246, 228, 0.22);
-  box-shadow:
-    inset 0 -5px 6px rgba(0, 0, 0, 0.42),
-    inset 0 3px 6px rgba(153, 246, 228, 0.30);
-  color: #99F6E4;
+  background: #E6F4F1;
+  border: 1px solid #CCE8E1;
+  box-shadow: none;
+  color: #085446;
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -291,40 +296,34 @@
 }
 
 .mc-eq-bar.is-active {
-  background: linear-gradient(180deg, #99F6E4 0%, #14B8A6 38%, rgba(13, 122, 95, 0.92) 100%);
+  background: linear-gradient(180deg, #2DD4BF 0%, #0D7A5F 100%);
 }
 
 .mc-eq-bar.is-peak {
-  box-shadow: 0 0 14px rgba(45, 212, 191, 0.92);
+  box-shadow: 0 0 10px rgba(13, 122, 95, 0.38);
   animation:
     mcBarRise 360ms cubic-bezier(0.22, 1, 0.36, 1) both,
     mcPeakPulse 2.8s ease-in-out 400ms infinite;
 }
 
 .mc-eq-bar.is-idle {
-  background: rgba(255, 255, 255, 0.11);
+  background: #E6F4F1;
 }
 
 /* ==========================================================================
-   ARCHETYPE 2: nav-glow (Live PPV Spend · Obsidian Teal + Route Streak)
+   ARCHETYPE 2: nav-glow (Live PPV Spend · Light Teal Mist + Route Streak)
    ========================================================================== */
 .mc-nav-glow {
-  background:
-    linear-gradient(0deg, rgba(16, 38, 36, 0.36), rgba(16, 38, 36, 0.36)),
-    linear-gradient(180deg, #102422 0%, #07100F 100%);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4FBF9 100%);
   box-shadow:
-    0 6px 14px -8px rgba(8, 24, 22, 0.28),
-    0 2px 6px -2px rgba(8, 24, 22, 0.16),
-    inset 0 22px 24px -20px rgba(153, 246, 228, 0.18),
-    inset 0 2px 5px rgba(255, 255, 255, 0.12);
+    0 4px 14px -6px rgba(8, 84, 70, 0.10),
+    0 1px 3px rgba(22, 24, 28, 0.04);
 }
 
 .mc-nav-glow:hover {
   box-shadow:
-    0 10px 20px -10px rgba(8, 24, 22, 0.34),
-    0 4px 10px -4px rgba(13, 122, 95, 0.20),
-    inset 0 22px 24px -18px rgba(153, 246, 228, 0.24),
-    inset 0 2px 5px rgba(255, 255, 255, 0.16);
+    0 10px 24px -8px rgba(8, 84, 70, 0.16),
+    0 3px 8px rgba(22, 24, 28, 0.06);
 }
 
 .mc-ng-haze {
@@ -332,16 +331,14 @@
   left: 0;
   right: 0;
   bottom: 0;
-  height: 54%;
+  height: 50%;
   background: linear-gradient(
     180deg,
-    rgba(8, 84, 70, 0) 0%,
-    rgba(8, 84, 70, 0.20) 40%,
-    rgba(13, 122, 95, 0.44) 76%,
-    rgba(20, 184, 166, 0.62) 93%,
-    rgba(153, 246, 228, 0.64) 100%
+    rgba(20, 184, 166, 0) 0%,
+    rgba(153, 246, 228, 0.24) 58%,
+    rgba(94, 234, 212, 0.36) 100%
   );
-  opacity: 0.68;
+  opacity: 0.32;
 }
 
 .mc-ng-puck-light {
@@ -350,8 +347,9 @@
   right: 16%;
   bottom: -18px;
   height: 110px;
-  background: rgba(20, 184, 166, 0.28);
+  background: rgba(20, 184, 166, 0.24);
   filter: blur(36px);
+  opacity: 0.28;
   will-change: opacity, transform;
   animation: mcAmbientBreath 4.2s ease-in-out infinite alternate;
 }
@@ -360,23 +358,20 @@
   position: absolute;
   inset: 42% 0 0 0;
   background:
-    linear-gradient(168deg, transparent 22%, rgba(255, 255, 255, 0.06) 50%, transparent 78%),
-    linear-gradient(192deg, transparent 22%, rgba(255, 255, 255, 0.06) 50%, transparent 78%),
-    linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.04) 55%, transparent 100%);
-  opacity: 0.9;
+    linear-gradient(168deg, transparent 22%, rgba(13, 122, 95, 0.07) 50%, transparent 78%),
+    linear-gradient(192deg, transparent 22%, rgba(13, 122, 95, 0.07) 50%, transparent 78%),
+    linear-gradient(180deg, transparent 0%, rgba(20, 184, 166, 0.05) 55%, transparent 100%);
+  opacity: 0.34;
 }
 
 .mc-ng-badge {
   width: 34px;
   height: 34px;
   border-radius: 11px;
-  background: rgba(255, 255, 255, 0.09);
-  border: 1px solid rgba(153, 246, 228, 0.22);
-  backdrop-filter: blur(8px);
-  box-shadow:
-    inset 0 6px 12px -3px rgba(153, 246, 228, 0.18),
-    inset 0 2px 4px rgba(255, 255, 255, 0.18);
-  color: #99F6E4;
+  background: #E6F4F1;
+  border: 1px solid #CCE8E1;
+  box-shadow: none;
+  color: #085446;
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -406,7 +401,7 @@
   justify-content: space-between;
   font-size: 10.5px;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.80);
+  color: #4B525C;
 }
 
 .mc-ng-track {
@@ -414,7 +409,7 @@
   width: 100%;
   height: 8px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.14);
+  background: #E6F4F1;
   overflow: visible;
 }
 
@@ -423,7 +418,7 @@
   height: 100%;
   border-radius: 999px;
   background: linear-gradient(90deg, #0D7A5F 0%, #2DD4BF 100%);
-  box-shadow: 0 0 12px rgba(45, 212, 191, 0.85);
+  box-shadow: 0 2px 8px rgba(13, 122, 95, 0.28);
   overflow: hidden;
 }
 
@@ -433,7 +428,7 @@
   bottom: 0;
   left: -40%;
   width: 42%;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(153, 246, 228, 0.72) 60%, #FFFFFF 94%, rgba(255, 255, 255, 0) 100%);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.65) 58%, #FFFFFF 92%, rgba(255, 255, 255, 0) 100%);
   filter: blur(1px);
   will-change: transform;
   animation: mcStreakSweep 2.9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
@@ -445,35 +440,31 @@
   width: 14px;
   height: 14px;
   border-radius: 999px;
-  background: linear-gradient(180deg, #FFFFFF 0%, #5EEAD4 100%);
-  border: 2.5px solid #FFFFFF;
+  background: #FFFFFF;
+  border: 2.5px solid #0D7A5F;
   box-shadow:
-    0 0 8px rgba(255, 255, 255, 0.75),
-    0 0 18px rgba(45, 212, 191, 0.92);
+    0 2px 6px rgba(8, 84, 70, 0.22),
+    0 0 0 3px rgba(45, 212, 191, 0.20);
   transform: translate(-50%, -50%);
   animation: mcPuckGlow 2.4s ease-in-out infinite alternate;
 }
 
 /* ==========================================================================
-   ARCHETYPE 3: Fast-charge (CEO Approvals · Odometer + Teal Liquid Capsule)
+   ARCHETYPE 3: Fast-charge (CEO Approvals · Light Odometer + Teal Capsule)
    ========================================================================== */
 .mc-fast-charge {
   background:
-    radial-gradient(46.39% 46.39% at 50% 40.12%, rgba(20, 56, 52, 0.42) 0%, rgba(7, 16, 15, 0.72) 100%),
-    linear-gradient(180deg, #132826 0%, #07100F 100%);
+    radial-gradient(60% 52% at 50% 0%, rgba(204, 251, 241, 0.34) 0%, rgba(255, 255, 255, 0) 100%),
+    linear-gradient(180deg, #FFFFFF 0%, #F4FBF9 100%);
   box-shadow:
-    0 6px 14px -8px rgba(8, 24, 22, 0.28),
-    0 2px 6px -2px rgba(8, 24, 22, 0.16),
-    inset 0 22px 24px -20px rgba(153, 246, 228, 0.18),
-    inset 0 2px 5px rgba(255, 255, 255, 0.12);
+    0 4px 14px -6px rgba(8, 84, 70, 0.10),
+    0 1px 3px rgba(22, 24, 28, 0.04);
 }
 
 .mc-fast-charge:hover {
   box-shadow:
-    0 10px 20px -10px rgba(8, 24, 22, 0.34),
-    0 4px 10px -4px rgba(13, 122, 95, 0.20),
-    inset 0 22px 24px -18px rgba(153, 246, 228, 0.24),
-    inset 0 2px 5px rgba(255, 255, 255, 0.16);
+    0 10px 24px -8px rgba(8, 84, 70, 0.16),
+    0 3px 8px rgba(22, 24, 28, 0.06);
 }
 
 .mc-fc-top-light {
@@ -482,8 +473,9 @@
   right: 10%;
   top: -42px;
   height: 92px;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(94, 234, 212, 0.30);
   filter: blur(32px);
+  opacity: 0.26;
 }
 
 /* Rolling Odometer Scoreboard */
@@ -516,14 +508,14 @@
   font-size: 34px;
   font-weight: 700;
   letter-spacing: -0.04em;
-  color: #FFFFFF;
+  color: #16181C;
   font-variant-numeric: tabular-nums;
 }
 
 .mc-odometer-accent {
   font-size: 13px;
   font-weight: 700;
-  color: #5EEAD4;
+  color: #085446;
 }
 
 /* Liquid-Charge Glass Capsule */
@@ -538,7 +530,7 @@
   justify-content: space-between;
   font-size: 10px;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.72);
+  color: #4B525C;
   padding: 0 3px;
 }
 
@@ -547,11 +539,9 @@
   width: 100%;
   height: 32px;
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow:
-    inset 0 6px 12px rgba(255, 255, 255, 0.12),
-    inset 0 -6px 10px rgba(0, 0, 0, 0.45);
+  background: #EEF6F4;
+  border: 1px solid #D1E5E0;
+  box-shadow: inset 0 2px 6px rgba(8, 84, 70, 0.08);
   overflow: hidden;
 }
 
@@ -559,10 +549,8 @@
   position: relative;
   height: 100%;
   border-radius: 13px;
-  background: linear-gradient(90deg, #064E3B 0%, #0D7A5F 48%, #14B8A6 80%, #5EEAD4 100%);
-  box-shadow:
-    inset -2px 0 5px rgba(255, 255, 255, 0.48),
-    0 0 18px rgba(20, 184, 166, 0.45);
+  background: linear-gradient(90deg, #085446 0%, #0D7A5F 55%, #2DD4BF 100%);
+  box-shadow: inset -2px 0 5px rgba(255, 255, 255, 0.42);
   overflow: hidden;
   transition: width 380ms cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -586,12 +574,12 @@
   top: 4px;
   height: 6px;
   border-radius: 999px;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.42) 50%, rgba(255, 255, 255, 0) 100%);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.55) 50%, rgba(255, 255, 255, 0) 100%);
   filter: blur(2px);
   pointer-events: none;
 }
 
-/* Dark Frosted Quick Approval Links */
+/* Light Quick Approval Links */
 .mc-fc-links {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -606,9 +594,9 @@
   gap: 2px;
   padding: 6px 6px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #FFFFFF;
+  background: #F4F8F7;
+  border: 1px solid #DCE9E5;
+  color: #4B525C;
   text-decoration: none;
   font-size: 10.5px;
   font-weight: 600;
@@ -616,9 +604,9 @@
 }
 
 .mc-fc-link:hover {
-  background: #14B8A6;
-  border-color: #14B8A6;
-  color: #07100F;
+  background: #0D7A5F;
+  border-color: #0D7A5F;
+  color: #FFFFFF;
   transform: translateY(-1px);
 }
 
@@ -626,7 +614,13 @@
   font-size: 14px;
   font-weight: 700;
   line-height: 1;
+  color: #16181C;
   font-variant-numeric: tabular-nums;
+  transition: color 180ms ease;
+}
+
+.mc-fc-link:hover strong {
+  color: #FFFFFF;
 }
 
 /* ==========================================================================
@@ -980,14 +974,15 @@
   min-height: 32px;
   padding: 0 11px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.14);
+  background: #0D7A5F;
+  color: #FFFFFF;
   font-size: 12px;
   transition: background-color 180ms ease, color 180ms ease;
 }
 
 .mc-foot-link:hover {
-  background: #14B8A6;
-  color: #07100F;
+  background: #085446;
+  color: #FFFFFF;
   text-decoration: none;
 }
 
@@ -1172,7 +1167,7 @@
   background: #0D7A5F;
 }
 
-/* Stats-First Dark Obsidian Motion Card Grid */
+/* Stats-First Light Motion Card Grid */
 .mc-stat-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1182,8 +1177,8 @@
 .mc-stat-cell {
   padding: 7px 9px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(153, 246, 228, 0.14);
+  background: #F4F8F7;
+  border: 1px solid #DCE9E5;
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -1193,7 +1188,7 @@
 .mc-stat-k {
   font-size: 11px;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.74);
+  color: #4B525C;
   line-height: 13px;
   white-space: nowrap;
   overflow: hidden;
@@ -1203,7 +1198,7 @@
 .mc-stat-v {
   font-size: 13px;
   font-weight: 700;
-  color: #FFFFFF;
+  color: #16181C;
   line-height: 16px;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -1215,7 +1210,7 @@
   width: 100%;
   height: 7px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.14);
+  background: #E6F4F1;
   overflow: hidden;
 }
 
@@ -1223,13 +1218,13 @@
   height: 100%;
   border-radius: 999px;
   background: linear-gradient(90deg, #0D7A5F 0%, #2DD4BF 100%);
-  box-shadow: 0 0 10px rgba(45, 212, 191, 0.72);
+  box-shadow: 0 2px 6px rgba(13, 122, 95, 0.25);
 }
 
 .mc-fc-meta-line {
   font-size: 11.5px;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.78);
+  color: #4B525C;
   text-align: center;
   white-space: nowrap;
   overflow: hidden;
@@ -1877,7 +1872,7 @@ dialog[open]::backdrop {
 
 .mc-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(94, 234, 212, 0.45);
+  border-color: rgba(13, 122, 95, 0.34);
 }
 
 .medora-kpi-card::before,
@@ -1906,9 +1901,9 @@ dialog[open]::backdrop {
 .mc-card::before {
   z-index: 3;
   background: radial-gradient(
-    260px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(94, 234, 212, 0.22) 0%,
-    rgba(45, 212, 191, 0.08) 44%,
+    240px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(13, 122, 95, 0.12) 0%,
+    rgba(20, 184, 166, 0.04) 44%,
     transparent 74%
   );
 }
