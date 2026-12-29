@@ -706,7 +706,7 @@
             <div><h2 class="card-title">Are rejections going down?</h2><p class="card-sub">Pieces rejected per month · last ${q.monthlySeries.length} months</p></div>
             <span class="pill pill-green">Down ${dropPct}% since ${esc(firstMonth.label)}</span>
           </div>
-          ${charts.renderSimpleBarChart(q.monthlySeries, { steps: [0, 50, 100], max: 140, ariaLabel: `Monthly rejected pieces falling from ${firstMonth.val} in ${firstMonth.label} to ${lastMonth.val} in ${lastMonth.label}` })}
+          ${charts.renderSimpleBarChart(q.monthlySeries, { chartId: 'quality-rejections', unitLabel: 'pcs rejected', steps: [0, 50, 100], max: 140, ariaLabel: `Monthly rejected pieces falling from ${firstMonth.val} in ${firstMonth.label} to ${lastMonth.val} in ${lastMonth.label}` })}
           <div class="card-foot">
             <span class="num">${esc(firstMonth.label)}: ${firstMonth.val} pcs → ${esc(lastMonth.label)}: ${lastMonth.val} pcs</span>
             <span class="num">Avg ${avgMonthly} pcs/mo</span>

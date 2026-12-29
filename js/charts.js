@@ -440,18 +440,45 @@
     `;
   }
 
-  // 13. Capsule Bar Chart with Hatched Historical Bars (Quality & Procurement)
+  // 13. Interactive Capsule Bar Chart with Hatched Historical Bars (Quality & Procurement)
+  const FULL_MONTHS = {
+    Jan: 'January', Feb: 'February', Mar: 'March', Apr: 'April',
+    May: 'May', Jun: 'June', Jul: 'July', Aug: 'August',
+    Sep: 'September', Oct: 'October', Nov: 'November', Dec: 'December'
+  };
+
+  function fullMonthName(label) {
+    const key = String(label || '').trim();
+    return FULL_MONTHS[key] || key;
+  }
+
+  window.SB.chartSelection = window.SB.chartSelection || {};
+
   function renderSimpleBarChart(series, options = {}) {
+    const list = Array.isArray(series) ? series : [];
     const W = 516, H = 206;
     const padL = 34, padR = 16, padT = 36, padB = 30;
     const plotW = W - padL - padR;
     const plotH = H - padT - padB;
     const suffix = options.suffix || '';
-    const maxV = options.max || Math.max(...series.map((d) => d.val)) * 1.18;
+    const unitLabel = options.unitLabel || '';
+    const uid = String(options.chartId || 'sb').replace(/[^a-z0-9_-]/gi, '') || 'sb';
+    const chartKey = options.chartId || uid;
+    const tealId = `sb-cap-teal-${uid}`;
+    const hatchId = `sb-cap-hatch-${uid}`;
+    const maxV = options.max || Math.max(1, ...list.map((d) => d.val)) * 1.18;
     const y = (v) => padT + plotH - (v / maxV) * plotH;
-    const slotW = plotW / series.length;
+    const slotW = plotW / Math.max(1, list.length);
     const barW = Math.min(36, slotW * 0.5);
     const baseY = padT + plotH;
+
+    const hiIdx = list.findIndex((d) => d.highlight);
+    const defaultIdx = hiIdx >= 0 ? hiIdx : Math.max(0, list.length - 1);
+    const storedIdx = window.SB.chartSelection[chartKey];
+    const selectedIdx = (Number.isInteger(storedIdx) && storedIdx >= 0 && storedIdx < list.length)
+      ? storedIdx
+      : defaultIdx;
+    window.SB.chartSelection[chartKey] = selectedIdx;
 
     const gridSteps = options.steps || [];
     const grid = gridSteps.map((v) => `
@@ -459,49 +486,49 @@
       <text x="${padL - 8}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="#7B828D">${v}</text>
     `).join('');
 
-    const bars = series.map((d, i) => {
+    const bars = list.map((d, i) => {
       const bx = padL + i * slotW + (slotW - barW) / 2;
       const cx = bx + barW / 2;
       const by = y(d.val);
       const bh = Math.max(barW, baseY - by);
       const rx = (barW / 2).toFixed(1);
-      const fill = d.highlight ? 'url(#sb-cap-teal)' : 'url(#sb-cap-hatch)';
-
-      let topLabel = '';
-      if (d.highlight) {
-        const txt = `${d.val}${suffix}`;
-        const pillW = Math.max(42, txt.length * 7.2 + 16);
-        const pillH = 20;
-        const pillX = Math.min(W - padR - pillW, Math.max(padL, cx - pillW / 2));
-        const pillY = Math.max(4, by - pillH - 12);
-        topLabel = `
-          <rect x="${pillX.toFixed(1)}" y="${pillY.toFixed(1)}" width="${pillW.toFixed(1)}" height="${pillH}" rx="10" fill="#085446"/>
-          <text x="${(pillX + pillW / 2).toFixed(1)}" y="${(pillY + 13.5).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="600" fill="#FFFFFF">${esc(txt)}</text>
-          <circle cx="${cx.toFixed(1)}" cy="${(by - 5).toFixed(1)}" r="2.5" fill="#085446"/>
-        `;
-      }
+      const isSelected = i === selectedIdx;
+      const fill = `url(#${isSelected ? tealId : hatchId})`;
+      const fullLabel = fullMonthName(d.label);
+      const txt = `${d.val}${suffix}`;
+      const pillW = Math.max(42, txt.length * 7.2 + 16);
+      const pillH = 20;
+      const pillX = Math.min(W - padR - pillW, Math.max(padL, cx - pillW / 2));
+      const pillY = Math.max(4, by - pillH - 12);
+      const px = (cx / W) * 100;
+      const py = (by / H) * 100;
 
       return `
-        <g class="chart-bar-g">
-          <rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="${rx}" fill="${fill}">
-            <title>${esc(d.label)}: ${d.val}${esc(suffix)}</title>
+        <g class="chart-bar-g chart-bar-interactive ${isSelected ? 'is-selected' : ''}" data-bar-idx="${i}" data-label="${esc(d.label)}" data-full-label="${esc(fullLabel)}" data-val="${d.val}" data-cx="${cx.toFixed(1)}" data-by="${by.toFixed(1)}" data-px="${px.toFixed(2)}" data-py="${py.toFixed(2)}" tabindex="0" role="button" aria-pressed="${isSelected ? 'true' : 'false'}" aria-label="${esc(fullLabel)}: ${esc(txt)}">
+          <rect class="chart-bar-hit" x="${(padL + i * slotW).toFixed(1)}" y="${padT}" width="${slotW.toFixed(1)}" height="${(H - padT).toFixed(1)}" fill="transparent"/>
+          <rect class="chart-bar-rect" x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="${rx}" fill="${fill}">
+            <title>${esc(fullLabel)}: ${esc(txt)}</title>
           </rect>
-          ${topLabel}
-          <text x="${cx.toFixed(1)}" y="${H - 10}" text-anchor="middle" font-size="11" font-weight="${d.highlight ? 600 : 400}" fill="${d.highlight ? '#1A1D21' : '#7B828D'}">${esc(d.label)}</text>
+          <g class="chart-val-pill" ${isSelected ? '' : 'style="display:none"'}>
+            <rect x="${pillX.toFixed(1)}" y="${pillY.toFixed(1)}" width="${pillW.toFixed(1)}" height="${pillH}" rx="10" fill="#085446"/>
+            <text x="${(pillX + pillW / 2).toFixed(1)}" y="${(pillY + 13.5).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="600" fill="#FFFFFF">${esc(txt)}</text>
+            <circle cx="${cx.toFixed(1)}" cy="${(by - 5).toFixed(1)}" r="2.5" fill="#085446"/>
+          </g>
+          <text class="chart-bar-lbl" x="${cx.toFixed(1)}" y="${H - 10}" text-anchor="middle" font-size="11" font-weight="${isSelected ? 600 : 400}" fill="${isSelected ? '#1A1D21' : '#7B828D'}">${esc(d.label)}</text>
         </g>
       `;
     }).join('');
 
     return `
-      <div class="chart-wrap">
+      <div class="chart-wrap is-interactive" data-interactive-bars="${esc(uid)}" data-chart-id="${esc(chartKey)}" data-suffix="${esc(suffix)}" data-unit-label="${esc(unitLabel)}" data-teal-id="${esc(tealId)}" data-hatch-id="${esc(hatchId)}" data-selected-idx="${selectedIdx}">
         <svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(options.ariaLabel || 'Bar chart')}">
           <title>${esc(options.ariaLabel || 'Bar chart')}</title>
           <defs>
-            <linearGradient id="sb-cap-teal" x1="0" y1="0" x2="0" y2="1">
+            <linearGradient id="${esc(tealId)}" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#14B8A6"/>
               <stop offset="100%" stop-color="#085446"/>
             </linearGradient>
-            <pattern id="sb-cap-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+            <pattern id="${esc(hatchId)}" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
               <rect width="7" height="7" fill="#ECEEF0"/>
               <line x1="0" y1="0" x2="0" y2="7" stroke="#CBD2D9" stroke-width="2"/>
             </pattern>
@@ -509,8 +536,94 @@
           ${grid}
           ${bars}
         </svg>
+        <div class="chart-bar-tooltip" role="status" aria-live="polite" hidden></div>
       </div>
     `;
+  }
+
+  function bindInteractiveBarCharts(root) {
+    const scope = root || document;
+    scope.querySelectorAll('.chart-wrap[data-interactive-bars]').forEach((wrap) => {
+      if (wrap.dataset.barsBound === '1') return;
+      wrap.dataset.barsBound = '1';
+
+      const chartId = wrap.dataset.chartId || wrap.dataset.interactiveBars;
+      const suffix = wrap.dataset.suffix || '';
+      const unitLabel = wrap.dataset.unitLabel || '';
+      const tealId = wrap.dataset.tealId || 'sb-cap-teal-sb';
+      const hatchId = wrap.dataset.hatchId || 'sb-cap-hatch-sb';
+      const tooltip = wrap.querySelector('.chart-bar-tooltip');
+      const barGroups = Array.from(wrap.querySelectorAll('.chart-bar-interactive'));
+      if (!barGroups.length) return;
+
+      const showTooltip = (g, isSelectedBar) => {
+        if (!tooltip || !g) return;
+        const fullLabel = g.dataset.fullLabel || g.dataset.label || '';
+        const val = g.dataset.val || '';
+        const px = parseFloat(g.dataset.px) || 50;
+        const py = parseFloat(g.dataset.py) || 40;
+        const unitPart = unitLabel ? ` ${esc(unitLabel)}` : '';
+        const badgePart = isSelectedBar ? ' <span class="chart-tt-badge">Selected</span>' : '';
+        tooltip.innerHTML = `<strong>${esc(fullLabel)}</strong> · <span>${esc(val)}${esc(suffix)}${unitPart}</span>${badgePart}`;
+        tooltip.hidden = false;
+        const topPct = Math.max(6, py - 10);
+        tooltip.style.top = `${topPct.toFixed(2)}%`;
+        const wrapW = wrap.clientWidth;
+        const ttW = tooltip.offsetWidth;
+        if (wrapW > 0 && ttW > 0 && ttW < wrapW - 8) {
+          const half = ttW / 2 + 4;
+          const rawX = (px / 100) * wrapW;
+          const clampedX = Math.max(half, Math.min(wrapW - half, rawX));
+          tooltip.style.left = `${((clampedX / wrapW) * 100).toFixed(2)}%`;
+        } else {
+          tooltip.style.left = `${Math.max(18, Math.min(82, px)).toFixed(2)}%`;
+        }
+      };
+
+      const hideTooltip = () => {
+        if (tooltip) tooltip.hidden = true;
+      };
+
+      const selectBar = (idx) => {
+        window.SB.chartSelection = window.SB.chartSelection || {};
+        window.SB.chartSelection[chartId] = idx;
+        wrap.dataset.selectedIdx = String(idx);
+        let activeGroup = null;
+        barGroups.forEach((g) => {
+          const gIdx = parseInt(g.dataset.barIdx, 10);
+          const isSel = gIdx === idx;
+          if (isSel) activeGroup = g;
+          g.classList.toggle('is-selected', isSel);
+          g.setAttribute('aria-pressed', isSel ? 'true' : 'false');
+          const rect = g.querySelector('.chart-bar-rect');
+          if (rect) rect.setAttribute('fill', `url(#${isSel ? tealId : hatchId})`);
+          const pill = g.querySelector('.chart-val-pill');
+          if (pill) pill.style.display = isSel ? '' : 'none';
+          const lbl = g.querySelector('.chart-bar-lbl');
+          if (lbl) {
+            lbl.setAttribute('font-weight', isSel ? '600' : '400');
+            lbl.setAttribute('fill', isSel ? '#1A1D21' : '#7B828D');
+          }
+        });
+        if (activeGroup) showTooltip(activeGroup, true);
+      };
+
+      barGroups.forEach((g) => {
+        const idx = parseInt(g.dataset.barIdx, 10);
+        const isCurrentlySelected = () => parseInt(wrap.dataset.selectedIdx, 10) === idx;
+        g.addEventListener('mouseenter', () => showTooltip(g, isCurrentlySelected()));
+        g.addEventListener('focus', () => showTooltip(g, isCurrentlySelected()));
+        g.addEventListener('mouseleave', hideTooltip);
+        g.addEventListener('blur', hideTooltip);
+        g.addEventListener('click', () => selectBar(idx));
+        g.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            selectBar(idx);
+          }
+        });
+      });
+    });
   }
 
   // 14. Horizontal Stacked Pill Bar with Optional Inline Legend
@@ -931,6 +1044,7 @@
     renderRing,
     renderAreaChart,
     renderSimpleBarChart,
+    bindInteractiveBarCharts,
     renderStackedBar,
     renderMiniSparkArea,
     renderMiniPillBars,

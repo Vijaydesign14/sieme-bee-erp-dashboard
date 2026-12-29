@@ -373,6 +373,7 @@
 
     const renderer = screens[route] || screens['management-kpi'];
     renderer(root, params, { isNavigation });
+    if (window.SB.charts && window.SB.charts.bindInteractiveBarCharts) window.SB.charts.bindInteractiveBarCharts(root);
     animateView(root, { isRouteChange: isNavigation || route !== lastRenderedRoute });
     lastRenderedRoute = route;
     shell.syncChrome(meta.section, meta.label);

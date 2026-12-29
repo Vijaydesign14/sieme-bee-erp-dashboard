@@ -489,7 +489,7 @@
             <span class="pill pill-green">Improving</span>
           </div>
           <div class="pg-viz-in" style="--pg-delay:90ms">
-            ${charts.renderSimpleBarChart(p.otdSeries, { suffix: '%', max: 75, steps: [0, 25, 50, 75], ariaLabel: `Supplier on-time delivery rising from ${firstOtd.val}% in ${firstOtd.label} to ${lastOtd.val}% in ${lastOtd.label}` })}
+            ${charts.renderSimpleBarChart(p.otdSeries, { chartId: 'procurement-otd', unitLabel: 'on-time delivery', suffix: '%', max: 75, steps: [0, 25, 50, 75], ariaLabel: `Supplier on-time delivery rising from ${firstOtd.val}% in ${firstOtd.label} to ${lastOtd.val}% in ${lastOtd.label}` })}
           </div>
           <div class="card-foot">
             <span>Up ${otdGainPts} points from ${esc(firstOtd.label)} to ${esc(lastOtd.label)}</span>
